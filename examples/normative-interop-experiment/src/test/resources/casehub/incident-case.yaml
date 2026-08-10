@@ -28,7 +28,7 @@ spec:
 
     - name: user-notification
       description: Notify affected users about the incident
-      inputProjection: "{ task: .task, scopeKnown: .scopeKnown, scope: .scope }"
+      inputProjection: "{ recoveryVerified: (.recovery.verified // false), diagnostics: ._diagnostics }"
       outputProjection: "."
 
     - name: incident-supervision
@@ -84,7 +84,7 @@ spec:
       capability: deployment-rollback
       on:
         contextChange:
-          filter: '.incident_started == true and .rollback == null'
+          filter: '.incident_started == true and .rollback == null and (._diagnostics.rollback == null or ._diagnostics.rollback.status == null)'
       outcomePolicy:
         onFailure: REROUTE
         maxRerouteAttempts: 1
@@ -93,7 +93,7 @@ spec:
       capability: user-notification
       on:
         contextChange:
-          filter: '.incident_started == true and .initial_notification == null'
+          filter: '.incident_started == true and .initial_notification == null and (._diagnostics["initial-notification"] == null or ._diagnostics["initial-notification"].status == null)'
       outcomePolicy:
         onDecline: REROUTE
         maxRerouteAttempts: 1
@@ -102,7 +102,7 @@ spec:
       capability: data-recovery
       on:
         contextChange:
-          filter: '._diagnostics.rollback.status == "FAILED" and .recovery == null'
+          filter: '(._diagnostics.rollback.status == "FAILED" or ._diagnostics.rollback.status == "REROUTES_EXHAUSTED") and .recovery == null'
 
     - name: confirmed-notification
       capability: user-notification
