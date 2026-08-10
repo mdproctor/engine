@@ -1,0 +1,147 @@
+dsl: "0.1"
+version: "1.0.0"
+name: p0-incident
+namespace: io.casehub.examples.normative
+title: "Production Database Corruption Incident"
+
+spec:
+  capabilities:
+    - name: incident-detection
+      description: Monitor error rates and create initial alert
+      inputProjection: "{ errorRates: .errorRates }"
+      outputProjection: "."
+
+    - name: root-cause-analysis
+      description: Investigate root cause of data corruption
+      inputProjection: "{ task: .task, errorRates: .errorRates }"
+      outputProjection: "."
+
+    - name: deployment-rollback
+      description: Attempt to reverse the deployment
+      inputProjection: "{ task: .task, deploymentId: .deploymentId }"
+      outputProjection: "."
+
+    - name: data-recovery
+      description: Recover corrupted records from backup
+      inputProjection: "{ task: .task, dateRange: .dateRange }"
+      outputProjection: "."
+
+    - name: user-notification
+      description: Notify affected users about the incident
+      inputProjection: "{ task: .task, scopeKnown: .scopeKnown, scope: .scope }"
+      outputProjection: "."
+
+    - name: incident-supervision
+      description: Observe and monitor incident response progress
+      inputProjection: "."
+      outputProjection: "."
+
+  workers:
+    - name: detection-agent
+      description: Monitors error rates, detects anomalies
+      capabilities:
+        - incident-detection
+
+    - name: diagnosis-agent
+      description: Investigates database corruption root cause
+      capabilities:
+        - root-cause-analysis
+
+    - name: rollback-agent
+      description: Attempts deployment rollback
+      capabilities:
+        - deployment-rollback
+
+    - name: recovery-agent
+      description: Restores corrupted records from backup
+      capabilities:
+        - data-recovery
+
+    - name: communication-agent
+      description: Notifies affected users
+      capabilities:
+        - user-notification
+
+    - name: supervisor-agent
+      description: Incident commander — observes and monitors
+      capabilities:
+        - incident-supervision
+
+  bindings:
+    - name: detection
+      capability: incident-detection
+      on:
+        contextChange:
+          filter: '.incident_started == true and .detection == null'
+
+    - name: diagnosis
+      capability: root-cause-analysis
+      on:
+        contextChange:
+          filter: '.incident_started == true and .diagnosis == null'
+
+    - name: rollback
+      capability: deployment-rollback
+      on:
+        contextChange:
+          filter: '.incident_started == true and .rollback == null'
+      outcomePolicy:
+        onFailure: REROUTE
+        maxRerouteAttempts: 1
+
+    - name: initial-notification
+      capability: user-notification
+      on:
+        contextChange:
+          filter: '.incident_started == true and .initial_notification == null'
+      outcomePolicy:
+        onDecline: REROUTE
+        maxRerouteAttempts: 1
+
+    - name: recovery
+      capability: data-recovery
+      on:
+        contextChange:
+          filter: '._diagnostics.rollback.status == "FAILED" and .recovery == null'
+
+    - name: confirmed-notification
+      capability: user-notification
+      on:
+        contextChange:
+          filter: '.recovery.verified == true and .confirmed_notification == null'
+
+    - name: supervisor
+      capability: incident-supervision
+      lifecycleScope: CASE
+      executionMode: PERSISTENT
+      participation: COMPANION
+      on:
+        contextChange:
+          filter: '.incident_started == true'
+
+  goals:
+    - name: records_recovered
+      description: All corrupted records restored and verified
+      condition: '.recovery.verified == true'
+      kind: success
+
+    - name: users_notified
+      description: Affected users have been notified
+      condition: '.confirmed_notification.completed == true'
+      kind: success
+
+    - name: sla_breach_unrecovered
+      description: SLA breached with records still corrupted
+      condition: '.sla.notification_breached == true and .recovery.verified != true'
+      kind: failure
+
+  completion:
+    success:
+      allOf:
+        - records_recovered
+        - users_notified
+    failure:
+      anyOf:
+        - sla_breach_unrecovered
+
+  planningStrategy: default
