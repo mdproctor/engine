@@ -85,16 +85,20 @@ public class QhorusMessageSignalBridge {
 
   public void onMessage(@ObservesAsync MessageReceivedEvent event) {
     UUID caseId = extractCaseId(event.channelName());
-    if (caseId == null) return;
+    if (caseId == null) {
+      return;
+    }
 
     if (isStatusUpdate(event.messageType())) {
       handleStatusUpdate(caseId, event);
       return;
     }
 
-    if (!isCommitmentResolving(event.messageType())) return;
+    if (!isCommitmentResolving(event.messageType())) {
+      return;
+    }
 
-    if (isFailureOutcome(event.messageType()) && handleWorkerOutcome(caseId, event)) {
+    if (isWorkerOutcome(event.messageType()) && handleWorkerOutcome(caseId, event)) {
       return;
     }
 
@@ -126,23 +130,24 @@ public class QhorusMessageSignalBridge {
 
   private boolean handleWorkerOutcome(UUID caseId, MessageReceivedEvent event) {
     Long eventLogId = parseEventLogId(event.correlationId());
-    if (eventLogId == null) return false;
+    if (eventLogId == null) {
+      return false;
+    }
 
     EventLog eventLog = eventLogRepository.findById(eventLogId);
-    if (eventLog == null) return false;
+    if (eventLog == null) {
+      return false;
+    }
 
     JsonNode metadata = eventLog.getMetadata();
     if (metadata == null || !metadata.has("workerName")) {
-      LOG.errorf(
-          "EventLog %d has no workerName in metadata — cannot route to failure cascade",
-          eventLogId);
+      LOG.errorf("EventLog %d has no workerName in metadata — cannot route outcome", eventLogId);
       return false;
     }
 
     CaseInstance caseInstance = caseInstanceRepository.findByUuid(caseId);
     if (caseInstance == null) {
-      LOG.infof(
-          "CaseInstance %s not found — case already terminal, skipping failure cascade", caseId);
+      LOG.infof("CaseInstance %s not found — case already terminal, skipping outcome", caseId);
       return true;
     }
 
@@ -153,10 +158,21 @@ public class QhorusMessageSignalBridge {
 
     Worker worker = resolveWorker(caseInstance, workerName);
 
+    Map<String, Object> output = Map.of();
     WorkerOutcome outcome =
-        event.messageType() == MessageType.DECLINE
-            ? new WorkerOutcome.Declined(event.content())
-            : new WorkerOutcome.Failed(event.content());
+        switch (event.messageType()) {
+          case DECLINE -> new WorkerOutcome.Declined(event.content());
+          case FAILURE -> new WorkerOutcome.Failed(event.content());
+          case DONE -> {
+            output = parseOutput(event.content());
+            yield WorkerOutcome.success();
+          }
+          default -> null;
+        };
+
+    if (outcome == null) {
+      return false;
+    }
 
     LOG.infof(
         "Qhorus %s → WorkerOutcome for case %s worker '%s' binding '%s'",
@@ -165,7 +181,7 @@ public class QhorusMessageSignalBridge {
     eventBus.publish(
         EventBusAddresses.WORKER_EXECUTION_FINISHED,
         new WorkflowExecutionCompleted(
-            caseInstance, worker, idempotency, Map.of(), bindingName, outcome));
+            caseInstance, worker, idempotency, output, bindingName, outcome));
 
     return true;
   }
@@ -178,6 +194,23 @@ public class QhorusMessageSignalBridge {
       }
     }
     return Worker.builder().name(workerName).capabilityNames(Set.of()).noFunction().build();
+  }
+
+  @SuppressWarnings("unchecked")
+  private Map<String, Object> parseOutput(String content) {
+    if (content == null || content.isBlank()) {
+      return Map.of();
+    }
+    try {
+      Object parsed =
+          new com.fasterxml.jackson.databind.ObjectMapper().readValue(content, Object.class);
+      if (parsed instanceof Map) {
+        return (Map<String, Object>) parsed;
+      }
+      return Map.of("result", parsed);
+    } catch (Exception e) {
+      return Map.of("result", content);
+    }
   }
 
   private static Long parseEventLogId(String correlationId) {
@@ -195,6 +228,10 @@ public class QhorusMessageSignalBridge {
 
   private static boolean isFailureOutcome(MessageType type) {
     return type == MessageType.DECLINE || type == MessageType.FAILURE;
+  }
+
+  private static boolean isWorkerOutcome(MessageType type) {
+    return type == MessageType.DECLINE || type == MessageType.FAILURE || type == MessageType.DONE;
   }
 
   private static boolean isCommitmentResolving(MessageType type) {

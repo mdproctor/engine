@@ -1,0 +1,128 @@
+dsl: "0.1"
+version: "1.0.0"
+name: p0-incident-governed
+namespace: io.casehub.examples.normative
+title: "Production Database Corruption Incident — Qhorus Governed"
+
+spec:
+  capabilities:
+    - name: incident-detection
+      description: Monitor error rates and create initial alert
+      inputProjection: "."
+      outputProjection: "."
+
+    - name: root-cause-analysis
+      description: Investigate root cause of data corruption
+      inputProjection: "."
+      outputProjection: "."
+
+    - name: deployment-rollback
+      description: Attempt to reverse the deployment
+      inputProjection: "."
+      outputProjection: "."
+
+    - name: data-recovery
+      description: Recover corrupted records from backup
+      inputProjection: "."
+      outputProjection: "."
+
+    - name: user-notification
+      description: Notify affected users about the incident
+      inputProjection: "."
+      outputProjection: "."
+
+  workers:
+    - name: detection-agent
+      description: Monitors error rates, detects anomalies
+      capabilities:
+        - incident-detection
+
+    - name: diagnosis-agent
+      description: Investigates database corruption root cause
+      capabilities:
+        - root-cause-analysis
+
+    - name: rollback-agent
+      description: Attempts deployment rollback
+      capabilities:
+        - deployment-rollback
+
+    - name: recovery-agent
+      description: Restores corrupted records from backup
+      capabilities:
+        - data-recovery
+
+    - name: communication-agent
+      description: Notifies affected users
+      capabilities:
+        - user-notification
+
+  bindings:
+    - name: detection
+      capability: incident-detection
+      on:
+        contextChange:
+          filter: '.incident_started == true and .detection == null'
+
+    - name: diagnosis
+      capability: root-cause-analysis
+      on:
+        contextChange:
+          filter: '.incident_started == true and .diagnosis == null'
+
+    - name: rollback
+      capability: deployment-rollback
+      on:
+        contextChange:
+          filter: '.incident_started == true and .rollback == null and (._diagnostics.rollback == null or ._diagnostics.rollback.status == null)'
+      outcomePolicy:
+        onFailure: REROUTE
+        maxRerouteAttempts: 1
+
+    - name: initial-notification
+      capability: user-notification
+      on:
+        contextChange:
+          filter: '.incident_started == true and .initial_notification == null and (._diagnostics["initial-notification"] == null or ._diagnostics["initial-notification"].status == null)'
+      outcomePolicy:
+        onDecline: REROUTE
+        maxRerouteAttempts: 1
+
+    - name: recovery
+      capability: data-recovery
+      on:
+        contextChange:
+          filter: '(._diagnostics.rollback.status == "FAILED" or ._diagnostics.rollback.status == "REROUTES_EXHAUSTED") and .recovery == null'
+
+    - name: confirmed-notification
+      capability: user-notification
+      on:
+        contextChange:
+          filter: '.recovery.verified == true and .confirmed_notification == null'
+
+  goals:
+    - name: records_recovered
+      description: All corrupted records restored and verified
+      condition: '.recovery.verified == true'
+      kind: success
+
+    - name: users_notified
+      description: Affected users have been notified
+      condition: '.confirmed_notification.completed == true'
+      kind: success
+
+    - name: sla_breach_unrecovered
+      description: SLA breached with records still corrupted
+      condition: '.sla.notification_breached == true and .recovery.verified != true'
+      kind: failure
+
+  completion:
+    success:
+      allOf:
+        - records_recovered
+        - users_notified
+    failure:
+      anyOf:
+        - sla_breach_unrecovered
+
+  planningStrategy: default

@@ -302,9 +302,15 @@ public class WorkerScheduleEventHandler {
     if (eventLogId == null) {
       return;
     }
-    workflowExecutionManager.submit(
-        eventLogId, instance, worker, capability, inputData, bindingName);
     dispatchCommand(instance, worker, capability, inputData, eventLogId);
+    try {
+      workflowExecutionManager.submit(
+          eventLogId, instance, worker, capability, inputData, bindingName);
+    } catch (io.casehub.api.spi.ProvisioningException e) {
+      LOG.debugf(
+          "No execution backend for worker '%s' (function=%s) — dispatched via channel only",
+          worker.name(), worker.function().getClass().getSimpleName());
+    }
   }
 
   private void dispatchCommand(
