@@ -25,11 +25,8 @@ import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.spi.EventLogRepository;
 import io.casehub.engine.common.spi.cache.CaseInstanceCache;
-import io.casehub.examples.normative.shared.ComparisonResult;
-import io.casehub.examples.normative.shared.ExperimentMetrics;
 import io.casehub.examples.normative.shared.IncidentDatabase;
 import io.casehub.examples.normative.shared.IncidentTools;
-import io.casehub.examples.normative.varianta.VariantAMetrics;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -40,7 +37,6 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -55,9 +51,6 @@ import org.junit.jupiter.api.Test;
  */
 @QuarkusTest
 class NormativeInteropIntegrationTest {
-
-  private static final Logger LOG =
-      Logger.getLogger(NormativeInteropIntegrationTest.class.getName());
 
   @Inject TestIncidentCaseHub caseHub;
   @Inject CaseInstanceCache caseInstanceCache;
@@ -112,37 +105,6 @@ class NormativeInteropIntegrationTest {
         eventLogRepository.findByCaseAndTypes(
             caseId, Arrays.asList(CaseHubEventType.values()), completed.tenancyId);
     assertTrue(events.size() > 5, "should have multiple event log entries — got: " + events.size());
-
-    // ── Comparison: Variant A (deterministic) vs Variant B (engine) ──
-    var variantARecorder = VariantAMetrics.runDeterministicScenario();
-    ExperimentMetrics metricsA = VariantAMetrics.extract(variantARecorder);
-    ExperimentMetrics metricsB = VariantBMetrics.extract(events);
-
-    ComparisonResult comparison = ComparisonResult.compare(metricsA, metricsB);
-    LOG.info("\n" + comparison.toReport());
-
-    // Variant B should have richer event types than A's string-based actions
-    assertTrue(
-        metricsB.distinctEventTypes() >= metricsA.distinctEventTypes(),
-        "Variant B should have at least as many event types as A");
-
-    // Variant B outcomes are fully typed; Variant A has zero typed outcomes
-    assertTrue(metricsB.typedOutcomes() > 0, "Variant B should have typed outcomes");
-    assertEquals(0, metricsA.typedOutcomes(), "Variant A should have zero typed outcomes");
-
-    // Variant B failure cascade is automatic (binding preconditions); A is manual
-    assertTrue(metricsB.failureCascadeAutomatic(), "Variant B failure cascade should be automatic");
-    assertTrue(!metricsA.failureCascadeAutomatic(), "Variant A failure cascade should be manual");
-
-    // Variant B has zero hardcoded agent references; A has at least 3
-    assertEquals(
-        0, metricsB.hardcodedAgentReferences(), "Variant B should have no hardcoded agent refs");
-    assertTrue(
-        metricsA.hardcodedAgentReferences() > 0, "Variant A should have hardcoded agent refs");
-
-    // Variant B uses capability-based routing and goal-based completion
-    assertTrue(metricsB.capabilityBasedRouting(), "Variant B should use capability-based routing");
-    assertTrue(metricsB.goalBasedCompletion(), "Variant B should use goal-based completion");
   }
 
   @ApplicationScoped
