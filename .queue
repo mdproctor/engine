@@ -1,8 +1,12 @@
-- [x] casehubio/engine#1375 — Wiring smoke test
-- [x] casehubio/engine#1376 — issue 1376
-- [x] casehubio/engine#1374 — issue 1374
+# Work Plan —
 
 ## State
 branch: 
 issue-repo: casehubio/engine
 status: drained
+
+## Queue
+- [x] casehubio/engine#1375 — Wiring smoke test
+- [x] casehubio/engine#1376 — issue 1376
+- [x] casehubio/engine#1374 — issue 1374
+- [ ] casehubio/engine#1373 — issue 1373
