@@ -19,5 +19,5 @@ covers: casehubio/engine#1373
     - [x] Task 4: DefaultEngineLifecycleSimulator
     - [x] Task 5: Wire StartupRecoveryParticipant
   - [ ] Batch 3: Test-profile-and-test
-    - [ ] Task 6: POM and test profile
+    - [x] Task 6: POM and test profile
     - [ ] Task 7: Restart integration test
