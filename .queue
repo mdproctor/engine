@@ -1,19 +1,13 @@
-- [x] casehubio/engine#1375 — Wiring smoke test
-- [x] casehubio/engine#1376 — issue 1376
-- [x] casehubio/engine#1374 — issue 1374
-- [x] casehubio/engine#1373 — issue 1373
-  - [x] Batch 1: SPIs-and-Resettable
-    - [x] Task 1: StartupRecoveryParticipant SPI
-    - [x] Task 2: EngineLifecycleSimulator SPI
-    - [x] Task 3: Resettable gaps
-  - [x] Batch 2: Implementation
-    - [x] Task 4: DefaultEngineLifecycleSimulator
-    - [x] Task 5: Wire StartupRecoveryParticipant
-  - [x] Batch 3: Test-profile-and-test
-    - [x] Task 6: POM and test profile
-    - [x] Task 7: Restart integration test
+# Work Plan —
 
 ## State
 branch: 
 issue-repo: casehubio/engine
 status: drained
+
+## Queue
+- [x] casehubio/engine#1375 — Wiring smoke test
+- [x] casehubio/engine#1376 — issue 1376
+- [x] casehubio/engine#1374 — issue 1374
+- [x] casehubio/engine#1373 — issue 1373
+- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently
