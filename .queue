@@ -1,16 +1,16 @@
 # Work Plan —
 
 ## State
-branch: issue-1373-engine-restart-harness
+branch: 
 issue-repo: casehubio/engine
 status: active
-covers: casehubio/engine#1373
+covers: 
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
 - [x] casehubio/engine#1376 — issue 1376
 - [x] casehubio/engine#1374 — issue 1374
-- [ ] casehubio/engine#1373 — issue 1373 ← active
+- [ ] casehubio/engine#1373 — issue 1373 ← done on issue-1373-engine-restart-harness
   - [x] Batch 1: SPIs-and-Resettable
     - [x] Task 1: StartupRecoveryParticipant SPI
     - [x] Task 2: EngineLifecycleSimulator SPI
