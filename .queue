@@ -1,14 +1,11 @@
-# Work Plan —
-
-## State
-branch: 
-issue-repo: casehubio/engine
-status: active
-covers: casehubio/engine#1379
-
-## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
 - [x] casehubio/engine#1376 — issue 1376
 - [x] casehubio/engine#1374 — issue 1374
 - [x] casehubio/engine#1373 — issue 1373
-- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently ← active
+- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently        ← active
+
+## State
+branch: issue-1379-case-must-never-hang
+issue-repo: casehubio/engine
+status: active
+covers: casehubio/engine#1379
