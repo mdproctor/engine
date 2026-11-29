@@ -6,4 +6,4 @@ issue-repo: casehubio/engine
 status: active
 
 ## Queue
-(empty — issues created during design)
+- [ ] casehubio/engine#1375 — Wiring smoke test
