@@ -15,9 +15,9 @@ covers: casehubio/engine#1373
     - [x] Task 1: StartupRecoveryParticipant SPI
     - [x] Task 2: EngineLifecycleSimulator SPI
     - [x] Task 3: Resettable gaps
-  - [ ] Batch 2: Implementation
+  - [x] Batch 2: Implementation
     - [x] Task 4: DefaultEngineLifecycleSimulator
-    - [ ] Task 5: Wire StartupRecoveryParticipant
+    - [x] Task 5: Wire StartupRecoveryParticipant
   - [ ] Batch 3: Test-profile-and-test
     - [ ] Task 6: POM and test profile
     - [ ] Task 7: Restart integration test
