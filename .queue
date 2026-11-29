@@ -1,10 +1,10 @@
 # Work Plan —
 
 ## State
-branch: issue-1375-wiring-smoke-test
+branch: 
 issue-repo: casehubio/engine
 status: active
-covers: casehubio/engine#1375
+covers: 
 
 ## Queue
-- [ ] casehubio/engine#1375 — Wiring smoke test ← active
+- [ ] casehubio/engine#1375 — Wiring smoke test ← done on issue-1375-wiring-smoke-test
