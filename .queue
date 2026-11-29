@@ -1,12 +1,8 @@
-# Work Plan —
+- [x] casehubio/engine#1375 — Wiring smoke test
+- [ ] casehubio/engine#1376 — issue 1376 ← done on issue-1376-rest-real-runtime-test
+- [ ] casehubio/engine#1374 — issue 1374 ← done on issue-1374-failure-injection-helpers
 
 ## State
 branch: 
 issue-repo: casehubio/engine
 status: active
-covers: 
-
-## Queue
-- [ ] casehubio/engine#1375 — Wiring smoke test ← done on issue-1375-wiring-smoke-test
-- [ ] casehubio/engine#1376 — issue 1376 ← done on issue-1376-rest-real-runtime-test
-- [ ] casehubio/engine#1374 — issue 1374 ← done on issue-1374-failure-injection-helpers
