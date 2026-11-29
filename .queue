@@ -12,7 +12,7 @@ covers: casehubio/engine#1373
 - [x] casehubio/engine#1374 — issue 1374
 - [ ] casehubio/engine#1373 — issue 1373 ← active
   - [ ] Batch 1: SPIs-and-Resettable
-    - [ ] Task 1: StartupRecoveryParticipant SPI
+    - [x] Task 1: StartupRecoveryParticipant SPI
     - [ ] Task 2: EngineLifecycleSimulator SPI
     - [ ] Task 3: Resettable gaps
   - [ ] Batch 2: Implementation
