@@ -3,7 +3,8 @@
 ## State
 branch: 
 issue-repo: casehubio/engine
-status: drained
+status: active
+covers: casehubio/engine#1414
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
@@ -11,7 +12,7 @@ status: drained
 - [x] casehubio/engine#1374 — issue 1374
 - [x] casehubio/engine#1373 — issue 1373
 - [x] casehubio/engine#1379 — Phase 2 — A case must never hang silently
-- [ ] casehubio/engine#1414 — Persist stale completion events to EventLog (S/Low)
+- [ ] casehubio/engine#1414 — Persist stale completion events to EventLog (S/Low) ← active
 - [ ] casehubio/engine#1413 — JPA findNonTerminal override for startup recovery (S/Low)
 - [ ] casehubio/engine#1378 — Wire HumanTaskRecoveryService as StartupRecoveryParticipant
 - [ ] casehubio/engine#1364 — Ambiguous AgentSelector priority fix
