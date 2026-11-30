@@ -4,7 +4,7 @@
 branch: issue-1379-case-must-never-hang
 issue-repo: casehubio/engine
 status: active
-covers: 
+covers: casehubio/engine#1379
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
