@@ -20,9 +20,9 @@ covers: casehubio/engine#1379
   - [x] Batch 2: Loader
     - [x] Task 5: CaseInstanceMapper
     - [x] Task 6: PropagationContext+CaseInstanceLoader
-  - [ ] Batch 3: Serialiser
+  - [x] Batch 3: Serialiser
     - [x] Task 7: Extract TerminalCleanupCoordinator
-    - [ ] Task 8: Widen CaseEvaluationSerializer
+    - [x] Task 8: Widen CaseEvaluationSerializer
   - [ ] Batch 4: Handlers
     - [ ] Task 9: CaseContextChangedEventHandler
     - [ ] Task 10: WorkerScheduleEventHandler attemptId
