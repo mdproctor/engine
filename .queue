@@ -17,9 +17,9 @@ covers: casehubio/engine#1379
     - [x] Task 2: CaseMutationSubmitter SPI+CaseNotFoundException
     - [x] Task 3: SPI additions (cache remove+cancel+event type)
     - [x] Task 4: WorkflowExecutionCompleted attemptId
-  - [ ] Batch 2: Loader
+  - [x] Batch 2: Loader
     - [x] Task 5: CaseInstanceMapper
-    - [ ] Task 6: PropagationContext+CaseInstanceLoader
+    - [x] Task 6: PropagationContext+CaseInstanceLoader
   - [ ] Batch 3: Serialiser
     - [ ] Task 7: Extract TerminalCleanupCoordinator
     - [ ] Task 8: Widen CaseEvaluationSerializer
