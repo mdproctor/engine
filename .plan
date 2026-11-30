@@ -30,5 +30,5 @@ covers: casehubio/engine#1379
     - [x] Task 12: Remaining handlers
   - [ ] Batch 5: Recovery
     - [x] Task 13: Cancel implementations
-    - [ ] Task 14: CaseRecoveryParticipant
+    - [x] Task 14: CaseRecoveryParticipant
     - [ ] Task 15: Context snapshot durability
