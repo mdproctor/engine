@@ -25,7 +25,7 @@ covers: casehubio/engine#1379
     - [x] Task 8: Widen CaseEvaluationSerializer
   - [ ] Batch 4: Handlers
     - [x] Task 9: CaseContextChangedEventHandler
-    - [ ] Task 10: WorkerScheduleEventHandler attemptId
+    - [x] Task 10: WorkerScheduleEventHandler attemptId
     - [ ] Task 11: WorkflowExecutionCompletedHandler
     - [ ] Task 12: Remaining handlers
   - [ ] Batch 5: Recovery
