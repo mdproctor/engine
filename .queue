@@ -15,7 +15,7 @@ covers: casehubio/engine#1379
   - [ ] Batch 1: Foundation
     - [x] Task 1: CaseMutation+MutationResult types
     - [x] Task 2: CaseMutationSubmitter SPI+CaseNotFoundException
-    - [ ] Task 3: SPI additions (cache remove+cancel+event type)
+    - [x] Task 3: SPI additions (cache remove+cancel+event type)
     - [ ] Task 4: WorkflowExecutionCompleted attemptId
   - [ ] Batch 2: Loader
     - [ ] Task 5: CaseInstanceMapper
