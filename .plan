@@ -1,5 +1,9 @@
-# Work Plan
+# Work Plan — Work Plan
 
+## State
+branch: 
+issue-repo: casehubio/engine
+status: drained
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
@@ -7,28 +11,10 @@
 - [x] casehubio/engine#1374 — issue 1374
 - [x] casehubio/engine#1373 — issue 1373
 - [x] casehubio/engine#1379 — Phase 2 — A case must never hang silently
-  - [x] Batch 1: Foundation
-    - [x] Task 1: CaseMutation+MutationResult types
-    - [x] Task 2: CaseMutationSubmitter SPI+CaseNotFoundException
-    - [x] Task 3: SPI additions (cache remove+cancel+event type)
-    - [x] Task 4: WorkflowExecutionCompleted attemptId
-  - [x] Batch 2: Loader
-    - [x] Task 5: CaseInstanceMapper
-    - [x] Task 6: PropagationContext+CaseInstanceLoader
-  - [x] Batch 3: Serialiser
-    - [x] Task 7: Extract TerminalCleanupCoordinator
-    - [x] Task 8: Widen CaseEvaluationSerializer
-  - [x] Batch 4: Handlers
-    - [x] Task 9: CaseContextChangedEventHandler
-    - [x] Task 10: WorkerScheduleEventHandler attemptId
-    - [x] Task 11: WorkflowExecutionCompletedHandler
-    - [x] Task 12: Remaining handlers
-  - [x] Batch 5: Recovery
-    - [x] Task 13: Cancel implementations
-    - [x] Task 14: CaseRecoveryParticipant
-    - [x] Task 15: Context snapshot durability
-
-## State
-branch: 
-issue-repo: casehubio/engine
-status: drained
+- [ ] casehubio/engine#1414 — Persist stale completion events to EventLog (S/Low)
+- [ ] casehubio/engine#1413 — JPA findNonTerminal override for startup recovery (S/Low)
+- [ ] casehubio/engine#1378 — Wire HumanTaskRecoveryService as StartupRecoveryParticipant
+- [ ] casehubio/engine#1364 — Ambiguous AgentSelector priority fix
+- [ ] casehubio/engine#1377 — Handler registry migrate to generic Handler (XS/Low)
+- [ ] casehubio/engine#1349 — DataStore filter ops silent ignore fix
+- [ ] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter
