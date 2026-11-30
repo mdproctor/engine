@@ -11,7 +11,7 @@ covers: casehubio/engine#1379
 - [x] casehubio/engine#1376 — issue 1376
 - [x] casehubio/engine#1374 — issue 1374
 - [x] casehubio/engine#1373 — issue 1373
-- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently ← done on issue-1379-case-must-never-hang
+- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently ← active
   - [x] Batch 1: Foundation
     - [x] Task 1: CaseMutation+MutationResult types
     - [x] Task 2: CaseMutationSubmitter SPI+CaseNotFoundException
@@ -24,7 +24,7 @@ covers: casehubio/engine#1379
     - [x] Task 7: Extract TerminalCleanupCoordinator
     - [x] Task 8: Widen CaseEvaluationSerializer
   - [ ] Batch 4: Handlers
-    - [ ] Task 9: CaseContextChangedEventHandler
+    - [x] Task 9: CaseContextChangedEventHandler
     - [ ] Task 10: WorkerScheduleEventHandler attemptId
     - [ ] Task 11: WorkflowExecutionCompletedHandler
     - [ ] Task 12: Remaining handlers
