@@ -12,23 +12,6 @@ covers: casehubio/engine#1379
 - [x] casehubio/engine#1374 — issue 1374
 - [x] casehubio/engine#1373 — issue 1373
 - [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently ← active
-  - [x] Batch 1: Foundation
-    - [x] Task 1: CaseMutation+MutationResult types
-    - [x] Task 2: CaseMutationSubmitter SPI+CaseNotFoundException
-    - [x] Task 3: SPI additions (cache remove+cancel+event type)
-    - [x] Task 4: WorkflowExecutionCompleted attemptId
-  - [x] Batch 2: Loader
-    - [x] Task 5: CaseInstanceMapper
-    - [x] Task 6: PropagationContext+CaseInstanceLoader
-  - [ ] Batch 3: Serialiser
-    - [ ] Task 7: Extract TerminalCleanupCoordinator
-    - [ ] Task 8: Widen CaseEvaluationSerializer
-  - [ ] Batch 4: Handlers
-    - [ ] Task 9: CaseContextChangedEventHandler
-    - [ ] Task 10: WorkerScheduleEventHandler attemptId
-    - [ ] Task 11: WorkflowExecutionCompletedHandler
-    - [ ] Task 12: Remaining handlers
-  - [ ] Batch 5: Recovery
-    - [ ] Task 13: Cancel implementations
-    - [ ] Task 14: CaseRecoveryParticipant
-    - [ ] Task 15: Context snapshot durability
+  - [ ] Batch 1: Batch 3
+    - [ ] Task 1: Serialiser:Task 7: Extract TerminalCleanupCoordinator
+    - [ ] Task 2: Serialiser:Task 8: Widen CaseEvaluationSerializer
