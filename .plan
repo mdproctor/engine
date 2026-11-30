@@ -26,7 +26,7 @@ covers: casehubio/engine#1379
   - [ ] Batch 4: Handlers
     - [x] Task 9: CaseContextChangedEventHandler
     - [x] Task 10: WorkerScheduleEventHandler attemptId
-    - [ ] Task 11: WorkflowExecutionCompletedHandler
+    - [x] Task 11: WorkflowExecutionCompletedHandler
     - [ ] Task 12: Remaining handlers
   - [ ] Batch 5: Recovery
     - [ ] Task 13: Cancel implementations
