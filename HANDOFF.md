@@ -2,21 +2,20 @@
 
 ## Last Session
 
-Delivered Batch 3 (serialiser widening) and half of Batch 4 (handler migrations) for #1386/#1379. Batch 3: extracted TerminalCleanupCoordinator (22 cleanup operations, individual try-catch) from CaseStatusChangedHandler, then widened CaseEvaluationSerializer to implement CaseMutationSubmitter with pre-validation, error taxonomy, and faultCase(). Batch 4: migrated CaseContextChangedEventHandler to CaseMutation.Evaluation (settlement tracking internalized) and added attemptId generation to WorkerScheduleEventHandler. Review caught a faultCase oldStatus bug — fixed.
+Completed all 15 tasks across 5 batches for #1386 (Core serialisation architecture). This session delivered Tasks 11–15: WorkflowExecutionCompletedHandler migration (core/observer split), CaseStartedEventHandler and CaseTimeoutEnforcer migrations, cancel() on all three scheduler backends, CaseRecoveryParticipant for startup recovery, and snapshot-per-mutation durability. The implementation plan for #1386 is fully complete.
 
 ## Immediate Next Step
 
-Start Task 11 — WorkflowExecutionCompletedHandler migration. This is L/High: the most complex handler (200-line handle method). Restructure into core path (context output, event log, resumption) as Consumer<CaseInstance>, and observer sections (personality, experience, compliance, goal recording) in individual try-catch. Submit CaseMutation.Completion with attemptId. Read spec §4 handler migration catalogue carefully before starting.
+Branch has 20+ commits — needs squash review (`/git-squash`) before landing via `work end`. After landing #1386, the remaining Phase 2 epic items (#1387–#1392) are independent and can be tackled in separate branches.
 
 ## References
 
 - Spec: `docs/specs/issue-1386-core-serialisation-architecture/2026-11-30-core-serialisation-architecture-design.md`
 - Plan: `$WORKSPACE/plans/2026-11-30-core-serialisation-architecture.md`
-- Decisions: `$WORKSPACE/specs/issue-1379-case-must-never-hang/decisions.md`
 - Work notes: `.notes/queue/phase-1-test-harness/WORK-NOTES.md`
 - Diary: `docs/blog/2026-11-30-mdp01-the-serialiser-that-cases-deserve.md`
 
 ## Known Issues
 
 - `SignalDedupExtendedTest` CDI failure (pre-existing TenantContextManager ambiguity from H2PersistenceProducers) blocks full @QuarkusTest suite
-- `MAX_TRANSIENT_RETRIES` and `eventLogRepository` on serialiser declared but unused — deferred to Batch 4+
+- `MAX_TRANSIENT_RETRIES` and `eventLogRepository` on serialiser declared but unused — transient retry deferred

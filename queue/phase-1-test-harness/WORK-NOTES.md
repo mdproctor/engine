@@ -56,3 +56,22 @@
 - `SignalDedupExtendedTest` — pre-existing CDI failure (`TenantContextManager` ambiguity from `H2PersistenceProducers`). Not caused by this work. Full `@QuarkusTest` suite cannot run due to this. Unit tests (non-CDI) all pass.
 - `MAX_TRANSIENT_RETRIES` and `eventLogRepository` on the serialiser are declared but not yet used — transient retry and EventLog-based stale logging are planned for Batch 4+ when real callers exercise those paths.
 - `settlementTracker` field remains on `CaseContextChangedEventHandler` — still used for `incrementExpected` at line 787, only `markFullyDispatched` moved to serialiser.
+
+---
+
+## 2026-11-30 Session 3
+
+### Completed
+
+- **Batch 4 (Handlers — completed)**:
+  - Task 11: `WorkflowExecutionCompletedHandler` migrated to `CaseMutation.Completion`. 200-line handle() restructured: core path (context output, event log, resumption) faults on failure; observers (personality, experience, compliance, goal recording) each in individual try-catch. 6 new tests.
+  - Task 12: `CaseStartedEventHandler` submits `StatusChange(STARTING, RUNNING)` — prevents stuck-in-STARTING on failure. `CaseTimeoutEnforcer` submits `Timeout` — pre-validation rejects timeouts for already-terminal cases. `CaseStatusChangedHandler` already observer-only after Task 7.
+
+- **Batch 5 (Recovery — completed)**:
+  - Task 13: `cancel()` implemented on Quartz (delete+interrupt by group), db-scheduler (tracked instance IDs), and Composite (delegate all). 9 tests across 3 modules.
+  - Task 14: `CaseRecoveryParticipant` at Priority(50) — scans non-terminal cases via `CrossTenantCaseInstanceRepository.findNonTerminal()`, reconstructs attempt map from EventLog, kicks `CaseMutation.Evaluation`. 6 tests.
+  - Task 15: Snapshot-per-mutation — serialiser persists context via `updateContextSnapshot()` after every successful mutation handler. 3 tests.
+
+### Status
+
+All 15 tasks across 5 batches complete. #1386 (Core serialisation architecture) is fully implemented. Branch ready for squash review and landing.
