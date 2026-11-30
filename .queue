@@ -18,7 +18,7 @@ covers: casehubio/engine#1379
     - [x] Task 3: SPI additions (cache remove+cancel+event type)
     - [x] Task 4: WorkflowExecutionCompleted attemptId
   - [ ] Batch 2: Loader
-    - [ ] Task 5: CaseInstanceMapper
+    - [x] Task 5: CaseInstanceMapper
     - [ ] Task 6: PropagationContext+CaseInstanceLoader
   - [ ] Batch 3: Serialiser
     - [ ] Task 7: Extract TerminalCleanupCoordinator
