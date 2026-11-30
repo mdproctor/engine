@@ -23,11 +23,11 @@ covers: casehubio/engine#1379
   - [x] Batch 3: Serialiser
     - [x] Task 7: Extract TerminalCleanupCoordinator
     - [x] Task 8: Widen CaseEvaluationSerializer
-  - [ ] Batch 4: Handlers
+  - [x] Batch 4: Handlers
     - [x] Task 9: CaseContextChangedEventHandler
     - [x] Task 10: WorkerScheduleEventHandler attemptId
     - [x] Task 11: WorkflowExecutionCompletedHandler
-    - [ ] Task 12: Remaining handlers
+    - [x] Task 12: Remaining handlers
   - [ ] Batch 5: Recovery
     - [ ] Task 13: Cancel implementations
     - [ ] Task 14: CaseRecoveryParticipant
