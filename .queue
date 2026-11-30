@@ -1,11 +1,34 @@
-- [x] casehubio/engine#1375 — Wiring smoke test
-- [x] casehubio/engine#1376 — issue 1376
-- [x] casehubio/engine#1374 — issue 1374
-- [x] casehubio/engine#1373 — issue 1373
-- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently        ← active
+# Work Plan —
 
 ## State
 branch: issue-1379-case-must-never-hang
 issue-repo: casehubio/engine
 status: active
 covers: casehubio/engine#1379
+
+## Queue
+- [x] casehubio/engine#1375 — Wiring smoke test
+- [x] casehubio/engine#1376 — issue 1376
+- [x] casehubio/engine#1374 — issue 1374
+- [x] casehubio/engine#1373 — issue 1373
+- [ ] casehubio/engine#1379 — Phase 2 — A case must never hang silently ← active
+  - [ ] Batch 1: Foundation
+    - [ ] Task 1: CaseMutation+MutationResult types
+    - [ ] Task 2: CaseMutationSubmitter SPI+CaseNotFoundException
+    - [ ] Task 3: SPI additions (cache remove+cancel+event type)
+    - [ ] Task 4: WorkflowExecutionCompleted attemptId
+  - [ ] Batch 2: Loader
+    - [ ] Task 5: CaseInstanceMapper
+    - [ ] Task 6: PropagationContext+CaseInstanceLoader
+  - [ ] Batch 3: Serialiser
+    - [ ] Task 7: Extract TerminalCleanupCoordinator
+    - [ ] Task 8: Widen CaseEvaluationSerializer
+  - [ ] Batch 4: Handlers
+    - [ ] Task 9: CaseContextChangedEventHandler
+    - [ ] Task 10: WorkerScheduleEventHandler attemptId
+    - [ ] Task 11: WorkflowExecutionCompletedHandler
+    - [ ] Task 12: Remaining handlers
+  - [ ] Batch 5: Recovery
+    - [ ] Task 13: Cancel implementations
+    - [ ] Task 14: CaseRecoveryParticipant
+    - [ ] Task 15: Context snapshot durability
