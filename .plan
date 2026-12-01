@@ -22,7 +22,7 @@ covers: casehubio/engine#1417
 - [x] casehubio/engine#1417 — Test coverage for filter ops (S/Low)
 - [x] casehubio/engine#1330 — outputProjection integration test (XS/Low)
 - [x] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
-- [ ] casehubio/engine#1401 — Bootstrap failures fail startup ← active
+- [x] casehubio/engine#1401 — Bootstrap failures fail startup
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
