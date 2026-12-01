@@ -19,3 +19,6 @@ covers: casehubio/engine#1413
 - [ ] casehubio/engine#1377 — Handler registry migrate to generic Handler (XS/Low) ← active
 - [ ] casehubio/engine#1349 — DataStore filter ops silent ignore fix
 - [ ] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter
+
+## Deferred
+- [ ] Handler registry migrate to generic Handler (XS / Low) []
