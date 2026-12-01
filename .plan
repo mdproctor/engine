@@ -3,7 +3,8 @@
 ## State
 branch: 
 issue-repo: casehubio/engine
-status: drained
+status: active
+covers: casehubio/engine#1419
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
@@ -24,7 +25,7 @@ status: drained
 - [x] casehubio/engine#1401 — Bootstrap failures fail startup
 - [x] casehubio/engine#1418 — Remove dead 30_000 timeout fallback from handlers (XS/Low)
 - [x] casehubio/engine#1387 — Completion and settlement semantics
-- [ ] casehubio/engine#1419 — signal() should surface rejection for terminal cases (S/Med)
+- [ ] casehubio/engine#1419 — signal() should surface rejection for terminal cases (S/Med) ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
