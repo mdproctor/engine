@@ -20,8 +20,8 @@ covers: casehubio/engine#1417
 - [x] casehubio/engine#1349 — DataStore filter ops silent ignore fix
 - [x] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter
 - [x] casehubio/engine#1417 — Test coverage for filter ops (S/Low)
-- [ ] casehubio/engine#1330 — outputProjection integration test (XS/Low) ← active
-- [ ] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
+- [x] casehubio/engine#1330 — outputProjection integration test (XS/Low)
+- [ ] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low) ← active
 - [ ] casehubio/engine#1401 — Bootstrap failures fail startup
 
 ## Deferred
