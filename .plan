@@ -21,8 +21,8 @@ covers: casehubio/engine#1417
 - [x] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter
 - [x] casehubio/engine#1417 — Test coverage for filter ops (S/Low)
 - [x] casehubio/engine#1330 — outputProjection integration test (XS/Low)
-- [ ] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low) ← active
-- [ ] casehubio/engine#1401 — Bootstrap failures fail startup
+- [x] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
+- [ ] casehubio/engine#1401 — Bootstrap failures fail startup ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
