@@ -14,7 +14,7 @@
 ## State
 branch: issue-1413-jpa-find-non-terminal
 issue-repo: casehubio/engine
-status: active
+status: drained
 covers: casehubio/engine#1413
 
 ## Deferred
