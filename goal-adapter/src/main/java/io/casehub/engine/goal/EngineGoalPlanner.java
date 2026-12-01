@@ -114,7 +114,10 @@ public class EngineGoalPlanner implements GoalPlanner {
 
   static boolean hasGoapMetadata(GoalDefinition goal) {
     Map<String, Object> meta = goal.metadata();
-    return meta.containsKey("effect") || meta.containsKey("cost") || meta.containsKey("benefit");
+    return meta.containsKey("effect")
+        || meta.containsKey("cost")
+        || meta.containsKey("benefit")
+        || meta.containsKey("precondition");
   }
 
   static GoapAction toGoapAction(GoalDefinition goal) {
@@ -132,6 +135,12 @@ public class EngineGoalPlanner implements GoalPlanner {
       if (req instanceof GoalRequirement.Named named) {
         preconditions.put(named.goalName(), true);
       }
+    }
+    if (meta.containsKey("precondition")) {
+      @SuppressWarnings("unchecked")
+      Map<String, Boolean> annotationPreconditions =
+          (Map<String, Boolean>) meta.get("precondition");
+      preconditions.putAll(annotationPreconditions);
     }
 
     double cost = meta.containsKey("cost") ? ((Number) meta.get("cost")).doubleValue() : 1.0;

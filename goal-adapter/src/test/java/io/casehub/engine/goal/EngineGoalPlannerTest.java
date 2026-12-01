@@ -185,4 +185,33 @@ class EngineGoalPlannerTest {
     assertThat(action.cost()).isEqualTo(3.5);
     assertThat(action.benefit()).isEqualTo(0.1);
   }
+
+  @Test
+  void hasGoapMetadataDetectsPrecondition() {
+    GoalDefinition withPrecondition =
+        GoalDefinition.builder("g")
+            .metadata(Map.of("precondition", Map.of("database", false)))
+            .build();
+    assertThat(EngineGoalPlanner.hasGoapMetadata(withPrecondition)).isTrue();
+  }
+
+  @Test
+  void preconditionFromMetadataMergedIntoPreconditions() {
+    GoalDefinition goal =
+        GoalDefinition.builder("install-db")
+            .requires(List.of(GoalRequirement.named("prereq")))
+            .metadata(
+                Map.of(
+                    "precondition", Map.of("database", false),
+                    "effect", Map.of("database", true),
+                    "cost", 5.0))
+            .build();
+
+    var action = EngineGoalPlanner.toGoapAction(goal);
+
+    assertThat(action.preconditions()).containsEntry("prereq", true);
+    assertThat(action.preconditions()).containsEntry("database", false);
+    assertThat(action.effects()).containsEntry("database", true);
+    assertThat(action.cost()).isEqualTo(5.0);
+  }
 }
