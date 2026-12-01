@@ -4,7 +4,7 @@
 branch: issue-1417-filter-ops-tests
 issue-repo: casehubio/engine
 status: active
-covers: casehubio/engine#1417
+covers: casehubio/engine#1418
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
@@ -23,7 +23,7 @@ covers: casehubio/engine#1417
 - [x] casehubio/engine#1330 — outputProjection integration test (XS/Low)
 - [x] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
 - [x] casehubio/engine#1401 — Bootstrap failures fail startup
-- [ ] casehubio/engine#1418 — Remove dead 30_000 timeout fallback from handlers (XS/Low)
+- [ ] casehubio/engine#1418 — Remove dead 30_000 timeout fallback from handlers (XS/Low) ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
