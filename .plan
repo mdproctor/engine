@@ -24,6 +24,7 @@ covers: casehubio/engine#1418
 - [x] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
 - [x] casehubio/engine#1401 — Bootstrap failures fail startup
 - [x] casehubio/engine#1418 — Remove dead 30_000 timeout fallback from handlers (XS/Low)
+- [ ] casehubio/engine#1387 — Completion and settlement semantics
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
