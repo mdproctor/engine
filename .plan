@@ -17,8 +17,8 @@ covers: casehubio/engine#1413
 - [x] casehubio/engine#1378 — Wire HumanTaskRecoveryService as StartupRecoveryParticipant
 - [x] casehubio/engine#1364 — Ambiguous AgentSelector priority fix
 - [x] casehubio/engine#1377 — Handler registry migrate to generic Handler (XS/Low)
-- [ ] casehubio/engine#1349 — DataStore filter ops silent ignore fix ← active
-- [ ] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter
+- [x] casehubio/engine#1349 — DataStore filter ops silent ignore fix
+- [ ] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
