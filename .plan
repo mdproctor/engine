@@ -3,8 +3,8 @@
 ## State
 branch: issue-1413-jpa-find-non-terminal
 issue-repo: casehubio/engine
-status: drained
-covers: casehubio/engine#1413
+status: active
+covers: casehubio/engine#1417
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
@@ -19,7 +19,7 @@ covers: casehubio/engine#1413
 - [x] casehubio/engine#1377 — Handler registry migrate to generic Handler (XS/Low)
 - [x] casehubio/engine#1349 — DataStore filter ops silent ignore fix
 - [x] casehubio/engine#1348 — CaseInstanceQuery count omits free-text filter
-- [ ] casehubio/engine#1417 — Test coverage for filter ops (S/Low)
+- [ ] casehubio/engine#1417 — Test coverage for filter ops (S/Low) ← active
 - [ ] casehubio/engine#1330 — outputProjection integration test (XS/Low)
 - [ ] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
 - [ ] casehubio/engine#1401 — Bootstrap failures fail startup
