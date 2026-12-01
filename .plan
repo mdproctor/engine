@@ -1,7 +1,7 @@
 # Work Plan —
 
 ## State
-branch: 
+branch: issue-1417-filter-ops-tests
 issue-repo: casehubio/engine
 status: active
 covers: casehubio/engine#1417
