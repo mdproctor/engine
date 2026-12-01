@@ -1,10 +1,10 @@
 # Work Plan —
 
 ## State
-branch: issue-1387-completion-settlement
+branch: 
 issue-repo: casehubio/engine
 status: active
-covers: casehubio/engine#1387
+covers: 
 
 ## Queue
 - [x] casehubio/engine#1375 — Wiring smoke test
@@ -24,7 +24,7 @@ covers: casehubio/engine#1387
 - [x] casehubio/engine#1329 — Remove dead timeout fallback (XS/Low)
 - [x] casehubio/engine#1401 — Bootstrap failures fail startup
 - [x] casehubio/engine#1418 — Remove dead 30_000 timeout fallback from handlers (XS/Low)
-- [ ] casehubio/engine#1387 — Completion and settlement semantics ← active
+- [ ] casehubio/engine#1387 — Completion and settlement semantics ← done on issue-1387-completion-settlement
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
