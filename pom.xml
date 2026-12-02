@@ -166,6 +166,7 @@
         <module>annotations</module>
         <module>generator</module>
         <module>goal-adapter</module>
+        <module>desiredstate-adapter</module>
         <module>eidos-routing</module>
         <module>work-adapter</module>
     </modules>
