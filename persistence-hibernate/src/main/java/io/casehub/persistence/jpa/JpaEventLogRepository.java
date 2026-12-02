@@ -24,6 +24,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
+
 import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
@@ -165,7 +166,24 @@ public class JpaEventLogRepository implements EventLogRepository {
         .toList();
   }
 
-  @Override
+    @Override
+    @Transactional
+    public void deleteByCaseAndWorkerAndType(
+            UUID caseId, String workerId, CaseHubEventType type, String tenancyId) {
+        tcm.setTenantContext(tenancyId);
+        em.createQuery(
+                  "DELETE FROM EventLogEntity e"
+                  + " WHERE e.caseId = :caseId AND e.workerId = :workerId"
+                  + " AND e.eventType = :type AND e.tenancyId = :tid")
+          .setParameter("caseId", caseId)
+          .setParameter("workerId", workerId)
+          .setParameter("type", type)
+          .setParameter("tid", tenancyId)
+          .executeUpdate();
+    }
+
+
+    @Override
   @Transactional
   public List<EventLog> findByWorkerAndType(
       String workerId, CaseHubEventType type, String tenancyId) {

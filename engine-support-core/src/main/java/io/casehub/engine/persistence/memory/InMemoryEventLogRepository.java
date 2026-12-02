@@ -143,6 +143,24 @@ public class InMemoryEventLogRepository
   }
 
   @Override
+  public void deleteByCaseAndWorkerAndType(
+      UUID caseId, String workerId, CaseHubEventType type, String tenancyId) {
+    rwLock.writeLock().lock();
+    try {
+      store
+          .values()
+          .removeIf(
+              e ->
+                  tenancyId.equals(e.tenancyId)
+                      && caseId.equals(e.getCaseId())
+                      && workerId.equals(e.getWorkerId())
+                      && type == e.getEventType());
+    } finally {
+      rwLock.writeLock().unlock();
+    }
+  }
+
+  @Override
   public List<EventLog> findByWorkerAndType(
       String workerId, CaseHubEventType type, String tenancyId) {
     rwLock.readLock().lock();

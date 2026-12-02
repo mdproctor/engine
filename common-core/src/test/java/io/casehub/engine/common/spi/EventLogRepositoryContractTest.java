@@ -108,4 +108,37 @@ public abstract class EventLogRepositoryContractTest {
         EventLogQuery.builder(caseId).eventTypes(Set.of(CaseHubEventType.CASE_STARTED)).build();
     assertThat(repository().count(query, tenancyId())).isEqualTo(1);
   }
+
+  @Test
+  void deleteByCaseAndWorkerAndType_removesMatchingEntries() {
+    var workerId = "pattern-worker";
+    var log = new EventLog();
+    log.setCaseId(caseId);
+    log.setEventType(CaseHubEventType.PATTERN_CHECKPOINT);
+    log.setWorkerId(workerId);
+    log.setTimestamp(Instant.now());
+    repository().append(log, tenancyId());
+
+    var other = new EventLog();
+    other.setCaseId(caseId);
+    other.setEventType(CaseHubEventType.PATTERN_CHECKPOINT);
+    other.setWorkerId("other-worker");
+    other.setTimestamp(Instant.now());
+    repository().append(other, tenancyId());
+
+    repository()
+        .deleteByCaseAndWorkerAndType(
+            caseId, workerId, CaseHubEventType.PATTERN_CHECKPOINT, tenancyId());
+
+    assertThat(
+            repository()
+                .findByCaseAndWorkerAndType(
+                    caseId, workerId, CaseHubEventType.PATTERN_CHECKPOINT, tenancyId()))
+        .isEmpty();
+    assertThat(
+            repository()
+                .findByCaseAndWorkerAndType(
+                    caseId, "other-worker", CaseHubEventType.PATTERN_CHECKPOINT, tenancyId()))
+        .hasSize(1);
+  }
 }

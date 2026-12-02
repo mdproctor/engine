@@ -23,11 +23,12 @@ import io.casehub.engine.common.spi.query.EventLogQuery;
 import io.casehub.persistence.jpa.EventLogEntity;
 import io.casehub.persistence.jpa.TenantContextManager;
 import jakarta.persistence.EntityManager;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
-import org.springframework.transaction.annotation.Transactional;
 
 @Transactional
 class SpringJpaEventLogRepository implements EventLogRepository {
@@ -157,7 +158,23 @@ class SpringJpaEventLogRepository implements EventLogRepository {
         .toList();
   }
 
-  @Override
+    @Override
+    public void deleteByCaseAndWorkerAndType(
+            UUID caseId, String workerId, CaseHubEventType type, String tenancyId) {
+        tcm.setTenantContext(tenancyId);
+        em.createQuery(
+                  "DELETE FROM EventLogEntity e"
+                  + " WHERE e.caseId = :caseId AND e.workerId = :workerId"
+                  + " AND e.eventType = :type AND e.tenancyId = :tid")
+          .setParameter("caseId", caseId)
+          .setParameter("workerId", workerId)
+          .setParameter("type", type)
+          .setParameter("tid", tenancyId)
+          .executeUpdate();
+    }
+
+
+    @Override
   public List<EventLog> findByWorkerAndType(
       String workerId, CaseHubEventType type, String tenancyId) {
     tcm.setTenantContext(tenancyId);

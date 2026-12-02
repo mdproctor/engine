@@ -58,6 +58,9 @@ public interface EventLogRepository {
   List<EventLog> findByCaseAndWorkerAndType(
       UUID caseId, String workerId, CaseHubEventType type, String tenancyId);
 
+  default void deleteByCaseAndWorkerAndType(
+      UUID caseId, String workerId, CaseHubEventType type, String tenancyId) {}
+
   /**
    * Same-tenant lookup. Used by SubCaseCompletionService — sub-cases are always in the same tenant.
    * NOT the cross-tenant recovery variant (see {@link
