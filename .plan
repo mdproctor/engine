@@ -7,7 +7,7 @@ status: done
 covers: casehubio/engine#1419
 
 ## Queue
-(empty — issues created during design)
+- [ ] casehubio/engine#1411 — Case evaluation 19s CI latency
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
