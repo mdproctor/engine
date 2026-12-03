@@ -4,10 +4,10 @@
 branch: issue-1419-signal-surface-rejection
 issue-repo: casehubio/engine
 status: done
-covers: casehubio/engine#1419
+covers: casehubio/engine#1411
 
 ## Queue
-- [ ] casehubio/engine#1411 — Case evaluation 19s CI latency
+- [ ] casehubio/engine#1411 — Case evaluation 19s CI latency ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
