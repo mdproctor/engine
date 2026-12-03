@@ -1,7 +1,7 @@
 # Work Plan —
 
 ## State
-branch: issue-1419-signal-surface-rejection
+branch: issue-1411-case-eval-ci-latency
 issue-repo: casehubio/engine
 status: done
 covers: casehubio/engine#1411
