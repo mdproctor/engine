@@ -7,7 +7,7 @@ status: done
 covers: casehubio/engine#1428
 
 ## Queue
-- [ ] casehubio/engine#1411 — Case evaluation 19s CI latency ← done on issue-1411-case-eval-ci-latency
+- [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [ ] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute() ← active
 
 ## Deferred
