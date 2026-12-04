@@ -26,6 +26,7 @@ import io.serverlessworkflow.api.types.Task;
 import io.serverlessworkflow.api.types.TaskItem;
 import io.serverlessworkflow.api.types.TryTask;
 import io.serverlessworkflow.api.types.TryTaskCatch;
+import io.serverlessworkflow.api.types.Use;
 import io.serverlessworkflow.api.types.Workflow;
 import java.util.ArrayList;
 import java.util.List;
@@ -200,5 +201,31 @@ class PlaybookTriageModificationApplicatorTest {
 
     assertThat(original.getDo()).hasSize(originalSize);
     assertThat(original.getDo().getFirst().getName()).isEqualTo(originalFirstName);
+  }
+
+  @Test
+  void useBlock_propagatedToModifiedWorkflow() {
+    Workflow wf = workflow(setTask("step-1"));
+    Use use = new Use().withSecrets(List.of("openai", "anthropic"));
+    wf.setUse(use);
+
+    var result =
+        PlaybookTriageModificationApplicator.apply(
+            wf, List.of(new PlaybookTriageModification.SkipStep("step-1")));
+
+    assertThat(result.workflow().getUse()).isNotNull();
+    assertThat(result.workflow().getUse().getSecrets()).containsExactly("openai", "anthropic");
+  }
+
+  @Test
+  void useBlock_nullUse_notPropagated() {
+    Workflow wf = workflow(setTask("step-1"));
+    // no use set
+
+    var result =
+        PlaybookTriageModificationApplicator.apply(
+            wf, List.of(new PlaybookTriageModification.SkipStep("step-1")));
+
+    assertThat(result.workflow().getUse()).isNull();
   }
 }
