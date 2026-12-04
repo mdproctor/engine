@@ -1,14 +1,14 @@
 # Work Plan —
 
 ## State
-branch: issue-1411-case-eval-ci-latency
+branch: 
 issue-repo: casehubio/engine
 status: done
-covers: casehubio/engine#1411
+covers: casehubio/engine#1428
 
 ## Queue
-- [ ] casehubio/engine#1411 — Case evaluation 19s CI latency ← active
-- [ ] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
+- [ ] casehubio/engine#1411 — Case evaluation 19s CI latency ← done on issue-1411-case-eval-ci-latency
+- [ ] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute() ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
