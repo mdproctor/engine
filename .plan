@@ -8,6 +8,7 @@ covers: casehubio/engine#1411
 
 ## Queue
 - [ ] casehubio/engine#1411 — Case evaluation 19s CI latency ← active
+- [ ] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
