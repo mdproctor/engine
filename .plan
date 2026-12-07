@@ -15,7 +15,7 @@ covers: casehubio/engine#1396
     - [x] Task 1: CompletionResult enum and terminal guard
     - [x] Task 2: Convert POJOs to CDI beans
   - [ ] Batch 2: Gate+Retry
-    - [ ] Task 3: Quorum gate routing
+    - [x] Task 3: Quorum gate routing
     - [ ] Task 4: Tenancy bounded retries compensation
   - [ ] Batch 3: Reconcile+Cancel
     - [ ] Task 5: DelegatedItemReconciler
