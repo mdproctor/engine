@@ -1,16 +1,16 @@
 # Work Plan —
 
 ## State
-branch: issue-1396-work-adapter-reliability
+branch: 
 issue-repo: casehubio/engine
 status: drained
-covers: casehubio/engine#1396
+covers: 
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
 - [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
-- [ ] casehubio/engine#1396 — Work-adapter reliability ← active
+- [ ] casehubio/engine#1396 — Work-adapter reliability ← done on issue-1396-work-adapter-reliability
   - [ ] Batch 1: Batch 3
     - [ ] Task 1: Reconcile+Cancel:Task 5: DelegatedItemReconciler
     - [ ] Task 2: Reconcile+Cancel:Task 6: Terminal case cancellation
