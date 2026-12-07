@@ -2,7 +2,7 @@
 
 ## State
 status: active
-branch: 
+branch: issue-1431-pattern-projection-test
 covers: casehubio/engine#1431
 
 ## Queue
