@@ -2,8 +2,8 @@
 
 ## State
 status: active
-
 branch: issue-1430-patternview-api-projection
+
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
