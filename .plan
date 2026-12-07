@@ -14,6 +14,7 @@ covers:
   - [ ] Batch 1: Batch 3
     - [ ] Task 1: Reconcile+Cancel:Task 5: DelegatedItemReconciler
     - [ ] Task 2: Reconcile+Cancel:Task 6: Terminal case cancellation
+- [ ] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med)
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
