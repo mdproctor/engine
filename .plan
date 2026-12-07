@@ -12,8 +12,8 @@ covers: casehubio/engine#1428
 - [ ] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper ← active
   - [x] Batch 1: JQ Sandbox
     - [x] Task 1: SafeJqScope and JQEvaluator sandbox
-  - [ ] Batch 2: Actor-State Auth
-    - [ ] Task 2: Replace PermitAll with Authenticated
+  - [x] Batch 2: Actor-State Auth
+    - [x] Task 2: Replace PermitAll with Authenticated
   - [ ] Batch 3: Spring Mapper
     - [ ] Task 3: ConditionalOnBean guard and test
 - [ ] casehubio/engine#1396 — Work-adapter reliability
