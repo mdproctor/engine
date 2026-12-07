@@ -12,7 +12,7 @@ branch: issue-1430-patternview-api-projection
 - [ ] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med) ← active
   - [ ] Batch 1: Cross-repo+Foundation
     - [x] Task 1: Store PatternDefinition on PatternWorkerFunction
-    - [ ] Task 2: PatternView sealed hierarchy and category records
+    - [x] Task 2: PatternView sealed hierarchy and category records
     - [ ] Task 3: Supporting view records
   - [ ] Batch 2: Projection+Endpoint
     - [ ] Task 4: PatternProjection with tests
