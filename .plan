@@ -11,6 +11,20 @@ covers: casehubio/engine#1396
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
 - [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
 - [ ] casehubio/engine#1396 — Work-adapter reliability ← active
+  - [ ] Batch 1: CDI+Result
+    - [ ] Task 1: CompletionResult enum and terminal guard
+    - [ ] Task 2: Convert POJOs to CDI beans
+  - [ ] Batch 2: Gate+Retry
+    - [ ] Task 3: Quorum gate routing
+    - [ ] Task 4: Tenancy bounded retries compensation
+  - [ ] Batch 3: Reconcile+Cancel
+    - [ ] Task 5: DelegatedItemReconciler
+    - [ ] Task 6: Terminal case cancellation
+  - [ ] Batch 4: CloudEvent
+    - [ ] Task 7: Persist-first and deterministic IDs
+    - [ ] Task 8: Consumer tenant verification and retry
+  - [ ] Batch 5: PlanningCore
+    - [ ] Task 9: Terminal guard in planning-core applier
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
