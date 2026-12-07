@@ -9,13 +9,7 @@ covers: casehubio/engine#1396
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
-- [ ] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper ← done on issue-1403-quick-security-fixes
-  - [x] Batch 1: JQ Sandbox
-    - [x] Task 1: SafeJqScope and JQEvaluator sandbox
-  - [x] Batch 2: Actor-State Auth
-    - [x] Task 2: Replace PermitAll with Authenticated
-  - [x] Batch 3: Spring Mapper
-    - [x] Task 3: ConditionalOnBean guard and test
+- [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
 - [ ] casehubio/engine#1396 — Work-adapter reliability ← active
 
 ## Deferred
