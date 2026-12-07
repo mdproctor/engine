@@ -14,8 +14,8 @@ covers: casehubio/engine#1428
     - [x] Task 1: SafeJqScope and JQEvaluator sandbox
   - [x] Batch 2: Actor-State Auth
     - [x] Task 2: Replace PermitAll with Authenticated
-  - [ ] Batch 3: Spring Mapper
-    - [ ] Task 3: ConditionalOnBean guard and test
+  - [x] Batch 3: Spring Mapper
+    - [x] Task 3: ConditionalOnBean guard and test
 - [ ] casehubio/engine#1396 — Work-adapter reliability
 
 ## Deferred
