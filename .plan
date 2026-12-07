@@ -10,14 +10,7 @@ covers: casehubio/engine#1431
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
 - [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
 - [x] casehubio/engine#1396 — Work-adapter reliability
-- [ ] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med) ← done on issue-1430-patternview-api-projection
-  - [x] Batch 1: Cross-repo+Foundation
-    - [x] Task 1: Store PatternDefinition on PatternWorkerFunction
-    - [x] Task 2: PatternView sealed hierarchy and category records
-    - [x] Task 3: Supporting view records
-  - [x] Batch 2: Projection+Endpoint
-    - [x] Task 4: PatternProjection with tests
-    - [x] Task 5: Wire endpoint through EngineCaseDefinitionApi
+- [x] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med)
 - [ ] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low) ← active
 
 ## Deferred
