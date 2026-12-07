@@ -2,20 +2,25 @@
 
 ## Last Session
 
-Completed all 15 tasks across 5 batches for #1386 (Core serialisation architecture). This session delivered Tasks 11–15: WorkflowExecutionCompletedHandler migration (core/observer split), CaseStartedEventHandler and CaseTimeoutEnforcer migrations, cancel() on all three scheduler backends, CaseRecoveryParticipant for startup recovery, and snapshot-per-mutation durability. The implementation plan for #1386 is fully complete.
+Completed #1430 (PatternView API projection). Built the full three-layer projection: 27 view records (PatternView sealed interface + 8 category records + 18 supporting views), PatternProjection with exhaustive pattern matching over 9 PatternDefinition subtypes, endpoint wired through EngineCaseDefinitionApi → CaseDefinitionService → DefaultEngineCaseDefinitionApi. Cross-repo change stores PatternDefinition on PatternWorkerFunction in agency/engine-adapter-core.
+
+Code review found and fixed: 5 missing Swarm view records, JudgmentSpec mapping (was returning null), DecompositionSpec.Static methods, TerminationSpec.AllAgreed resolvedStatuses, silent exception swallowing in the provider.
 
 ## Immediate Next Step
 
-Branch has 20+ commits — needs squash review (`/git-squash`) before landing via `work end`. After landing #1386, the remaining Phase 2 epic items (#1387–#1392) are independent and can be tackled in separate branches.
+Branch has 7 commits (2 design, 5 implementation) — needs squash review before landing via work end. After landing, follow-up issue #1431 (XS/Low) adds test coverage for HTN, agent subtypes, and governance detail.
+
+## Cross-Repo Changes
+
+Agency repo has 2 commits on its current branch for #1430:
+- `feat(#1430): store PatternDefinition on PatternWorkerFunction`
+- `fix(#1430): log warning on PatternDefinition deserialization failure`
+
+These need to land in the agency repo before the engine changes can compile against the published artifact.
 
 ## References
 
-- Spec: `docs/specs/issue-1386-core-serialisation-architecture/2026-11-30-core-serialisation-architecture-design.md`
-- Plan: `$WORKSPACE/plans/2026-11-30-core-serialisation-architecture.md`
-- Work notes: `.notes/queue/phase-1-test-harness/WORK-NOTES.md`
-- Diary: `docs/blog/2026-11-30-mdp01-the-serialiser-that-cases-deserve.md`
-
-## Known Issues
-
-- `SignalDedupExtendedTest` CDI failure (pre-existing TenantContextManager ambiguity from H2PersistenceProducers) blocks full @QuarkusTest suite
-- `MAX_TRANSIENT_RETRIES` and `eventLogRepository` on serialiser declared but unused — transient retry deferred
+- Spec: `docs/specs/issue-1430-patternview-api-projection/2026-12-07-patternview-api-projection-design.md`
+- Plan: `.notes/plans/2026-12-07-patternview-api-projection.md`
+- Diary: `docs/blog/2026-12-07-mdp02-the-data-was-already-there.md`
+- Follow-up: casehubio/engine#1431 (remaining test coverage)
