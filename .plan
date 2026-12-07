@@ -15,7 +15,7 @@ branch: issue-1430-patternview-api-projection
     - [x] Task 2: PatternView sealed hierarchy and category records
     - [x] Task 3: Supporting view records
   - [ ] Batch 2: Projection+Endpoint
-    - [ ] Task 4: PatternProjection with tests
+    - [x] Task 4: PatternProjection with tests
     - [ ] Task 5: Wire endpoint through EngineCaseDefinitionApi
 
 ## Deferred
