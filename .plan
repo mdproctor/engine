@@ -14,9 +14,9 @@ branch: issue-1430-patternview-api-projection
     - [x] Task 1: Store PatternDefinition on PatternWorkerFunction
     - [x] Task 2: PatternView sealed hierarchy and category records
     - [x] Task 3: Supporting view records
-  - [ ] Batch 2: Projection+Endpoint
+  - [x] Batch 2: Projection+Endpoint
     - [x] Task 4: PatternProjection with tests
-    - [ ] Task 5: Wire endpoint through EngineCaseDefinitionApi
+    - [x] Task 5: Wire endpoint through EngineCaseDefinitionApi
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
