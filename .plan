@@ -11,9 +11,9 @@ covers: casehubio/engine#1396
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
 - [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
 - [ ] casehubio/engine#1396 — Work-adapter reliability ← active
-  - [ ] Batch 1: CDI+Result
+  - [x] Batch 1: CDI+Result
     - [x] Task 1: CompletionResult enum and terminal guard
-    - [ ] Task 2: Convert POJOs to CDI beans
+    - [x] Task 2: Convert POJOs to CDI beans
   - [ ] Batch 2: Gate+Retry
     - [ ] Task 3: Quorum gate routing
     - [ ] Task 4: Tenancy bounded retries compensation
