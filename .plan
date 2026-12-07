@@ -17,6 +17,7 @@ branch: issue-1430-patternview-api-projection
   - [x] Batch 2: Projection+Endpoint
     - [x] Task 4: PatternProjection with tests
     - [x] Task 5: Wire endpoint through EngineCaseDefinitionApi
+- [ ] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low)
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
