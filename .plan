@@ -1,7 +1,7 @@
 # Work Plan —
 
 ## State
-branch: 
+branch: issue-1396-work-adapter-reliability
 issue-repo: casehubio/engine
 status: drained
 covers: casehubio/engine#1396
