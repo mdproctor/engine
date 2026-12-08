@@ -4,6 +4,7 @@
 status: active
 covers: casehubio/engine#1429
 
+branch: issue-1429-agent-capability-ctor
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
