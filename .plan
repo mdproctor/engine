@@ -2,8 +2,8 @@
 
 ## State
 status: active
-covers: casehubio/engine#1410
-branch: issue-1410-llm-signal-sqlite-fixes
+covers: casehubio/engine#1405
+branch: 
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -13,8 +13,8 @@ branch: issue-1410-llm-signal-sqlite-fixes
 - [x] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med)
 - [x] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low)
 - [ ] casehubio/engine#1429 — Update_AgentCapability_constructor ← done on issue-1429-agent-capability-ctor
-- [ ] casehubio/engine#1410 — Small_fixes_LLM_parsing_signal_SQLite ← active
-- [ ] casehubio/engine#1405 — REST_endpoint_correctness
+- [ ] casehubio/engine#1410 — Small_fixes_LLM_parsing_signal_SQLite ← done on issue-1410-llm-signal-sqlite-fixes
+- [ ] casehubio/engine#1405 — REST_endpoint_correctness ← active
 - [ ] casehubio/engine#1412 — Audit_CDI_event_adapters
 
 ## Deferred
