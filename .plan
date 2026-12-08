@@ -3,7 +3,7 @@
 ## State
 status: active
 covers: casehubio/engine#1412
-branch: 
+branch: issue-1412-cdi-event-adapter-audit
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
