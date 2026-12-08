@@ -2,25 +2,17 @@
 
 ## Last Session
 
-Completed #1430 (PatternView API projection). Built the full three-layer projection: 27 view records (PatternView sealed interface + 8 category records + 18 supporting views), PatternProjection with exhaustive pattern matching over 9 PatternDefinition subtypes, endpoint wired through EngineCaseDefinitionApi → CaseDefinitionService → DefaultEngineCaseDefinitionApi. Cross-repo change stores PatternDefinition on PatternWorkerFunction in agency/engine-adapter-core.
+Completed #1431 (PatternProjectionTest coverage). Added 3 tests: HTN recursive TaskNodeView mapping, all 5 AgentRefSpec subtypes (including Channel.channelId and Composed.pattern recursive), and full GovernanceView with all 4 sub-views. 10/10 tests green, review clean, landed and closed.
 
-Code review found and fixed: 5 missing Swarm view records, JudgmentSpec mapping (was returning null), DecompositionSpec.Static methods, TerminationSpec.AllAgreed resolvedStatuses, silent exception swallowing in the provider.
+## Queue
+
+4 items queued in priority order:
+
+1. casehubio/engine#1429 — Update AgentCapability constructor for supportedInteractions (XS/Low)
+2. casehubio/engine#1410 — Small fixes: LLM parsing, signal strength, SQLite types (S/Low)
+3. casehubio/engine#1405 — REST endpoint correctness (S/Low)
+4. casehubio/engine#1412 — Audit CDI event adapters: 33 event bus hops (M/Med)
 
 ## Immediate Next Step
 
-Branch has 7 commits (2 design, 5 implementation) — needs squash review before landing via work end. After landing, follow-up issue #1431 (XS/Low) adds test coverage for HTN, agent subtypes, and governance detail.
-
-## Cross-Repo Changes
-
-Agency repo has 2 commits on its current branch for #1430:
-- `feat(#1430): store PatternDefinition on PatternWorkerFunction`
-- `fix(#1430): log warning on PatternDefinition deserialization failure`
-
-These need to land in the agency repo before the engine changes can compile against the published artifact.
-
-## References
-
-- Spec: `docs/specs/issue-1430-patternview-api-projection/2026-12-07-patternview-api-projection-design.md`
-- Plan: `.notes/plans/2026-12-07-patternview-api-projection.md`
-- Diary: `docs/blog/2026-12-07-mdp02-the-data-was-already-there.md`
-- Follow-up: casehubio/engine#1431 (remaining test coverage)
+`work start` picks up #1429 — a one-line constructor fix where casehub-eidos#288 added supportedInteractions as the 14th record component on AgentCapability.
