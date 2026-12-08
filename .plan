@@ -3,7 +3,7 @@
 ## State
 status: active
 covers: casehubio/engine#1434
-branch: 
+branch: issue-1434-pagination-hasmore-acl
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
