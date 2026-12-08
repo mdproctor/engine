@@ -3,7 +3,7 @@
 ## State
 status: active
 covers: casehubio/engine#1405
-branch: 
+branch: issue-1405-rest-endpoint-correctness
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
