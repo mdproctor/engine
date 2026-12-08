@@ -3,7 +3,7 @@
 ## State
 status: active
 covers: casehubio/engine#1435
-branch: 
+branch: issue-1435-typed-exception-mapper
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
