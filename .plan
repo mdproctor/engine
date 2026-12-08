@@ -3,7 +3,7 @@
 ## State
 status: active
 covers: casehubio/engine#1410
-branch: 
+branch: issue-1410-llm-signal-sqlite-fixes
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
