@@ -11,7 +11,7 @@ covers:
 - [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
 - [x] casehubio/engine#1396 — Work-adapter reliability
 - [x] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med)
-- [ ] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low) ← done on issue-1431-pattern-projection-test
+- [x] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low)
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
