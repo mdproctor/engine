@@ -16,6 +16,8 @@ branch:
 - [ ] casehubio/engine#1410 — Small_fixes_LLM_parsing_signal_SQLite ← done on issue-1410-llm-signal-sqlite-fixes
 - [ ] casehubio/engine#1405 — REST_endpoint_correctness ← done on issue-1405-rest-endpoint-correctness
 - [ ] casehubio/engine#1412 — Audit_CDI_event_adapters ← done on issue-1412-cdi-event-adapter-audit
+- [ ] casehubio/engine#1434 — Pagination hasMore inaccurate after ACL filtering
+- [ ] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
