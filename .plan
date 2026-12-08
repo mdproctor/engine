@@ -12,7 +12,7 @@ branch:
 - [x] casehubio/engine#1396 — Work-adapter reliability
 - [x] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med)
 - [x] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low)
-- [ ] casehubio/engine#1429 — Update_AgentCapability_constructor ← done on issue-1429-agent-capability-ctor
+- [x] casehubio/engine#1429 — Update_AgentCapability_constructor
 - [ ] casehubio/engine#1410 — Small_fixes_LLM_parsing_signal_SQLite ← done on issue-1410-llm-signal-sqlite-fixes
 - [ ] casehubio/engine#1405 — REST_endpoint_correctness ← done on issue-1405-rest-endpoint-correctness
 - [ ] casehubio/engine#1412 — Audit_CDI_event_adapters ← done on issue-1412-cdi-event-adapter-audit
