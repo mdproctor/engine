@@ -1,9 +1,9 @@
 # Work Plan —
 
 ## State
-status: active
-covers: casehubio/engine#1435
-branch: issue-1435-typed-exception-mapper
+status: drained
+covers: 
+branch: 
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -17,7 +17,7 @@ branch: issue-1435-typed-exception-mapper
 - [x] casehubio/engine#1405 — REST_endpoint_correctness
 - [x] casehubio/engine#1412 — Audit_CDI_event_adapters
 - [ ] casehubio/engine#1434 — Pagination hasMore inaccurate after ACL filtering ← done on issue-1434-pagination-hasmore-acl
-- [ ] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions ← active
+- [ ] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions ← done on issue-1435-typed-exception-mapper
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
