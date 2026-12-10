@@ -1,8 +1,9 @@
 # Work Plan —
 
 ## State
-status: drained
+status: active
 branch: issue-1436-pattern-projection-spi
+covers: casehubio/engine#1436
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -17,7 +18,7 @@ branch: issue-1436-pattern-projection-spi
 - [x] casehubio/engine#1412 — Audit_CDI_event_adapters
 - [x] casehubio/engine#1434 — Pagination hasMore inaccurate after ACL filtering
 - [x] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions
-- [ ] casehubio/engine#1436 — Move-PatternProjection-behind-SPI
+- [ ] casehubio/engine#1436 — Move-PatternProjection-behind-SPI ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
