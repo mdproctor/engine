@@ -2,6 +2,7 @@
 
 ## State
 status: active
+covers: casehubio/engine#1373
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -17,7 +18,7 @@ status: active
 - [x] casehubio/engine#1434 — Pagination hasMore inaccurate after ACL filtering
 - [x] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions
 - [x] casehubio/engine#1436 — Move-PatternProjection-behind-SPI
-- [ ] casehubio/engine#1373 — EngineRestartHarness-JPA-restart-simulation
+- [ ] casehubio/engine#1373 — EngineRestartHarness-JPA-restart-simulation ← active
 - [ ] casehubio/engine#1374 — Failure-injection-helpers
 - [ ] casehubio/engine#1375 — Wiring-smoke-test
 - [ ] casehubio/engine#1386 — Core-serialisation-architecture
