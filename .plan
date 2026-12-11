@@ -21,8 +21,8 @@ branch:
 - [x] casehubio/engine#1436 — Move-PatternProjection-behind-SPI
 - [ ] casehubio/engine#1373 — EngineRestartHarness-JPA-restart-simulation ← done on issue-1373-engine-restart-harness-jpa
 - [x] casehubio/engine#1374 — Failure-injection-helpers
-- [ ] casehubio/engine#1375 — Wiring-smoke-test ← active
-- [ ] casehubio/engine#1386 — Core-serialisation-architecture
+- [x] casehubio/engine#1375 — Wiring-smoke-test
+- [ ] casehubio/engine#1386 — Core-serialisation-architecture ← active
 - [ ] casehubio/engine#1387 — Completion-and-settlement-semantics
 - [ ] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
 - [ ] casehubio/engine#1389 — Flow-wiring-and-validation
