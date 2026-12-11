@@ -4,6 +4,7 @@
 status: active
 covers: casehubio/engine#1373
 
+branch: issue-1373-engine-restart-harness-jpa
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
