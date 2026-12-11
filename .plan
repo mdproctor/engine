@@ -23,8 +23,8 @@ branch:
 - [x] casehubio/engine#1374 — Failure-injection-helpers
 - [x] casehubio/engine#1375 — Wiring-smoke-test
 - [x] casehubio/engine#1386 — Core-serialisation-architecture
-- [ ] casehubio/engine#1387 — Completion-and-settlement-semantics ← active
-- [ ] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
+- [x] casehubio/engine#1387 — Completion-and-settlement-semantics
+- [ ] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests ← active
 - [ ] casehubio/engine#1389 — Flow-wiring-and-validation
 - [ ] casehubio/engine#1390 — Planning-robustness
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
