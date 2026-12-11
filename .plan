@@ -25,6 +25,13 @@ branch: issue-1388-db-scheduler-retry
 - [x] casehubio/engine#1386 — Core-serialisation-architecture
 - [x] casehubio/engine#1387 — Completion-and-settlement-semantics
 - [ ] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests ← active
+  - [ ] Batch 1: Core fixes
+    - [ ] Task 1: Fresh retry instance id (F1)
+    - [ ] Task 2: Remove scheduler-level retry (F15)
+    - [ ] Task 3: Fix active-work accounting (F21)
+  - [ ] Batch 2: F14 alignment
+    - [ ] Task 4: Prefix-based cancel and exists
+    - [ ] Task 5: Replace semantics and cron-state guard
 - [ ] casehubio/engine#1389 — Flow-wiring-and-validation
 - [ ] casehubio/engine#1390 — Planning-robustness
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
