@@ -20,8 +20,8 @@ branch:
 - [x] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions
 - [x] casehubio/engine#1436 — Move-PatternProjection-behind-SPI
 - [ ] casehubio/engine#1373 — EngineRestartHarness-JPA-restart-simulation ← done on issue-1373-engine-restart-harness-jpa
-- [ ] casehubio/engine#1374 — Failure-injection-helpers ← active
-- [ ] casehubio/engine#1375 — Wiring-smoke-test
+- [x] casehubio/engine#1374 — Failure-injection-helpers
+- [ ] casehubio/engine#1375 — Wiring-smoke-test ← active
 - [ ] casehubio/engine#1386 — Core-serialisation-architecture
 - [ ] casehubio/engine#1387 — Completion-and-settlement-semantics
 - [ ] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
