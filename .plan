@@ -1,7 +1,7 @@
 # Work Plan —
 
 ## State
-status: drained
+status: active
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
