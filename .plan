@@ -3,7 +3,7 @@
 ## State
 status: active
 covers: casehubio/engine#1374
-branch: 
+branch: issue-1388-db-scheduler-retry
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
