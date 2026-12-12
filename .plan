@@ -2,8 +2,6 @@
 
 ## State
 status: active
-covers: casehubio/engine#1374
-branch: issue-1388-db-scheduler-retry
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -24,15 +22,8 @@ branch: issue-1388-db-scheduler-retry
 - [x] casehubio/engine#1375 — Wiring-smoke-test
 - [x] casehubio/engine#1386 — Core-serialisation-architecture
 - [x] casehubio/engine#1387 — Completion-and-settlement-semantics
-- [ ] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests ← active
-  - [x] Batch 1: Core fixes
-    - [x] Task 1: Fresh retry instance id (F1)
-    - [x] Task 2: Remove scheduler-level retry (F15)
-    - [x] Task 3: Fix active-work accounting (F21)
-  - [x] Batch 2: F14 alignment
-    - [x] Task 4: Prefix-based cancel and exists
-    - [x] Task 5: Replace semantics and cron-state guard
-- [ ] casehubio/engine#1389 — Flow-wiring-and-validation
+- [x] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
+- [ ] casehubio/engine#1389 — Flow-wiring-and-validation ← active
 - [ ] casehubio/engine#1390 — Planning-robustness
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics
