@@ -29,9 +29,9 @@ branch: issue-1388-db-scheduler-retry
     - [x] Task 1: Fresh retry instance id (F1)
     - [x] Task 2: Remove scheduler-level retry (F15)
     - [x] Task 3: Fix active-work accounting (F21)
-  - [ ] Batch 2: F14 alignment
+  - [x] Batch 2: F14 alignment
     - [x] Task 4: Prefix-based cancel and exists
-    - [ ] Task 5: Replace semantics and cron-state guard
+    - [x] Task 5: Replace semantics and cron-state guard
 - [ ] casehubio/engine#1389 — Flow-wiring-and-validation
 - [ ] casehubio/engine#1390 — Planning-robustness
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
