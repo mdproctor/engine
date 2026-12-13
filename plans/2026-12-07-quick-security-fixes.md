@@ -28,7 +28,7 @@
 ### Task 1: SafeJqScope and JQEvaluator sandbox
 
 **Files:**
-- Create: `common-core/src/main/java/io/casehub/engine/common/internal/jq/SafeJqScope.java`
+- Create: `../../../agency/api/src/main/java/io/casehub/api/jq/SafeJqScope.java`
 - Modify: `common-core/src/main/java/io/casehub/engine/common/internal/jq/JQEvaluator.java`
 - Create: `common-core/src/test/java/io/casehub/engine/common/internal/jq/SafeJqScopeTest.java`
 - Create: `common-core/src/test/java/io/casehub/engine/common/internal/jq/JQEvaluatorSandboxTest.java`
