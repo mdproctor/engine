@@ -25,7 +25,7 @@ covers: casehubio/engine#1390
 - [x] casehubio/engine#1386 — Core-serialisation-architecture
 - [x] casehubio/engine#1387 — Completion-and-settlement-semantics
 - [x] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
-- [ ] casehubio/engine#1389 — Flow-wiring-and-validation ← done on issue-1389-flow-wiring-validation
+- [x] casehubio/engine#1389 — Flow-wiring-and-validation
 - [ ] casehubio/engine#1390 — Planning-robustness ← active
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics
