@@ -14,15 +14,15 @@
 
 ## D2: Adaptation ordering within PlanItemTransitionService
 
-**Choice:** Synchronous after compound eval, in its own try/catch
+**Choice:** Synchronous before compound eval, in its own try/catch — preserving the current code ordering (adaptation → compound eval)
 **Alternatives:**
-- Adaptation before compound eval (current PlanItemCompletionHandler order) — an adaptation failure prevents compound evaluation entirely (PLAN-07).
+- Adaptation after compound eval — creates a semantic regression under All semantics: compound eval fires first, finds the compound unreachable (one participant FAULTED), and faults it before adaptation can repair via replaceCompound. Identified during R1 design review.
 - Async dispatch — adaptation fires as a separate event. Fully decoupled but adds ordering complexity with CONTEXT_CHANGED and the next select() cycle. The generation check that prevents double-adaptation is simpler when synchronous.
-**Rationale:** Compound eval must succeed regardless of adaptation health. Adaptation can modify the plan structure via replaceCompound, but compound eval has already completed for this transition — the structural change affects future evaluations, not the current one. Synchronous keeps the generation check simple.
+**Rationale:** Adaptation must run before compound eval so it can repair the compound structure (via replaceCompound) before unreachability evaluation faults it. The try/catch wrapper fixes PLAN-07: if adaptation throws, compound eval runs on the unmodified compound. If adaptation succeeds and replaces the compound, compound eval sees the new structure and correctly evaluates reachability. This preserves the current working ordering in PlanItemCompletionHandler (lines 134-139) and WorkerRetryExhaustionHandler (lines 118-129).
 **Trade-offs:** Adaptation still blocks the handler thread (up to 120s for LLM calls). This is existing behavior. The LLM call happens inside the adaptation evaluator's semaphore, not inside the transition service. The service calls adaptation, adaptation acquires its own concurrency controls.
-**Sources:** PLAN-07 (adaptation failure aborts completion), DefaultPlanAdaptationEvaluator semaphore + generation check, PlanItemCompletionHandler:130-139
-**Exploration:** quick
-**Status:** captured
+**Sources:** PLAN-07 (adaptation failure aborts completion), DefaultPlanAdaptationEvaluator semaphore + generation check, PlanItemCompletionHandler:130-139, R1 design review (R1-02)
+**Exploration:** deep-analysis
+**Status:** revised (R1 review)
 
 ## D3: Compound completion model — Primitive exclusion
 
@@ -63,16 +63,16 @@
 
 ## D6: Replanning lock granularity
 
-**Choice:** Per-case plan lock for plan tree mutations (replaceCompound, promoteToCompound). The existing per-compound adaptation lock stays for its own purpose (preventing double-adaptation of the same compound). LLM call happens outside the plan lock.
+**Choice:** Per-case ReentrantReadWriteLock. Write lock for structural mutations (replaceCompound, promoteToCompound, initial configuration). Read lock for multi-map read sequences (evaluateCompletion, hasAnyFaultedParticipant, getCompoundsByStatus, CompoundCompletionEvaluator.evaluate). The existing per-compound adaptation lock stays for its own purpose (preventing double-adaptation of the same compound). LLM call happens outside the plan lock.
 **Alternatives:**
 - Per-compound lock only — too narrow. replaceCompound touches 7 shared maps (definitions, definitionStates, childrenIndex, parentIndex, agenda, itemsById, latestByBinding). A concurrent select() or compound eval operating on the same case can see inconsistent state between maps even if the compound-level lock is held.
 - Global lock — too coarse. Different cases are independent.
 - No lock, rely on ConcurrentHashMap atomicity — ConcurrentHashMap provides atomic per-key operations but NOT atomic multi-key operations. replaceCompound needs consistency across multiple maps.
 **Rationale:** The plan model is per-case. All map operations within replaceCompound must be atomic from the perspective of any concurrent reader (select(), evaluateCompletion, CompoundCompletionEvaluator). A per-case lock is the natural granularity. The LLM call in adaptation (up to 120s) happens before the lock is acquired — the lock only protects the structural swap.
 **Trade-offs:** Per-case lock prevents concurrent adaptation application for different compounds in the same case. This is acceptable — adaptation of compound A modifying the plan structure while compound B is being evaluated would create inconsistencies regardless. The adaptation evaluator's semaphore limits total concurrent LLM calls; the per-case lock limits concurrent plan mutations.
-**Sources:** PLAN-06 (replaceCompound not atomic), DefaultCasePlanModel data structures (7 ConcurrentHashMaps), CompoundLockRegistry (exists but unused by adaptation), DefaultPlanAdaptationEvaluator.compoundLocks
+**Sources:** PLAN-06 (replaceCompound not atomic), DefaultCasePlanModel data structures (7 ConcurrentHashMaps), CompoundLockRegistry (exists but unused by adaptation), DefaultPlanAdaptationEvaluator.compoundLocks, R1 design review (R1-04)
 **Exploration:** deep-analysis
-**Status:** captured
+**Status:** revised (R1 review) — upgraded from ReentrantLock to ReentrantReadWriteLock to protect concurrent readers
 
 ## D7: ESCALATED exit path
 
