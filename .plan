@@ -27,6 +27,17 @@ covers: casehubio/engine#1390
 - [x] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
 - [x] casehubio/engine#1389 — Flow-wiring-and-validation
 - [ ] casehubio/engine#1390 — Planning-robustness ← active
+  - [ ] Batch 1: Spine
+    - [ ] Task 1: TransitionContext and PlanItemTransitionService
+    - [ ] Task 2: Migrate handlers to transition service
+  - [ ] Batch 2: Compounds
+    - [ ] Task 3: evaluateCompletion and evaluateUnreachability
+    - [ ] Task 4: terminateCompound cascading
+  - [ ] Batch 3: Replanning
+    - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
+    - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
+  - [ ] Batch 4: Compensation
+    - [ ] Task 7: Source from PlanItemStore and fix lifecycle
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 
