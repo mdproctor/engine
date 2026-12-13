@@ -43,14 +43,7 @@ tasks: - [x] Batch 1: Spine
 - [x] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
 - [x] casehubio/engine#1389 — Flow-wiring-and-validation
 - [x] casehubio/engine#1390 — Planning-robustness
-- [ ] casehubio/engine#1391 — Sub-case-lifecycle ← done on issue-1391-sub-case-lifecycle
-  - [x] Batch 1: Completion fixes
-    - [x] Task 1: Load parent on cache miss
-    - [x] Task 2: Generalise failPlanItem
-    - [x] Task 3: Fault propagation in ungrouped path
-  - [x] Batch 2: SUBCASE_STARTED ordering
-    - [x] Task 4: Add startCase overload with pre-allocated UUID
-    - [x] Task 5: Reorder handler write SUBCASE_STARTED first
+- [x] casehubio/engine#1391 — Sub-case-lifecycle
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics ← active
 - [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 
