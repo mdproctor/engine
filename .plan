@@ -5,16 +5,16 @@ status: active
 branch: issue-1390-planning-robustness
 covers: casehubio/engine#1390
 tasks: - [x] Batch 1: Spine
-    - [x] Task 1: TransitionContext and PlanItemTransitionService
-    - [x] Task 2: Migrate handlers to transition service
-  - [x] Batch 2: Compounds
-    - [x] Task 3: evaluateCompletion and evaluateUnreachability
-    - [x] Task 4: terminateCompound cascading
-  - [ ] Batch 3: Replanning
-    - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
-    - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
-  - [ ] Batch 4: Compensation
-    - [ ] Task 7: Source from PlanItemStore and fix lifecycle
+- [x] Task 1: TransitionContext and PlanItemTransitionService
+- [x] Task 2: Migrate handlers to transition service
+- [x] Batch 2: Compounds
+- [x] Task 3: evaluateCompletion and evaluateUnreachability
+- [x] Task 4: terminateCompound cascading
+- [ ] Batch 3: Replanning
+- [ ] Task 5: ReadWriteLock and replaceCompound atomicity
+- [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
+- [ ] Batch 4: Compensation
+- [ ] Task 7: Source from PlanItemStore and fix lifecycle
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
