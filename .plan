@@ -45,7 +45,7 @@ tasks: - [x] Batch 1: Spine
 - [x] casehubio/engine#1390 — Planning-robustness
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle ← active
   - [ ] Batch 1: Completion fixes
-    - [ ] Task 1: Load parent on cache miss
+    - [x] Task 1: Load parent on cache miss
     - [ ] Task 2: Generalise failPlanItem
     - [ ] Task 3: Fault propagation in ungrouped path
   - [ ] Batch 2: SUBCASE_STARTED ordering
