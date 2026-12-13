@@ -48,9 +48,9 @@ tasks: - [x] Batch 1: Spine
     - [x] Task 1: Load parent on cache miss
     - [x] Task 2: Generalise failPlanItem
     - [x] Task 3: Fault propagation in ungrouped path
-  - [ ] Batch 2: SUBCASE_STARTED ordering
+  - [x] Batch 2: SUBCASE_STARTED ordering
     - [x] Task 4: Add startCase overload with pre-allocated UUID
-    - [ ] Task 5: Reorder handler write SUBCASE_STARTED first
+    - [x] Task 5: Reorder handler write SUBCASE_STARTED first
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 - [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 
