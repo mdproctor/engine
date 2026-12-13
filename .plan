@@ -48,6 +48,7 @@ tasks: - [x] Batch 1: Spine
     - [ ] Task 2: x Task 4: terminateCompound cascading
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle ← active
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics
+- [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
