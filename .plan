@@ -2,7 +2,7 @@
 
 ## State
 status: active
-branch: 
+branch: issue-1390-planning-robustness
 covers: casehubio/engine#1390
 
 ## Queue
