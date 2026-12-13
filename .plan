@@ -28,7 +28,7 @@ covers: casehubio/engine#1390
 - [x] casehubio/engine#1389 — Flow-wiring-and-validation
 - [ ] casehubio/engine#1390 — Planning-robustness ← active
   - [ ] Batch 1: Spine
-    - [ ] Task 1: TransitionContext and PlanItemTransitionService
+    - [x] Task 1: TransitionContext and PlanItemTransitionService
     - [ ] Task 2: Migrate handlers to transition service
   - [ ] Batch 2: Compounds
     - [ ] Task 3: evaluateCompletion and evaluateUnreachability
