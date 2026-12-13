@@ -2,17 +2,15 @@
 
 ## Last Session
 
-Completed #1431 (PatternProjectionTest coverage). Added 3 tests: HTN recursive TaskNodeView mapping, all 5 AgentRefSpec subtypes (including Channel.channelId and Composed.pattern recursive), and full GovernanceView with all 4 sub-views. 10/10 tests green, review clean, landed and closed.
-
-## Queue
-
-4 items queued in priority order:
-
-1. casehubio/engine#1429 — Update AgentCapability constructor for supportedInteractions (XS/Low)
-2. casehubio/engine#1410 — Small fixes: LLM parsing, signal strength, SQLite types (S/Low)
-3. casehubio/engine#1405 — REST endpoint correctness (S/Low)
-4. casehubio/engine#1412 — Audit CDI event adapters: 33 event bus hops (M/Med)
+Designed and started implementing planning robustness fixes for #1390 (13 confirmed defects across compounds, transitions, replanning, compensation). Traced all 13 to one structural root cause: no unified transition protocol. Brainstormed, wrote design spec (approved after standard review — 3 rounds), created implementation plan (7 tasks, 4 batches). Implemented Task 1: `PlanItemTransitionService` with effect matrix protocol and `TransitionContext` — 13 unit tests passing. Code review caught that ESCALATED persistence would change semantics; added guard for transient statuses.
 
 ## Immediate Next Step
 
-`work start` picks up #1429 — a one-line constructor fix where casehub-eidos#288 added supportedInteractions as the 14th record component on AgentCapability.
+Execute Task 2: migrate all 11 handlers to delegate to `PlanItemTransitionService`. Same pattern repeated — strip post-transition logic, replace with single `transitionService.transition()` call. Plan is at `.notes/plans/2026-12-13-planning-robustness.md`.
+
+## References
+
+- Spec: `docs/specs/issue-1390-planning-robustness/2026-12-13-planning-robustness-design.md`
+- Plan: `.notes/plans/2026-12-13-planning-robustness.md`
+- Decisions: `.notes/specs/issue-1390-planning-robustness/decisions.md`
+- Diary: `docs/blog/2026-12-13-mdp01-thirteen-symptoms-one-cause.md`
