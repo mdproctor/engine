@@ -2,7 +2,7 @@
 
 ## State
 status: active
-branch: 
+branch: issue-1391-sub-case-lifecycle
 covers: casehubio/engine#1391
 tasks: - [x] Batch 1: Spine
 - [x] Task 1: TransitionContext and PlanItemTransitionService
