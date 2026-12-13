@@ -2,8 +2,9 @@
 
 ## State
 status: active
+branch: 
+covers: casehubio/engine#1390
 
-branch: issue-1389-flow-wiring-validation
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
@@ -24,8 +25,8 @@ branch: issue-1389-flow-wiring-validation
 - [x] casehubio/engine#1386 — Core-serialisation-architecture
 - [x] casehubio/engine#1387 — Completion-and-settlement-semantics
 - [x] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
-- [ ] casehubio/engine#1389 — Flow-wiring-and-validation ← active
-- [ ] casehubio/engine#1390 — Planning-robustness
+- [ ] casehubio/engine#1389 — Flow-wiring-and-validation ← done on issue-1389-flow-wiring-validation
+- [ ] casehubio/engine#1390 — Planning-robustness ← active
 - [ ] casehubio/engine#1391 — Sub-case-lifecycle
 - [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 
