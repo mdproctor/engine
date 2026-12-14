@@ -1,9 +1,9 @@
 # Work Plan —
 
 ## State
-status: active
-branch: issue-1449-plan-binding-budget
-covers: casehubio/engine#1449
+status: drained
+branch: 
+covers: 
 tasks: - [x] Batch 1: Spine
 - [x] Task 1: TransitionContext and PlanItemTransitionService
 - [x] Task 2: Migrate handlers to transition service
@@ -53,7 +53,7 @@ tasks: - [x] Batch 1: Spine
     - [ ] Task 3: changedKeys once per cycle and live context writes (F3 F4)
   - [ ] Batch 4: Diff guards
     - [ ] Task 4: No re-publish when nothing changes (F1)
-- [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing ← active
+- [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing ← done on issue-1449-plan-binding-budget
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
