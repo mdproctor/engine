@@ -2,8 +2,8 @@
 
 ## State
 status: active
-branch: issue-1392-signal-goal-loop-sema
-covers: casehubio/engine#1392
+branch: 
+covers: casehubio/engine#1449
 tasks: - [x] Batch 1: Spine
 - [x] Task 1: TransitionContext and PlanItemTransitionService
 - [x] Task 2: Migrate handlers to transition service
@@ -44,7 +44,7 @@ tasks: - [x] Batch 1: Spine
 - [x] casehubio/engine#1389 — Flow-wiring-and-validation
 - [x] casehubio/engine#1390 — Planning-robustness
 - [x] casehubio/engine#1391 — Sub-case-lifecycle
-- [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics ← active
+- [ ] casehubio/engine#1392 — Signal-and-goal-loop-semantics ← done on issue-1392-signal-goal-loop-sema
   - [ ] Batch 1: Binding error handling
     - [ ] Task 1: Per-binding try-catch (F5)
   - [ ] Batch 2: Goal deduplication
@@ -53,7 +53,7 @@ tasks: - [x] Batch 1: Spine
     - [ ] Task 3: changedKeys once per cycle and live context writes (F3 F4)
   - [ ] Batch 4: Diff guards
     - [ ] Task 4: No re-publish when nothing changes (F1)
-- [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
+- [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
