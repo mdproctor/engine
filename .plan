@@ -19,8 +19,8 @@ tasks: - [x] Batch 1: Spine
 - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
 covers: casehubio/engine#1393
-
 branch: issue-1393-case-rehydration
+
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
@@ -47,6 +47,16 @@ branch: issue-1393-case-rehydration
 - [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 - [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 - [ ] casehubio/engine#1393 — Case-rehydration ← active
+  - [ ] Batch 1: Foundation
+    - [ ] Task 1: SPI and computeIfAbsent
+    - [ ] Task 2: Loader with full rehydration
+    - [ ] Task 3: PropagationContext budget fix
+  - [ ] Batch 2: Caller migration
+    - [ ] Task 4: Recovery services
+    - [ ] Task 5: Reactor requireInstance
+    - [ ] Task 6: Work-adapter resilience bridge
+  - [ ] Batch 3: Integration tests
+    - [ ] Task 7: Restart rehydration tests
 - [ ] casehubio/engine#1394 — Startup-recovery
 - [ ] casehubio/engine#1395 — Plan-model-durability
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
