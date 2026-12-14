@@ -18,8 +18,8 @@ tasks: - [x] Batch 1: Spine
 - [ ] Batch 3: Replanning
 - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
-covers: casehubio/engine#1393
-branch: issue-1393-case-rehydration
+covers: casehubio/engine#1394
+branch: 
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -46,7 +46,7 @@ branch: issue-1393-case-rehydration
 - [x] casehubio/engine#1391 — Sub-case-lifecycle
 - [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 - [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
-- [ ] casehubio/engine#1393 — Case-rehydration ← active
+- [ ] casehubio/engine#1393 — Case-rehydration ← done on issue-1393-case-rehydration
   - [x] Batch 1: Foundation
     - [x] Task 1: SPI and computeIfAbsent
     - [x] Task 2: Loader with full rehydration
@@ -57,7 +57,7 @@ branch: issue-1393-case-rehydration
     - [x] Task 6: Work-adapter resilience bridge
   - [ ] Batch 3: Integration tests
     - [ ] Task 7: Restart rehydration tests
-- [ ] casehubio/engine#1394 — Startup-recovery
+- [ ] casehubio/engine#1394 — Startup-recovery ← active
 - [ ] casehubio/engine#1395 — Plan-model-durability
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
