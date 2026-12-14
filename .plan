@@ -52,7 +52,7 @@ branch: issue-1393-case-rehydration
     - [x] Task 2: Loader with full rehydration
     - [x] Task 3: PropagationContext budget fix
   - [ ] Batch 2: Caller migration
-    - [ ] Task 4: Recovery services
+    - [x] Task 4: Recovery services
     - [ ] Task 5: Reactor requireInstance
     - [ ] Task 6: Work-adapter resilience bridge
   - [ ] Batch 3: Integration tests
