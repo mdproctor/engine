@@ -2,8 +2,6 @@
 
 ## State
 status: drained
-branch: 
-covers: 
 tasks: - [x] Batch 1: Spine
 - [x] Task 1: TransitionContext and PlanItemTransitionService
 - [x] Task 2: Migrate handlers to transition service
