@@ -58,8 +58,8 @@ branch: issue-1393-case-rehydration
   - [ ] Batch 3: Integration tests
     - [ ] Task 7: Restart rehydration tests
 - [ ] casehubio/engine#1394 — Startup-recovery ← active
-  - [ ] Batch 1: Definition ordering
-    - [ ] Task 1: EarlyDefinitionBootstrap
+  - [x] Batch 1: Definition ordering
+    - [x] Task 1: EarlyDefinitionBootstrap
   - [ ] Batch 2: Worker recovery
     - [ ] Task 2: Rewrite DefaultWorkerExecutionRecoveryService
     - [ ] Task 3: Fix WorkerRecoveryCoordinator timeout
