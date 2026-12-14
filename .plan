@@ -63,8 +63,8 @@ branch: issue-1393-case-rehydration
   - [x] Batch 2: Worker recovery
     - [x] Task 2: Rewrite DefaultWorkerExecutionRecoveryService
     - [x] Task 3: Fix WorkerRecoveryCoordinator timeout
-  - [ ] Batch 3: Case re-evaluation
-    - [ ] Task 4: CaseRecoveryParticipant StartupEvent observer
+  - [x] Batch 3: Case re-evaluation
+    - [x] Task 4: CaseRecoveryParticipant StartupEvent observer
 - [ ] casehubio/engine#1395 — Plan-model-durability
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
