@@ -61,7 +61,7 @@ branch: issue-1393-case-rehydration
   - [x] Batch 1: Definition ordering
     - [x] Task 1: EarlyDefinitionBootstrap
   - [ ] Batch 2: Worker recovery
-    - [ ] Task 2: Rewrite DefaultWorkerExecutionRecoveryService
+    - [x] Task 2: Rewrite DefaultWorkerExecutionRecoveryService
     - [ ] Task 3: Fix WorkerRecoveryCoordinator timeout
   - [ ] Batch 3: Case re-evaluation
     - [ ] Task 4: CaseRecoveryParticipant StartupEvent observer
