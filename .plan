@@ -51,10 +51,10 @@ branch: issue-1393-case-rehydration
     - [x] Task 1: SPI and computeIfAbsent
     - [x] Task 2: Loader with full rehydration
     - [x] Task 3: PropagationContext budget fix
-  - [ ] Batch 2: Caller migration
+  - [x] Batch 2: Caller migration
     - [x] Task 4: Recovery services
     - [x] Task 5: Reactor requireInstance
-    - [ ] Task 6: Work-adapter resilience bridge
+    - [x] Task 6: Work-adapter resilience bridge
   - [ ] Batch 3: Integration tests
     - [ ] Task 7: Restart rehydration tests
 - [ ] casehubio/engine#1394 — Startup-recovery
