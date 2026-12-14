@@ -20,6 +20,7 @@ tasks: - [x] Batch 1: Spine
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
 covers: casehubio/engine#1393
 
+branch: issue-1393-case-rehydration
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
 - [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
