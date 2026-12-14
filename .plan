@@ -58,6 +58,13 @@ branch: issue-1393-case-rehydration
   - [ ] Batch 3: Integration tests
     - [ ] Task 7: Restart rehydration tests
 - [ ] casehubio/engine#1394 — Startup-recovery ← active
+  - [ ] Batch 1: Definition ordering
+    - [ ] Task 1: EarlyDefinitionBootstrap
+  - [ ] Batch 2: Worker recovery
+    - [ ] Task 2: Rewrite DefaultWorkerExecutionRecoveryService
+    - [ ] Task 3: Fix WorkerRecoveryCoordinator timeout
+  - [ ] Batch 3: Case re-evaluation
+    - [ ] Task 4: CaseRecoveryParticipant StartupEvent observer
 - [ ] casehubio/engine#1395 — Plan-model-durability
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
