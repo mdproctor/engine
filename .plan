@@ -45,7 +45,7 @@ tasks: - [x] Batch 1: Spine
 - [x] casehubio/engine#1390 — Planning-robustness
 - [x] casehubio/engine#1391 — Sub-case-lifecycle
 - [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
-- [ ] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing ← done on issue-1449-plan-binding-budget
+- [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
