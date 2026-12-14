@@ -48,7 +48,7 @@ branch: issue-1393-case-rehydration
 - [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 - [ ] casehubio/engine#1393 — Case-rehydration ← active
   - [ ] Batch 1: Foundation
-    - [ ] Task 1: SPI and computeIfAbsent
+    - [x] Task 1: SPI and computeIfAbsent
     - [ ] Task 2: Loader with full rehydration
     - [ ] Task 3: PropagationContext budget fix
   - [ ] Batch 2: Caller migration
