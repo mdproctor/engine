@@ -1,7 +1,7 @@
 # Work Plan —
 
 ## State
-status: drained
+status: active
 tasks: - [x] Batch 1: Spine
 - [x] Task 1: TransitionContext and PlanItemTransitionService
 - [x] Task 2: Migrate handlers to transition service
@@ -18,6 +18,7 @@ tasks: - [x] Batch 1: Spine
 - [ ] Batch 3: Replanning
 - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
+covers: casehubio/engine#1393
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -44,7 +45,7 @@ tasks: - [x] Batch 1: Spine
 - [x] casehubio/engine#1391 — Sub-case-lifecycle
 - [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 - [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
-- [ ] casehubio/engine#1393 — Case-rehydration
+- [ ] casehubio/engine#1393 — Case-rehydration ← active
 - [ ] casehubio/engine#1394 — Startup-recovery
 - [ ] casehubio/engine#1395 — Plan-model-durability
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
