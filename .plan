@@ -49,7 +49,7 @@ branch: issue-1393-case-rehydration
 - [ ] casehubio/engine#1393 — Case-rehydration ← active
   - [ ] Batch 1: Foundation
     - [x] Task 1: SPI and computeIfAbsent
-    - [ ] Task 2: Loader with full rehydration
+    - [x] Task 2: Loader with full rehydration
     - [ ] Task 3: PropagationContext budget fix
   - [ ] Batch 2: Caller migration
     - [ ] Task 4: Recovery services
