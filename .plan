@@ -56,8 +56,8 @@ branch: issue-1395-plan-model-durability
     - [x] Task 3: CompoundDefinitionEntity and PlanModelStateEntity
   - [x] Batch 3: Restoration
     - [x] Task 4: Widen restore and fix PlanItemRestorer
-  - [ ] Batch 4: Hydration
-    - [ ] Task 5: BlackboardRegistry hydration rewrite
+  - [x] Batch 4: Hydration
+    - [x] Task 5: BlackboardRegistry hydration rewrite
   - [ ] Batch 5: Write Points
     - [ ] Task 6: Persist compound mutations and eviction
   - [ ] Batch 6: Integration
