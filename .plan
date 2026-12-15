@@ -19,7 +19,7 @@ tasks: - [x] Batch 1: Spine
 - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
 covers: casehubio/engine#1395
-branch: 
+branch: issue-1395-plan-model-durability
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
