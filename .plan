@@ -18,8 +18,8 @@ tasks: - [x] Batch 1: Spine
 - [ ] Batch 3: Replanning
 - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
-covers: casehubio/engine#1394
-branch: issue-1393-case-rehydration
+covers: casehubio/engine#1395
+branch: 
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -57,7 +57,7 @@ branch: issue-1393-case-rehydration
     - [x] Task 6: Work-adapter resilience bridge
   - [ ] Batch 3: Integration tests
     - [ ] Task 7: Restart rehydration tests
-- [ ] casehubio/engine#1394 — Startup-recovery ← active
+- [ ] casehubio/engine#1394 — Startup-recovery ← done on issue-1393-case-rehydration
   - [x] Batch 1: Definition ordering
     - [x] Task 1: EarlyDefinitionBootstrap
   - [x] Batch 2: Worker recovery
@@ -65,7 +65,7 @@ branch: issue-1393-case-rehydration
     - [x] Task 3: Fix WorkerRecoveryCoordinator timeout
   - [x] Batch 3: Case re-evaluation
     - [x] Task 4: CaseRecoveryParticipant StartupEvent observer
-- [ ] casehubio/engine#1395 — Plan-model-durability
+- [ ] casehubio/engine#1395 — Plan-model-durability ← active
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
 
