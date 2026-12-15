@@ -47,14 +47,7 @@ branch:
 - [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 - [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
 - [x] casehubio/engine#1393 — Case-rehydration
-- [ ] casehubio/engine#1394 — Startup-recovery ← done on issue-1393-case-rehydration
-  - [x] Batch 1: Definition ordering
-    - [x] Task 1: EarlyDefinitionBootstrap
-  - [x] Batch 2: Worker recovery
-    - [x] Task 2: Rewrite DefaultWorkerExecutionRecoveryService
-    - [x] Task 3: Fix WorkerRecoveryCoordinator timeout
-  - [x] Batch 3: Case re-evaluation
-    - [x] Task 4: CaseRecoveryParticipant StartupEvent observer
+- [x] casehubio/engine#1394 — Startup-recovery
 - [ ] casehubio/engine#1395 — Plan-model-durability ← active
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
