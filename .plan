@@ -49,8 +49,8 @@ branch: issue-1395-plan-model-durability
 - [x] casehubio/engine#1393 — Case-rehydration
 - [x] casehubio/engine#1394 — Startup-recovery
 - [ ] casehubio/engine#1395 — Plan-model-durability ← active
-  - [ ] Batch 1: SPI Foundation
-    - [ ] Task 1: Rename PlanItemStore and add records
+  - [x] Batch 1: SPI Foundation
+    - [x] Task 1: Rename PlanItemStore and add records
   - [ ] Batch 2: Entity and Store
     - [ ] Task 2: Extend PlanItemEntity 10 columns
     - [ ] Task 3: CompoundDefinitionEntity and PlanModelStateEntity
