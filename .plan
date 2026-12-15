@@ -64,6 +64,7 @@ branch: issue-1395-plan-model-durability
     - [x] Task 7: EngineRestartHarness tests
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
+- [ ] casehubio/engine#1454 — Non-adapted-compound-cold-start-hydration
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
