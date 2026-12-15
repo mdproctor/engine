@@ -60,8 +60,8 @@ branch: issue-1395-plan-model-durability
     - [x] Task 5: BlackboardRegistry hydration rewrite
   - [x] Batch 5: Write Points
     - [x] Task 6: Persist compound mutations and eviction
-  - [ ] Batch 6: Integration
-    - [ ] Task 7: EngineRestartHarness tests
+  - [x] Batch 6: Integration
+    - [x] Task 7: EngineRestartHarness tests
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
 
