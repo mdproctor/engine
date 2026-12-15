@@ -58,8 +58,8 @@ branch: issue-1395-plan-model-durability
     - [x] Task 4: Widen restore and fix PlanItemRestorer
   - [x] Batch 4: Hydration
     - [x] Task 5: BlackboardRegistry hydration rewrite
-  - [ ] Batch 5: Write Points
-    - [ ] Task 6: Persist compound mutations and eviction
+  - [x] Batch 5: Write Points
+    - [x] Task 6: Persist compound mutations and eviction
   - [ ] Batch 6: Integration
     - [ ] Task 7: EngineRestartHarness tests
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
