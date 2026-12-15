@@ -46,17 +46,7 @@ branch:
 - [x] casehubio/engine#1391 — Sub-case-lifecycle
 - [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
 - [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
-- [ ] casehubio/engine#1393 — Case-rehydration ← done on issue-1393-case-rehydration
-  - [x] Batch 1: Foundation
-    - [x] Task 1: SPI and computeIfAbsent
-    - [x] Task 2: Loader with full rehydration
-    - [x] Task 3: PropagationContext budget fix
-  - [x] Batch 2: Caller migration
-    - [x] Task 4: Recovery services
-    - [x] Task 5: Reactor requireInstance
-    - [x] Task 6: Work-adapter resilience bridge
-  - [ ] Batch 3: Integration tests
-    - [ ] Task 7: Restart rehydration tests
+- [x] casehubio/engine#1393 — Case-rehydration
 - [ ] casehubio/engine#1394 — Startup-recovery ← done on issue-1393-case-rehydration
   - [x] Batch 1: Definition ordering
     - [x] Task 1: EarlyDefinitionBootstrap
