@@ -68,7 +68,7 @@ branch: issue-1397-eviction-and-queue-labels
   - [x] Batch 2: Coordinator eviction
     - [x] Task 3: Wire 5 missing stores to TerminalCleanupCoordinator
   - [ ] Batch 3: Queue labels
-    - [ ] Task 4: Rewrite CaseLabelEvaluator
+    - [x] Task 4: Rewrite CaseLabelEvaluator
     - [ ] Task 5: Harden CaseLabelReconciler
   - [ ] Batch 4: Integration
     - [ ] Task 6: Full build verification and optimistic versioning issue
