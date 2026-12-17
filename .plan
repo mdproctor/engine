@@ -63,7 +63,7 @@ branch: issue-1397-eviction-and-queue-labels
     - [x] Task 7: Full build verification
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels ← active
   - [ ] Batch 1: SPI foundations
-    - [ ] Task 1: updateLabels SPI and implementations
+    - [x] Task 1: updateLabels SPI and implementations
     - [ ] Task 2: Serializer evict bug and SelectionContextStore
   - [ ] Batch 2: Coordinator eviction
     - [ ] Task 3: Wire 5 missing stores to TerminalCleanupCoordinator
