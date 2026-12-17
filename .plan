@@ -51,7 +51,7 @@ branch: issue-1398-durable-scheduler-datastore
 - [x] casehubio/engine#1395 — Plan-model-durability
 - [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo ← active
   - [ ] Batch 1: Foundation
-    - [ ] Task 1: Extract PendingActionGateMapper
+    - [x] Task 1: Extract PendingActionGateMapper
     - [ ] Task 2: Create DataStoreEventLogRepository
   - [ ] Batch 2: DataStore repo
     - [ ] Task 3: Fix CaseInstanceMapper
