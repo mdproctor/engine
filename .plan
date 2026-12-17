@@ -56,9 +56,9 @@ branch: issue-1398-durable-scheduler-datastore
   - [x] Batch 2: DataStore repo
     - [x] Task 3: Fix CaseInstanceMapper
     - [x] Task 4: Fix DataStoreCaseInstanceRepository
-  - [ ] Batch 3: Scheduler
+  - [x] Batch 3: Scheduler
     - [x] Task 5: Configurable db-scheduler datasource
-    - [ ] Task 6: Quartz clustered guard
+    - [x] Task 6: Quartz clustered guard
   - [ ] Batch 4: Integration
     - [ ] Task 7: Full build verification
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
