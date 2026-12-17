@@ -18,8 +18,8 @@ tasks: - [x] Batch 1: Spine
 - [ ] Batch 3: Replanning
 - [ ] Task 5: ReadWriteLock and replaceCompound atomicity
 - [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
-covers: casehubio/engine#1397
-branch: issue-1397-eviction-and-queue-labels
+covers: casehubio/engine#1454
+branch: 
 
 ## Queue
 - [x] casehubio/engine#1411 — Case evaluation 19s CI latency
@@ -61,7 +61,7 @@ branch: issue-1397-eviction-and-queue-labels
     - [x] Task 6: Quartz clustered guard
   - [x] Batch 4: Integration
     - [x] Task 7: Full build verification
-- [ ] casehubio/engine#1397 — Eviction-and-queue-labels ← active
+- [ ] casehubio/engine#1397 — Eviction-and-queue-labels ← done on issue-1397-eviction-and-queue-labels
   - [x] Batch 1: SPI foundations
     - [x] Task 1: updateLabels SPI and implementations
     - [x] Task 2: Serializer evict bug and SelectionContextStore
@@ -72,7 +72,7 @@ branch: issue-1397-eviction-and-queue-labels
     - [x] Task 5: Harden CaseLabelReconciler
   - [x] Batch 4: Integration
     - [x] Task 6: Full build verification and optimistic versioning issue
-- [ ] casehubio/engine#1454 — Non-adapted-compound-cold-start-hydration
+- [ ] casehubio/engine#1454 — Non-adapted-compound-cold-start-hydration ← active
 
 ## Deferred
 - [ ] Handler registry migrate to generic Handler (XS / Low) []
