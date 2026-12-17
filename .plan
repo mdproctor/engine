@@ -59,8 +59,8 @@ branch: issue-1398-durable-scheduler-datastore
   - [x] Batch 3: Scheduler
     - [x] Task 5: Configurable db-scheduler datasource
     - [x] Task 6: Quartz clustered guard
-  - [ ] Batch 4: Integration
-    - [ ] Task 7: Full build verification
+  - [x] Batch 4: Integration
+    - [x] Task 7: Full build verification
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels
 - [ ] casehubio/engine#1454 — Non-adapted-compound-cold-start-hydration
 
