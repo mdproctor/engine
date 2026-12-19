@@ -49,18 +49,7 @@ branch:
 - [x] casehubio/engine#1393 — Case-rehydration
 - [x] casehubio/engine#1394 — Startup-recovery
 - [x] casehubio/engine#1395 — Plan-model-durability
-- [ ] casehubio/engine#1398 — Durable-scheduler-DataStore-repo ← done on issue-1398-durable-scheduler-datastore
-  - [x] Batch 1: Foundation
-    - [x] Task 1: Extract PendingActionGateMapper
-    - [x] Task 2: Create DataStoreEventLogRepository
-  - [x] Batch 2: DataStore repo
-    - [x] Task 3: Fix CaseInstanceMapper
-    - [x] Task 4: Fix DataStoreCaseInstanceRepository
-  - [x] Batch 3: Scheduler
-    - [x] Task 5: Configurable db-scheduler datasource
-    - [x] Task 6: Quartz clustered guard
-  - [x] Batch 4: Integration
-    - [x] Task 7: Full build verification
+- [x] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
 - [ ] casehubio/engine#1397 — Eviction-and-queue-labels ← done on issue-1397-eviction-and-queue-labels
   - [x] Batch 1: SPI foundations
     - [x] Task 1: updateLabels SPI and implementations
