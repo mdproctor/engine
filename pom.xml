@@ -93,6 +93,7 @@
     </properties>
 
     <modules>
+        <module>coordination-api</module>
         <module>api</module>
         <module>codegen</module>
         <module>schema</module>
