@@ -50,17 +50,7 @@ branch:
 - [x] casehubio/engine#1394 — Startup-recovery
 - [x] casehubio/engine#1395 — Plan-model-durability
 - [x] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
-- [ ] casehubio/engine#1397 — Eviction-and-queue-labels ← done on issue-1397-eviction-and-queue-labels
-  - [x] Batch 1: SPI foundations
-    - [x] Task 1: updateLabels SPI and implementations
-    - [x] Task 2: Serializer evict bug and SelectionContextStore
-  - [x] Batch 2: Coordinator eviction
-    - [x] Task 3: Wire 5 missing stores to TerminalCleanupCoordinator
-  - [x] Batch 3: Queue labels
-    - [x] Task 4: Rewrite CaseLabelEvaluator
-    - [x] Task 5: Harden CaseLabelReconciler
-  - [x] Batch 4: Integration
-    - [x] Task 6: Full build verification and optimistic versioning issue
+- [x] casehubio/engine#1397 — Eviction-and-queue-labels
 - [ ] casehubio/engine#1454 — Non-adapted-compound-cold-start-hydration ← active
 
 ## Deferred
