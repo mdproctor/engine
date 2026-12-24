@@ -27,7 +27,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.ExecutorRef;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.FailureCategory;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.engine.common.internal.history.EventLog;

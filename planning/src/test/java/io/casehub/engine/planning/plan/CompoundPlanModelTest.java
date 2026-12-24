@@ -18,8 +18,8 @@ package io.casehub.engine.planning.plan;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -444,7 +444,7 @@ class CompoundPlanModelTest {
         .as("scoped binding not yet terminal — compound not complete")
         .isFalse();
 
-    var pi = PlanItem.create("scoped-b", io.casehub.api.model.ExecutorRef.of("w"), 0);
+    var pi = PlanItem.create("scoped-b", ExecutorRef.of("w"), 0);
     model.addPlanItem(pi);
     pi.markRunning();
     pi.markCompleted();
@@ -507,13 +507,13 @@ class CompoundPlanModelTest {
 
     assertThat(model.evaluateCompletion("comp-1")).isFalse();
 
-    var piA = PlanItem.create("binding-a", io.casehub.api.model.ExecutorRef.of("w"), 0);
+    var piA = PlanItem.create("binding-a", ExecutorRef.of("w"), 0);
     model.addPlanItem(piA);
     piA.markRunning();
     piA.markCompleted();
     assertThat(model.evaluateCompletion("comp-1")).isFalse();
 
-    var piB = PlanItem.create("binding-b", io.casehub.api.model.ExecutorRef.of("w"), 0);
+    var piB = PlanItem.create("binding-b", ExecutorRef.of("w"), 0);
     model.addPlanItem(piB);
     piB.markRunning();
     piB.markCompleted();
@@ -544,7 +544,7 @@ class CompoundPlanModelTest {
     model.registerDefinition(compound);
 
     var piRequired =
-        PlanItem.create("required-binding", io.casehub.api.model.ExecutorRef.of("w"), 0);
+        PlanItem.create("required-binding", ExecutorRef.of("w"), 0);
     model.addPlanItem(piRequired);
     piRequired.markRunning();
     piRequired.markCompleted();
@@ -565,7 +565,7 @@ class CompoundPlanModelTest {
     var model = model();
     model.registerDefinition(compound);
 
-    var piA = PlanItem.create("binding-a", io.casehub.api.model.ExecutorRef.of("w"), 0);
+    var piA = PlanItem.create("binding-a", ExecutorRef.of("w"), 0);
     model.addPlanItem(piA);
     piA.markRunning();
     piA.markCompleted();

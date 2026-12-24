@@ -20,7 +20,7 @@ import io.casehub.api.model.AdaptationConfig;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ReplanHint;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.monitoring.DivergenceScoreComputer;

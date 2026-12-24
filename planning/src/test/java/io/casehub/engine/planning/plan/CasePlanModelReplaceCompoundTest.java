@@ -20,8 +20,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.UUID;
+
+import io.casehub.api.model.coordination.ExecutorRef;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +49,7 @@ class CasePlanModelReplaceCompoundTest {
           new PlanItemDefinition.Primitive(
               name + "-" + bindingName,
               "Step " + bindingName,
-              io.casehub.api.model.ExecutorRef.of("worker-" + bindingName, null),
+              ExecutorRef.of("worker-" + bindingName, null),
               null));
       builder.binding(bindingName);
     }
@@ -56,7 +58,7 @@ class CasePlanModelReplaceCompoundTest {
 
   private PlanItem createPlanItem(String id, String bindingName) {
     return PlanItem.create(
-        bindingName, io.casehub.api.model.ExecutorRef.of("w", null), 0, null, "Step desc");
+            bindingName, ExecutorRef.of("w", null), 0, null, "Step desc");
   }
 
   @Test
@@ -188,7 +190,7 @@ class CasePlanModelReplaceCompoundTest {
     // Transition both structural child and scoped binding PlanItem to terminal
     plan.tryDefinitionTransition("goal-cap-d", TaskStatus.PENDING, TaskStatus.COMPLETED);
     var item =
-        PlanItem.create("cap-d", io.casehub.api.model.ExecutorRef.of("w", null), 0, null, "Step D");
+        PlanItem.create("cap-d", ExecutorRef.of("w", null), 0, null, "Step D");
     item.tryMarkRunning();
     item.markCompleted();
     plan.addPlanItem(item);

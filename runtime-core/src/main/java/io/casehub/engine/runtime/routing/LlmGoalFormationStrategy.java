@@ -17,7 +17,7 @@ package io.casehub.engine.runtime.routing;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.casehub.api.model.RetrievedMemory;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.api.model.ai.AgentException;
 import io.casehub.api.spi.routing.GoalFormationContext;
 import io.casehub.api.spi.routing.GoalFormationProposal;

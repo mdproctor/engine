@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.plan;
 
-import io.casehub.api.model.TaskDescriptor;
+import io.casehub.api.model.coordination.TaskDescriptor;
 import java.util.List;
 import java.util.Objects;
 

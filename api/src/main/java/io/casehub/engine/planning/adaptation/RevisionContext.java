@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.planning.adaptation;
 
-import io.casehub.api.model.RetrievedMemory;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.worker.api.Capability;
 import java.util.List;

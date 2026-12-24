@@ -20,7 +20,7 @@ import static org.mockito.Mockito.mock;
 
 import io.casehub.api.context.CaseContext;
 import io.casehub.api.engine.PlanExecutionContext;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.planning.plan.CompletionSemantics;
 import io.casehub.engine.planning.plan.DefaultCasePlanModel;
 import io.casehub.engine.planning.plan.DispatchMode;

@@ -15,7 +15,7 @@
  */
 package io.casehub.persistence.jpa;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.common.internal.model.PlanItemSaveRequest;
 import io.casehub.engine.common.spi.CrossTenantPlanModelStore;

@@ -27,7 +27,8 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.api.model.AdaptationConfig;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.internal.model.CaseMetaModel;
@@ -414,7 +415,7 @@ class DefaultPlanAdaptationEvaluatorTest {
           new PlanItemDefinition.Primitive(
               compoundName + "-step-" + i,
               "Step " + bindingNames[i],
-              io.casehub.api.model.ExecutorRef.of("worker-" + bindingNames[i], null),
+              ExecutorRef.of("worker-" + bindingNames[i], null),
               null));
       builder.binding(bindingNames[i]);
     }
@@ -424,10 +425,10 @@ class DefaultPlanAdaptationEvaluatorTest {
   private PlanItem addCompletedPlanItem(String bindingName) {
     var item =
         PlanItem.create(
-            bindingName,
-            io.casehub.api.model.ExecutorRef.of("worker", null),
-            0,
-            null,
+                bindingName,
+                ExecutorRef.of("worker", null),
+                0,
+                null,
             "Step " + bindingName);
     item.tryMarkRunning();
     item.markCompleted();
@@ -438,10 +439,10 @@ class DefaultPlanAdaptationEvaluatorTest {
   private PlanItem addPendingPlanItem(String bindingName) {
     var item =
         PlanItem.create(
-            bindingName,
-            io.casehub.api.model.ExecutorRef.of("worker", null),
-            0,
-            null,
+                bindingName,
+                ExecutorRef.of("worker", null),
+                0,
+                null,
             "Step " + bindingName);
     casePlanModel.addPlanItem(item);
     return item;
@@ -450,10 +451,10 @@ class DefaultPlanAdaptationEvaluatorTest {
   private PlanItem addRunningPlanItem(String bindingName) {
     var item =
         PlanItem.create(
-            bindingName,
-            io.casehub.api.model.ExecutorRef.of("worker", null),
-            0,
-            null,
+                bindingName,
+                ExecutorRef.of("worker", null),
+                0,
+                null,
             "Step " + bindingName);
     item.tryMarkRunning();
     casePlanModel.addPlanItem(item);

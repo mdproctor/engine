@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.planning;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 
 public sealed interface NodeState<R> {
   record Pending<R>() implements NodeState<R> {}

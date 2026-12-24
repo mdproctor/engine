@@ -13,12 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.model;
+package io.casehub.api.model.coordination;
 
-import jakarta.annotation.Nullable;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Objects;
 
-record SimpleExecutorRef(String name, @Nullable String description) implements ExecutorRef {
-  SimpleExecutorRef {
-    java.util.Objects.requireNonNull(name, "name");
+public record RetrievedMemory(
+    String memoryId,
+    String text,
+    String domain,
+    Instant createdAt,
+    Map<String, String> attributes) {
+
+  public RetrievedMemory {
+    Objects.requireNonNull(memoryId, "memoryId required");
+    Objects.requireNonNull(text, "text required");
+    Objects.requireNonNull(domain, "domain required");
+    attributes = attributes == null ? Map.of() : Map.copyOf(attributes);
   }
 }

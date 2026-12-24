@@ -16,7 +16,7 @@
 package io.casehub.api.spi.routing;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import io.casehub.api.model.CognitiveDemand;
+import io.casehub.api.model.coordination.CognitiveDemand;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

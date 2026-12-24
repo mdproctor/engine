@@ -16,7 +16,7 @@
 package io.casehub.engine.watchdog;
 
 import io.casehub.api.model.StallRecoveryContext;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.common.spi.PlanModelStore;

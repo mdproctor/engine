@@ -18,7 +18,8 @@ package io.casehub.work.engine;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.spi.CaseInstanceRepository;
 import io.casehub.engine.planning.plan.PlanItem;
@@ -74,7 +75,7 @@ class WorkItemLifecycleAdapterTest {
   void setUp() {
     caseId = UUID.randomUUID();
     planItem =
-        PlanItem.create("review-binding", io.casehub.api.model.ExecutorRef.of("review-worker"), 10);
+        PlanItem.create("review-binding", ExecutorRef.of("review-worker"), 10);
     planItemId = planItem.getPlanItemId();
     planItem.markRunning();
 
@@ -105,7 +106,7 @@ class WorkItemLifecycleAdapterTest {
   void workItemRejected_marksPlanItemRejected() {
     // Human task refusal — PlanItem must be DELEGATED (human task lifecycle)
     PlanItem delegatedItem =
-        PlanItem.create("review-ht", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("review-ht", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);
@@ -129,7 +130,7 @@ class WorkItemLifecycleAdapterTest {
   void workItemExpired_marksPlanItemFaulted() {
     // Deadline expiry — a time-based failure, maps to FAULTED
     PlanItem delegatedItem =
-        PlanItem.create("review-ht-expired", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("review-ht-expired", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);
@@ -152,7 +153,7 @@ class WorkItemLifecycleAdapterTest {
   @Test
   void workItemFaulted_marksPlanItemFaulted() {
     PlanItem delegatedItem =
-        PlanItem.create("review-ht-faulted", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("review-ht-faulted", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);
@@ -175,7 +176,7 @@ class WorkItemLifecycleAdapterTest {
   @Test
   void workItemObsolete_marksPlanItemObsolete() {
     PlanItem delegatedItem =
-        PlanItem.create("review-ht-obsolete", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("review-ht-obsolete", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);
@@ -198,7 +199,7 @@ class WorkItemLifecycleAdapterTest {
   @Test
   void workItemEscalated_routesToApplier_marksPlanItemFaulted() {
     PlanItem delegatedItem =
-        PlanItem.create("escalation-ht", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("escalation-ht", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);
@@ -235,7 +236,7 @@ class WorkItemLifecycleAdapterTest {
   @Test
   void workItemSuspended_marksPlanItemSuspended() {
     PlanItem delegatedItem =
-        PlanItem.create("review-ht-suspend", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("review-ht-suspend", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);
@@ -258,7 +259,7 @@ class WorkItemLifecycleAdapterTest {
   @Test
   void workItemResumed_marksPlanItemDelegated() {
     PlanItem delegatedItem =
-        PlanItem.create("review-ht-resume", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10);
+        PlanItem.create("review-ht-resume", ExecutorRef.of("ht-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     delegatedItem.markSuspended();
@@ -340,7 +341,7 @@ class WorkItemLifecycleAdapterTest {
             .build();
     PlanItem htPlanItem =
         PlanItem.create(
-            "review-binding-ht", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10, target);
+                "review-binding-ht", ExecutorRef.of("ht-worker"), 10, target);
     htPlanItem.markRunning();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(htPlanItem);
 
@@ -381,7 +382,7 @@ class WorkItemLifecycleAdapterTest {
             .build();
     PlanItem htPlanItem =
         PlanItem.create(
-            "review-binding-fail", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10, target);
+                "review-binding-fail", ExecutorRef.of("ht-worker"), 10, target);
     htPlanItem.markRunning();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(htPlanItem);
 
@@ -412,7 +413,7 @@ class WorkItemLifecycleAdapterTest {
             .build();
     PlanItem htPlanItem =
         PlanItem.create(
-            "nested-mapping-binding", io.casehub.api.model.ExecutorRef.of("ht-worker"), 10, target);
+                "nested-mapping-binding", ExecutorRef.of("ht-worker"), 10, target);
     htPlanItem.markRunning();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(htPlanItem);
 
@@ -475,7 +476,7 @@ class WorkItemLifecycleAdapterTest {
   void workItemGroupRejected_marksPlanItemRejected() {
     // Group threshold unreachable — group PlanItems are always DELEGATED (HumanTask SpawnGroup)
     PlanItem delegatedItem =
-        PlanItem.create("group-binding", io.casehub.api.model.ExecutorRef.of("group-worker"), 10);
+        PlanItem.create("group-binding", ExecutorRef.of("group-worker"), 10);
     delegatedItem.tryMarkDispatching();
     delegatedItem.markDelegated();
     registry.getOrCreate(caseId, "test-tenant").addPlanItem(delegatedItem);

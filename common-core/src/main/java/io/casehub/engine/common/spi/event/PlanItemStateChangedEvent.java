@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.common.spi.event;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.UUID;
 
 /**

@@ -16,7 +16,7 @@
 package io.casehub.engine.planning.plan;
 
 import io.casehub.api.model.SubCase;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -634,7 +634,7 @@ public class DefaultCasePlanModel implements CasePlanModel {
               compound.id(),
               caseId,
               compound.name(),
-              state != null ? state.getStatus() : io.casehub.api.model.TaskStatus.PENDING,
+              state != null ? state.getStatus() : TaskStatus.PENDING,
               generation,
               parentIndex.get(compound.id()),
               compound.completion() != null ? compound.completion().toString() : null,

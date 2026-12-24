@@ -17,7 +17,7 @@ package io.casehub.engine.runtime.memory;
 
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.MemoryRetrievalConfig;
-import io.casehub.api.model.RetrievedMemory;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryDomain;

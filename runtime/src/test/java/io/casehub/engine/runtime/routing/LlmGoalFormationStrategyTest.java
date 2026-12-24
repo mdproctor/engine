@@ -18,7 +18,7 @@ package io.casehub.engine.runtime.routing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
-import io.casehub.api.model.RetrievedMemory;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.api.model.ai.AgentException;
 import io.casehub.api.spi.routing.GoalFormationContext;
 import io.casehub.api.spi.routing.GoalFormationProposal;

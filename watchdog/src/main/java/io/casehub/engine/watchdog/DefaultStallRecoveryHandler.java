@@ -25,7 +25,7 @@ import io.casehub.api.model.JudgmentTarget;
 import io.casehub.api.model.StallRecoveryAction;
 import io.casehub.api.model.StallRecoveryContext;
 import io.casehub.api.model.StallRecoveryPolicy;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
 import io.casehub.api.spi.recovery.StallClassificationContext;

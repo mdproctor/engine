@@ -15,6 +15,7 @@
  */
 package io.casehub.engine.common.internal.event;
 
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.event.ExecutionOrigin;
 import io.casehub.api.spi.routing.RetrievedExperience;
@@ -38,7 +39,7 @@ public record WorkerScheduleEvent(
     io.casehub.api.model.ExecutionMode executionMode,
     String workerCredentialToken,
     com.fasterxml.jackson.databind.JsonNode activationContext,
-    io.casehub.api.model.ExecutorRef executorRef) {
+    ExecutorRef executorRef) {
 
   public WorkerScheduleEvent {
     experiences = experiences == null ? List.of() : experiences;

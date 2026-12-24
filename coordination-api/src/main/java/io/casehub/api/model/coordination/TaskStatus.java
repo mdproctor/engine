@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.model;
+package io.casehub.api.model.coordination;
 
 /**
  * Shared lifecycle states for any coordination model's unit of work.

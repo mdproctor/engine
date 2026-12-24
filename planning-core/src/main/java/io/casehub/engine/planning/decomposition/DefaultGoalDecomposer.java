@@ -22,7 +22,7 @@ import io.casehub.api.context.MutableCaseContext;
 import io.casehub.api.model.BindingTarget;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.SubCaseTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
 import io.casehub.eidos.api.AgentGoal;

@@ -16,6 +16,7 @@
 package io.casehub.api.model;
 
 import io.casehub.api.model.cbr.CbrConfig;
+import io.casehub.api.model.coordination.CognitiveDemand;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.stigmergy.StigmergyConfig;
 import io.casehub.eidos.api.AgentDescriptor;

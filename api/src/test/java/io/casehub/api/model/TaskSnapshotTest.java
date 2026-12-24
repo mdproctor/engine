@@ -18,6 +18,9 @@ package io.casehub.api.model;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Instant;
+
+import io.casehub.api.model.coordination.TaskSnapshot;
+import io.casehub.api.model.coordination.TaskStatus;
 import org.junit.jupiter.api.Test;
 
 class TaskSnapshotTest {

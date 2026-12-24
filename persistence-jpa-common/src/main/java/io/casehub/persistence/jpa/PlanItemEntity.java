@@ -15,7 +15,7 @@
  */
 package io.casehub.persistence.jpa;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.TargetType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

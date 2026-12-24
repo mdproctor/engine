@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ContextChangeTrigger;
-import io.casehub.api.model.ExecutorRef;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.worker.api.Capability;
 import io.casehub.worker.api.Worker;
 import org.junit.jupiter.api.Test;

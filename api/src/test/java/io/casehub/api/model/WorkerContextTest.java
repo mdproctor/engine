@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
+import io.casehub.api.model.coordination.RetrievedMemory;
 import org.junit.jupiter.api.Test;
 
 class WorkerContextTest {

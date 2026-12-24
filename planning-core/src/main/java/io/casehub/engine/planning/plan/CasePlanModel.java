@@ -17,7 +17,7 @@ package io.casehub.engine.planning.plan;
 
 import io.casehub.api.model.MilestoneLifecycleStatus;
 import io.casehub.api.model.SubCase;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -156,7 +156,7 @@ public interface CasePlanModel {
   }
 
   default java.util.List<PlanItemDefinition.Compound> getCompoundsByStatus(
-      io.casehub.api.model.TaskStatus status) {
+      TaskStatus status) {
     return java.util.List.of();
   }
 

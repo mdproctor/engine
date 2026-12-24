@@ -13,23 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.model;
+package io.casehub.api.model.coordination;
 
+import jakarta.annotation.Nullable;
 import java.time.Instant;
-import java.util.Map;
-import java.util.Objects;
 
-public record RetrievedMemory(
-    String memoryId,
-    String text,
-    String domain,
-    Instant createdAt,
-    Map<String, String> attributes) {
-
-  public RetrievedMemory {
-    Objects.requireNonNull(memoryId, "memoryId required");
-    Objects.requireNonNull(text, "text required");
-    Objects.requireNonNull(domain, "domain required");
-    attributes = attributes == null ? Map.of() : Map.copyOf(attributes);
-  }
-}
+/**
+ * Immutable read model projected from any {@link TaskDescriptor}. Flat, serializable — uses String
+ * executor identity instead of {@link ExecutorRef} for transport across serialization boundaries.
+ */
+public record TaskSnapshot(
+    String id,
+    @Nullable String description,
+    @Nullable String executorName,
+    @Nullable String executorDescription,
+    TaskStatus status,
+    Instant createdAt) {}

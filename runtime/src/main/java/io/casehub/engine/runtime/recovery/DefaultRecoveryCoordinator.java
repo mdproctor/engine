@@ -24,7 +24,7 @@ import io.casehub.api.model.OutcomeType;
 import io.casehub.api.model.RecoveryLevel;
 import io.casehub.api.model.RecoveryOverride;
 import io.casehub.api.model.RecoveryPolicy;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
 import io.casehub.api.spi.recovery.ErrorClassificationContext;

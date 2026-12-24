@@ -17,7 +17,7 @@ package io.casehub.engine.runtime.restart;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.CompoundDefinitionSaveRequest;
 import io.casehub.engine.common.internal.model.PlanItemSaveRequest;
 import io.casehub.engine.common.internal.model.PlanItemType;

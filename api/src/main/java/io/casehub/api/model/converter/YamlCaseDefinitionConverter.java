@@ -24,7 +24,7 @@ import io.casehub.api.model.BindingRequires;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ChannelDeclaration;
-import io.casehub.api.model.CognitiveDemand;
+import io.casehub.api.model.coordination.CognitiveDemand;
 import io.casehub.api.model.CompoundDeclaration;
 import io.casehub.api.model.EpisodicMemoryConfig;
 import io.casehub.api.model.ExecutionMode;
@@ -87,6 +87,8 @@ import io.casehub.api.model.converter.yaml.YamlSignalType;
 import io.casehub.api.model.converter.yaml.YamlSubCaseTarget;
 import io.casehub.api.model.converter.yaml.YamlWorker;
 import io.casehub.api.model.converter.yaml.YamlWorkloadConstraint;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.routing.ContextConstraint;
 import io.casehub.api.model.routing.WorkloadConstraint;
@@ -148,13 +150,13 @@ public final class YamlCaseDefinitionConverter {
   record HtnLeafTask(String id, String description, String capabilityName)
       implements io.casehub.engine.plan.TaskNode.LeafTask<com.fasterxml.jackson.databind.JsonNode> {
     @Override
-    public io.casehub.api.model.ExecutorRef executor() {
+    public ExecutorRef executor() {
       return null;
     }
 
     @Override
-    public io.casehub.api.model.TaskStatus status() {
-      return io.casehub.api.model.TaskStatus.PENDING;
+    public TaskStatus status() {
+      return TaskStatus.PENDING;
     }
 
     @Override

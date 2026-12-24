@@ -15,7 +15,7 @@
  */
 package io.casehub.api.spi.routing;
 
-import io.casehub.api.model.RetrievedMemory;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.eidos.api.AgentGoal;
 import java.util.List;
 import java.util.Objects;

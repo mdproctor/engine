@@ -15,8 +15,8 @@
  */
 package io.casehub.engine.planning.snapshot;
 
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.api.model.TaskDescriptor;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskDescriptor;
 import io.casehub.engine.plan.DagNode;
 import io.casehub.engine.plan.DagPlan;
 import java.time.Instant;

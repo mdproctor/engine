@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.persistence.memory;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.common.internal.model.PlanItemSaveRequest;
 import io.casehub.engine.common.spi.CrossTenantPlanModelStore;
@@ -184,7 +184,7 @@ public class InMemoryPlanModelStore
   public void updateCompoundState(
       String compoundId,
       UUID caseId,
-      io.casehub.api.model.TaskStatus status,
+      TaskStatus status,
       int generation,
       String tenancyId) {
     compounds.computeIfPresent(

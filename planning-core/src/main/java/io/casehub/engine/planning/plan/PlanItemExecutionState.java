@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.planning.plan;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 

@@ -20,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.worker.api.Worker;
 import org.junit.jupiter.api.Test;
 

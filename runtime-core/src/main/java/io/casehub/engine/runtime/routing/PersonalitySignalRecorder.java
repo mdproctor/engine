@@ -16,7 +16,7 @@
 package io.casehub.engine.runtime.routing;
 
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.CognitiveDemand;
+import io.casehub.api.model.coordination.CognitiveDemand;
 import io.casehub.eidos.api.AgentDescriptor;
 import io.casehub.eidos.api.CapabilityHealth;
 import io.casehub.eidos.api.DispositionEvolution;

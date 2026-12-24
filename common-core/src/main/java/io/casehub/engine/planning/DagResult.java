@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.planning;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.time.Duration;
 import java.util.Map;
 import java.util.stream.Collectors;

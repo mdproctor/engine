@@ -18,7 +18,8 @@ package io.casehub.work.engine;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.casehub.api.model.JudgmentTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.common.internal.model.PlanItemSaveRequest;
 import io.casehub.engine.common.internal.model.TargetType;
 import io.casehub.engine.common.spi.JudgmentScheduleRequest;
@@ -55,7 +56,7 @@ class JudgmentWorkItemSchedulerTest {
     caseId = UUID.randomUUID();
     planItem =
         PlanItem.create(
-            "approval-binding", io.casehub.api.model.ExecutorRef.of("unused-worker"), 5);
+                "approval-binding", ExecutorRef.of("unused-worker"), 5);
     assertThat(planItem.tryMarkDispatching()).isTrue();
     registry.getOrCreate(caseId, TENANCY_ID).addPlanItem(planItem);
   }

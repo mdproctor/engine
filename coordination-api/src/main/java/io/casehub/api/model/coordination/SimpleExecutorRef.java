@@ -13,19 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.model;
+package io.casehub.api.model.coordination;
 
 import jakarta.annotation.Nullable;
-import java.time.Instant;
 
-/**
- * Immutable read model projected from any {@link TaskDescriptor}. Flat, serializable — uses String
- * executor identity instead of {@link ExecutorRef} for transport across serialization boundaries.
- */
-public record TaskSnapshot(
-    String id,
-    @Nullable String description,
-    @Nullable String executorName,
-    @Nullable String executorDescription,
-    TaskStatus status,
-    Instant createdAt) {}
+record SimpleExecutorRef(String name, @Nullable String description) implements ExecutorRef {
+  SimpleExecutorRef {
+    java.util.Objects.requireNonNull(name, "name");
+  }
+}

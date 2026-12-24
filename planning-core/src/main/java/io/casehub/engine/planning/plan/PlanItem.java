@@ -16,9 +16,9 @@
 package io.casehub.engine.planning.plan;
 
 import io.casehub.api.model.BindingTarget;
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.api.model.TaskDescriptor;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskDescriptor;
+import io.casehub.api.model.coordination.TaskStatus;
 import jakarta.annotation.Nullable;
 import java.time.Instant;
 import java.util.Optional;

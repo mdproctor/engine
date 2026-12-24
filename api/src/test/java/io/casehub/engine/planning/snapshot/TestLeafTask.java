@@ -15,9 +15,9 @@
  */
 package io.casehub.engine.planning.snapshot;
 
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.api.model.TaskSnapshot;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskSnapshot;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.plan.TaskNode;
 import java.time.Instant;
 

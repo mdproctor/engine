@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.runtime.worker;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.spi.PlanAdaptationEvaluator;
 import java.util.UUID;
 

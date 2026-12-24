@@ -35,6 +35,7 @@ import io.casehub.api.model.Goal;
 import io.casehub.api.model.ProvisionContext;
 import io.casehub.api.model.SubCaseTarget;
 import io.casehub.api.model.WorkRequest;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.event.ExecutionOrigin;
 import io.casehub.api.spi.ProvisioningException;
@@ -510,9 +511,9 @@ public class CaseContextChangedEventHandler {
               .filter(
                   pi -> {
                     var s = pi.status();
-                    return s == io.casehub.api.model.TaskStatus.RUNNING
-                        || s == io.casehub.api.model.TaskStatus.DISPATCHING
-                        || s == io.casehub.api.model.TaskStatus.DELEGATED;
+                    return s == TaskStatus.RUNNING
+                        || s == TaskStatus.DISPATCHING
+                        || s == TaskStatus.DELEGATED;
                   })
               .count();
       caseBudget = definition.getMaxConcurrentDispatches() - (int) active;

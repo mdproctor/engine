@@ -15,6 +15,8 @@
  */
 package io.casehub.engine.planning.plan;
 
+import io.casehub.api.model.coordination.ExecutorRef;
+
 public sealed interface PlanItemDefinition
     permits PlanItemDefinition.Primitive, PlanItemDefinition.Compound {
 
@@ -25,7 +27,7 @@ public sealed interface PlanItemDefinition
   record Primitive(
       String id,
       String name,
-      io.casehub.api.model.ExecutorRef executor,
+      ExecutorRef executor,
       io.casehub.platform.api.expression.ExpressionEvaluator entryCondition)
       implements PlanItemDefinition {
     public Primitive {
