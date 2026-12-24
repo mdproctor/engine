@@ -15,8 +15,8 @@
  */
 package io.casehub.engine.runtime.engine.handler;
 
-import io.casehub.engine.plan.monitoring.ExpectedEffects;
-import io.casehub.engine.plan.monitoring.ViolationRecord;
+import io.casehub.engine.planning.monitoring.ExpectedEffects;
+import io.casehub.engine.planning.monitoring.ViolationRecord;
 import java.util.List;
 
 record ExpectationValidationResult(

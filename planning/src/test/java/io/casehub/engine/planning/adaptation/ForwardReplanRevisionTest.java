@@ -70,7 +70,7 @@ class ForwardReplanRevisionTest {
     definition.setPlanningConstraints(constraints);
 
     var adaptCtx =
-        new io.casehub.engine.plan.adaptation.AdaptationContext(
+        new AdaptationContext(
             java.util.UUID.randomUUID(),
             "tenant-1",
             "compound-1",
@@ -84,10 +84,10 @@ class ForwardReplanRevisionTest {
             "binding-1",
             0);
     var cause =
-        new io.casehub.engine.plan.adaptation.AdaptationCause.StepCompleted(
+        new AdaptationCause.StepCompleted(
             "step-1", "analysis", java.util.Map.of());
     var context =
-        new io.casehub.engine.plan.adaptation.RevisionContext(
+        new RevisionContext(
             adaptCtx,
             cause,
             java.util.List.of(new io.casehub.worker.api.Capability("analysis", "", "", null)),
@@ -144,7 +144,7 @@ class ForwardReplanRevisionTest {
             .build();
 
     var adaptCtx =
-        new io.casehub.engine.plan.adaptation.AdaptationContext(
+        new AdaptationContext(
             java.util.UUID.randomUUID(),
             "tenant-1",
             "compound-1",
@@ -159,10 +159,10 @@ class ForwardReplanRevisionTest {
             0);
 
     var cause =
-        new io.casehub.engine.plan.adaptation.AdaptationCause.StepFailed("binding-1", "FAULTED");
+        new AdaptationCause.StepFailed("binding-1", "FAULTED");
 
     var context =
-        new io.casehub.engine.plan.adaptation.RevisionContext(
+        new RevisionContext(
             adaptCtx,
             cause,
             java.util.List.of(new io.casehub.worker.api.Capability("analysis", "", "", null)),
@@ -211,7 +211,7 @@ class ForwardReplanRevisionTest {
             .build();
 
     var adaptCtx =
-        new io.casehub.engine.plan.adaptation.AdaptationContext(
+        new AdaptationContext(
             java.util.UUID.randomUUID(),
             "tenant-1",
             "compound-1",
@@ -226,11 +226,11 @@ class ForwardReplanRevisionTest {
             0);
 
     var cause =
-        new io.casehub.engine.plan.adaptation.AdaptationCause.StepCompleted(
+        new AdaptationCause.StepCompleted(
             "step-1", "analysis", java.util.Map.of());
 
     var context =
-        new io.casehub.engine.plan.adaptation.RevisionContext(
+        new RevisionContext(
             adaptCtx,
             cause,
             java.util.List.of(new io.casehub.worker.api.Capability("analysis", "", "", null)),

@@ -17,10 +17,6 @@ package io.casehub.engine.planning.adaptation;
 
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.FailureCategory;
-import io.casehub.engine.plan.adaptation.AdaptationDecision;
-import io.casehub.engine.plan.adaptation.AdaptationMetaReasoner;
-import io.casehub.engine.plan.adaptation.MetaReasoningContext;
-import io.casehub.engine.plan.adaptation.RefineScope;
 
 public class CostCeilingMetaReasoner implements AdaptationMetaReasoner {
 

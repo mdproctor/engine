@@ -35,12 +35,6 @@ import io.casehub.engine.common.spi.CaseDefinitionRegistry;
 import io.casehub.engine.common.spi.CaseInstanceRepository;
 import io.casehub.engine.common.spi.EventLogRepository;
 import io.casehub.engine.common.spi.PlanModelStore;
-import io.casehub.engine.plan.adaptation.AdaptationCause;
-import io.casehub.engine.plan.adaptation.AdaptationSignal;
-import io.casehub.engine.plan.adaptation.AdaptationTrigger;
-import io.casehub.engine.plan.adaptation.PlanStepDescriptor;
-import io.casehub.engine.plan.adaptation.RevisedPlan;
-import io.casehub.engine.plan.adaptation.RevisionContext;
 import io.casehub.engine.planning.plan.CompletionSemantics;
 import io.casehub.engine.planning.plan.DefaultCasePlanModel;
 import io.casehub.engine.planning.plan.DispatchMode;
@@ -168,7 +162,7 @@ class DefaultPlanAdaptationEvaluatorTest {
 
     verify(trigger).evaluate(any());
     verify(strategyResolver, never())
-        .resolve(eq(io.casehub.engine.plan.adaptation.OptimizationStrategy.class), anyString());
+        .resolve(eq(OptimizationStrategy.class), anyString());
   }
 
   @Test
@@ -182,7 +176,7 @@ class DefaultPlanAdaptationEvaluatorTest {
 
     setupDefaultMetaReasoner();
 
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     var revisedPlan =
         new RevisedPlan(
             List.of(
@@ -192,7 +186,7 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(revision.revise(any())).thenReturn(revisedPlan);
     when(revision.id()).thenReturn("forward-replan");
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.COMPLETED);
@@ -262,7 +256,7 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(trigger.evaluate(any())).thenReturn(AdaptationSignal.PROCEED);
     when(strategyResolver.resolve(AdaptationTrigger.class, "every-step")).thenReturn(trigger);
 
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any()))
         .thenAnswer(
             inv -> {
@@ -272,7 +266,7 @@ class DefaultPlanAdaptationEvaluatorTest {
             });
     when(revision.id()).thenReturn("forward-replan");
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     // First adaptation succeeds, increments generation
@@ -294,10 +288,10 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(trigger.evaluate(any())).thenReturn(AdaptationSignal.PROCEED);
     when(strategyResolver.resolve(AdaptationTrigger.class, "every-step")).thenReturn(trigger);
 
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any())).thenThrow(new RuntimeException("LLM timeout"));
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     // Should not throw — graceful degradation
@@ -316,10 +310,10 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(trigger.evaluate(any())).thenReturn(AdaptationSignal.PROCEED);
     when(strategyResolver.resolve(AdaptationTrigger.class, "every-step")).thenReturn(trigger);
 
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any())).thenThrow(new RuntimeException("Unexpected error"));
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     // Should not propagate — existing plan unchanged
@@ -338,12 +332,12 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(strategyResolver.resolve(AdaptationTrigger.class, "every-step")).thenReturn(trigger);
 
     var revisionCaptor = ArgumentCaptor.forClass(RevisionContext.class);
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     when(revision.revise(revisionCaptor.capture()))
         .thenReturn(new RevisedPlan(List.of(new PlanStepDescriptor("n1", "s", "cap-d")), null));
     when(revision.id()).thenReturn("forward-replan");
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.COMPLETED);
@@ -364,12 +358,12 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(strategyResolver.resolve(AdaptationTrigger.class, "every-step")).thenReturn(trigger);
 
     var revisionCaptor = ArgumentCaptor.forClass(RevisionContext.class);
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     when(revision.revise(revisionCaptor.capture()))
         .thenReturn(new RevisedPlan(List.of(new PlanStepDescriptor("n1", "s", "cap-d")), null));
     when(revision.id()).thenReturn("forward-replan");
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.FAULTED);
@@ -480,18 +474,18 @@ class DefaultPlanAdaptationEvaluatorTest {
 
     setupDefaultMetaReasoner();
 
-    var revision = mock(io.casehub.engine.plan.adaptation.OptimizationStrategy.class);
+    var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any())).thenReturn(new RevisedPlan(newSteps, "revised"));
     when(revision.id()).thenReturn("forward-replan");
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.OptimizationStrategy.class, "forward-replan"))
+            OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
   }
 
   private void setupDefaultMetaReasoner() {
     var metaReasoner = new CostCeilingMetaReasoner();
     when(strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.AdaptationMetaReasoner.class, "cost-ceiling"))
+            AdaptationMetaReasoner.class, "cost-ceiling"))
         .thenReturn(metaReasoner);
   }
 }

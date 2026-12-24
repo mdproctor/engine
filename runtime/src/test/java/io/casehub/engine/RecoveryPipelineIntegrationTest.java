@@ -31,6 +31,7 @@ import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.spi.EventLogRepository;
 import io.casehub.engine.common.spi.cache.CaseInstanceCache;
 import io.casehub.engine.common.spi.recovery.PlanVersionStore;
+import io.casehub.engine.planning.snapshot.PlanVersionTrigger;
 import io.casehub.platform.api.governance.ExecutionPolicy;
 import io.casehub.platform.api.governance.RetryPolicy;
 import io.casehub.platform.api.identity.TenancyConstants;
@@ -94,7 +95,7 @@ class RecoveryPipelineIntegrationTest {
               assertThat(history.get(0).version()).isEqualTo(1);
               assertThat(history.get(0).trigger())
                   .isInstanceOf(
-                      io.casehub.engine.plan.snapshot.PlanVersionTrigger.CaseReplan.class);
+                      PlanVersionTrigger.CaseReplan.class);
             });
   }
 

@@ -17,9 +17,9 @@ package io.casehub.engine.common.spi.recovery;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.casehub.engine.plan.execution.PlanVersion;
-import io.casehub.engine.plan.snapshot.PlanVersionDelta;
-import io.casehub.engine.plan.snapshot.PlanVersionTrigger;
+import io.casehub.engine.planning.execution.PlanVersion;
+import io.casehub.engine.planning.snapshot.PlanVersionDelta;
+import io.casehub.engine.planning.snapshot.PlanVersionTrigger;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;

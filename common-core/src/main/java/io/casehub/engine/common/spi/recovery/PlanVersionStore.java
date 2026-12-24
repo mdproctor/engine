@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.common.spi.recovery;
 
-import io.casehub.engine.plan.execution.PlanVersion;
+import io.casehub.engine.planning.execution.PlanVersion;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

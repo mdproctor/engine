@@ -18,11 +18,11 @@ package io.casehub.engine.common.spi.recovery;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.casehub.engine.plan.JoinType;
-import io.casehub.engine.plan.execution.DagResultSnapshot;
-import io.casehub.engine.plan.snapshot.DagNodeSnapshot;
-import io.casehub.engine.plan.snapshot.DagPlanSnapshot;
-import io.casehub.engine.plan.snapshot.DecompositionSnapshot;
-import io.casehub.engine.plan.snapshot.LeafTaskSnapshot;
+import io.casehub.engine.planning.execution.DagResultSnapshot;
+import io.casehub.engine.planning.snapshot.DagNodeSnapshot;
+import io.casehub.engine.planning.snapshot.DagPlanSnapshot;
+import io.casehub.engine.planning.snapshot.DecompositionSnapshot;
+import io.casehub.engine.planning.snapshot.LeafTaskSnapshot;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;

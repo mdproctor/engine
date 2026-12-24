@@ -19,8 +19,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.casehub.engine.common.spi.recovery.ExecutionSnapshotStore;
 import io.casehub.engine.common.spi.recovery.ExecutionSnapshotStoreContractTest;
-import io.casehub.engine.plan.snapshot.DecompositionSnapshot;
-import io.casehub.engine.plan.snapshot.LeafTaskSnapshot;
+import io.casehub.engine.planning.snapshot.DecompositionSnapshot;
+import io.casehub.engine.planning.snapshot.LeafTaskSnapshot;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;

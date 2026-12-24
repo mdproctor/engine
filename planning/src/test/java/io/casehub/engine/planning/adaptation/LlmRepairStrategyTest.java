@@ -25,10 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.TaskStatus;
-import io.casehub.engine.plan.adaptation.AdaptationCause;
-import io.casehub.engine.plan.adaptation.AdaptationContext;
-import io.casehub.engine.plan.adaptation.RepairStrategy;
-import io.casehub.engine.plan.adaptation.RevisionContext;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

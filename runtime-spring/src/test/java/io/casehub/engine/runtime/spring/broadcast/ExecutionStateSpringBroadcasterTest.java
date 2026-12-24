@@ -31,7 +31,7 @@ import io.casehub.engine.common.spi.CaseInstanceRepository;
 import io.casehub.engine.common.spi.event.CaseContextUpdatedEvent;
 import io.casehub.engine.common.spi.event.PlanItemStateChangedEvent;
 import io.casehub.engine.common.spi.recovery.ExecutionSnapshotStore;
-import io.casehub.engine.plan.execution.CasePlanModelSnapshotProvider;
+import io.casehub.engine.planning.execution.CasePlanModelSnapshotProvider;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

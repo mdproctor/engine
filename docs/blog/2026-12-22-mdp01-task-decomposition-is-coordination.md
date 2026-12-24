@@ -73,4 +73,4 @@ desiredstate, engine-schema — fell off agency's classpath entirely.
 Both repos build clean. The boundary criterion from the first extraction still
 holds: a type belongs in coordination-api if it can be described without
 reference to `CaseDefinition`. The plan types pass that test. They always did —
-the previous session just asked the wrong question.
+the previous session just asked the wrong question.e

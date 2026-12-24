@@ -25,10 +25,7 @@ import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.monitoring.DivergenceScoreComputer;
 import io.casehub.engine.common.spi.EventLogRepository;
-import io.casehub.engine.plan.adaptation.AdaptationContext;
-import io.casehub.engine.plan.adaptation.AdaptationSignal;
-import io.casehub.engine.plan.adaptation.AdaptationTrigger;
-import io.casehub.engine.plan.monitoring.MonitoringConfig;
+import io.casehub.engine.planning.monitoring.MonitoringConfig;
 import java.util.List;
 
 public class ProgressGatedTrigger implements AdaptationTrigger {
