@@ -23,7 +23,8 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import io.casehub.api.engine.routing.ExperiencePlanStep;
+import io.casehub.api.spi.routing.ExperiencePlanStep;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
 import io.casehub.engine.plan.ReplanContext;
@@ -232,7 +233,7 @@ class GoapDecompositionStrategyTest {
                 Map.of()));
     var experiences =
         List.of(
-            new io.casehub.api.spi.routing.RetrievedExperience(
+            new RetrievedExperience(
                 "p", "s", "COMPLETED", 1.0, 0.9, Map.of(), steps, Map.of()));
 
     ObjectNode state = MAPPER.createObjectNode();
@@ -281,7 +282,7 @@ class GoapDecompositionStrategyTest {
             Map.of());
     var experiences =
         List.of(
-            new io.casehub.api.spi.routing.RetrievedExperience(
+            new RetrievedExperience(
                 "p",
                 "s",
                 "COMPLETED",
@@ -323,7 +324,7 @@ class GoapDecompositionStrategyTest {
             Map.of());
     var experiences =
         List.of(
-            new io.casehub.api.spi.routing.RetrievedExperience(
+            new RetrievedExperience(
                 "p", "s", "COMPLETED", 1.0, 0.9, Map.of(), List.of(failureStep), Map.of()));
 
     ObjectNode state = MAPPER.createObjectNode();

@@ -48,9 +48,9 @@ public class CompoundCompletionEvaluator {
 
       TaskStatus targetStatus;
       if (plan.evaluateCompletion(parentId)) {
-          targetStatus = TaskStatus.COMPLETED;
+        targetStatus = TaskStatus.COMPLETED;
       } else if (plan.evaluateUnreachability(parentId)) {
-          targetStatus = TaskStatus.FAULTED;
+        targetStatus = TaskStatus.FAULTED;
       } else {
         return;
       }
@@ -69,9 +69,7 @@ public class CompoundCompletionEvaluator {
 
       LOG.debugf(
           "Compound '%s' %s for case %s",
-          parentId,
-          targetStatus == TaskStatus.FAULTED ? "faulted" : "completed",
-          caseId);
+          parentId, targetStatus == TaskStatus.FAULTED ? "faulted" : "completed", caseId);
       parentOpt = plan.getParentOf(parentId);
     }
   }
@@ -96,11 +94,11 @@ public class CompoundCompletionEvaluator {
                           "PlanItemTransitionService not initialized — cannot cascade termination");
                     }
                     transitionService.transition(
-                            caseId,
-                            tenancyId,
-                            item,
-                            TaskStatus.CANCELLED,
-                            TransitionContext.withinCascade(compoundId));
+                        caseId,
+                        tenancyId,
+                        item,
+                        TaskStatus.CANCELLED,
+                        TransitionContext.withinCascade(compoundId));
                   }
                 });
       }
@@ -109,8 +107,7 @@ public class CompoundCompletionEvaluator {
         io.casehub.engine.planning.plan.PlanItemDefinition childDef = plan.getDefinition(childId);
         if (childDef instanceof io.casehub.engine.planning.plan.PlanItemDefinition.Compound
             && !plan.getDefinitionStatus(childId).isTerminal()) {
-          terminateCompound(
-                  caseId, tenancyId, plan, childId, TaskStatus.CANCELLED);
+          terminateCompound(caseId, tenancyId, plan, childId, TaskStatus.CANCELLED);
         }
       }
     }

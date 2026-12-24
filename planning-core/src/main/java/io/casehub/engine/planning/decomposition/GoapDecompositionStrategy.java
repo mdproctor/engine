@@ -17,6 +17,8 @@ package io.casehub.engine.planning.decomposition;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import io.casehub.api.model.CaseDefinition;
+import io.casehub.api.spi.routing.ExperienceAnalyser;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
 import io.casehub.desiredstate.goal.resolver.goap.GoapPlanner;
 import io.casehub.desiredstate.goal.resolver.goap.GoapWorldState;
@@ -200,7 +202,7 @@ public class GoapDecompositionStrategy implements DecompositionStrategy<JsonNode
 
   private List<GoapAction> enrichActions(
       List<GoapAction> actions, DecompositionContext<JsonNode> context, CaseDefinition definition) {
-    List<io.casehub.api.spi.routing.RetrievedExperience> experiences = extractExperiences(context);
+    List<RetrievedExperience> experiences = extractExperiences(context);
     int minSamples =
         io.casehub.engine.planning.control.GoapCostEnricher.resolveMinCostSamples(
             definition != null ? definition.getCbrConfig() : null);
@@ -216,7 +218,7 @@ public class GoapDecompositionStrategy implements DecompositionStrategy<JsonNode
       DecompositionContext<JsonNode> context,
       CaseDefinition definition) {
 
-    List<io.casehub.api.spi.routing.RetrievedExperience> experiences = extractExperiences(context);
+    List<RetrievedExperience> experiences = extractExperiences(context);
     if (experiences.isEmpty()) {
       return plan;
     }
@@ -232,8 +234,7 @@ public class GoapDecompositionStrategy implements DecompositionStrategy<JsonNode
     Set<String> actionNames =
         allActions.stream().map(GoapAction::name).collect(java.util.stream.Collectors.toSet());
     java.util.Map<String, Double> failureRates =
-        io.casehub.api.spi.routing.ExperienceAnalyser.actionFailureRates(
-            experiences, actionNames, minSamples);
+        ExperienceAnalyser.actionFailureRates(experiences, actionNames, minSamples);
     if (failureRates.isEmpty()) {
       return plan;
     }
@@ -273,8 +274,7 @@ public class GoapDecompositionStrategy implements DecompositionStrategy<JsonNode
     return changed ? new DagPlan<>(updatedNodes) : plan;
   }
 
-  private List<io.casehub.api.spi.routing.RetrievedExperience> extractExperiences(
-      DecompositionContext<JsonNode> context) {
+  private List<RetrievedExperience> extractExperiences(DecompositionContext<JsonNode> context) {
     if (context instanceof GoalDecompositionContext gdc) {
       return gdc.experiences();
     }

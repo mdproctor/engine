@@ -36,9 +36,8 @@ import java.util.UUID;
  * @param signalId Settlement tracking ID for {@code signalAndAwait()}, or null. Threaded through
  *     from WorkerScheduleEvent via EventLog metadata so the completion handler can notify the
  *     tracker. Refs engine#483.
- * @param executorRef Nullable {@link ExecutorRef} containing executor
- *     identity. Threaded through from WorkerScheduleEvent for richer executor tracking. Refs
- *     engine#702.
+ * @param executorRef Nullable {@link ExecutorRef} containing executor identity. Threaded through
+ *     from WorkerScheduleEvent for richer executor tracking. Refs engine#702.
  * @param reasoning Optional reasoning trace from the worker, stored to the worker-reasoning memory
  *     domain for future context retrieval. Null when the worker did not emit reasoning.
  */

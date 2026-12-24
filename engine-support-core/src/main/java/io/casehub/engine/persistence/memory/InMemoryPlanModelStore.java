@@ -182,11 +182,7 @@ public class InMemoryPlanModelStore
 
   @Override
   public void updateCompoundState(
-      String compoundId,
-      UUID caseId,
-      TaskStatus status,
-      int generation,
-      String tenancyId) {
+      String compoundId, UUID caseId, TaskStatus status, int generation, String tenancyId) {
     compounds.computeIfPresent(
         compoundId,
         (k, r) ->

@@ -46,9 +46,8 @@ import java.util.UUID;
 @McpDomain("engine/evolution")
 public class EvolutionMcpAdapter {
 
-  @Inject
-         EvolutionApi delegate;
-  @InjectCaseService  caseService;
+  @Inject EvolutionApi delegate;
+  @Inject CaseService caseService;
 
   @AclCheck(
       resourceType = EngineResourceTypes.CASE,

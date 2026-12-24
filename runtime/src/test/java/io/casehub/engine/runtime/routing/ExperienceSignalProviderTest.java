@@ -21,6 +21,7 @@ import com.fasterxml.jackson.databind.node.NullNode;
 import io.casehub.api.spi.routing.AgentCandidate;
 import io.casehub.api.spi.routing.AgentHealth;
 import io.casehub.api.spi.routing.AgentRoutingContext;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -51,8 +52,7 @@ class ExperienceSignalProviderTest {
     return new AgentCandidate(id, Set.of(), 0, AgentHealth.READY, null, null, null);
   }
 
-  private static AgentRoutingContext ctx(
-      List<io.casehub.api.spi.routing.RetrievedExperience> experiences) {
+  private static AgentRoutingContext ctx(List<RetrievedExperience> experiences) {
     return new AgentRoutingContext(
         UUID.randomUUID(), "cap", NullNode.getInstance(), "t1", experiences, null, null);
   }

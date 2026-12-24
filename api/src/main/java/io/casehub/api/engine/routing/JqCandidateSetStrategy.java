@@ -15,11 +15,10 @@
  */
 package io.casehub.api.engine.routing;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
-
 import io.casehub.api.spi.routing.CandidateSetContext;
 import io.casehub.api.spi.routing.CandidateSetStrategy;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import net.thisptr.jackson.jq.JsonQuery;
 import net.thisptr.jackson.jq.Scope;
 import net.thisptr.jackson.jq.Versions;

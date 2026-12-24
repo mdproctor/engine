@@ -22,8 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import io.casehub.api.engine.routing.StepConsensusEntry;
 import org.junit.jupiter.api.Test;
 
 class StepConsensusEntryTest {

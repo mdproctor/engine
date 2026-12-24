@@ -25,6 +25,7 @@ import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
 import io.casehub.api.spi.CaseChannelProvider;
 import io.casehub.api.spi.event.EventDispatcher;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.ExperienceAnalyser;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.engine.common.internal.event.CaseContextChangedEvent;
@@ -200,8 +201,7 @@ public class CaseStartedEventHandler {
     if (definition == null || definition.getCbrConfig() == null) {
       return;
     }
-    io.casehub.api.spi.routing.CbrRetrievalResult result =
-        cbrRetrievalService.retrieve(definition, instance);
+    CbrRetrievalResult result = cbrRetrievalService.retrieve(definition, instance);
     List<RetrievedExperience> experiences = result.experiences();
     if (!experiences.isEmpty()) {
       List<Map<String, Object>> serialised =

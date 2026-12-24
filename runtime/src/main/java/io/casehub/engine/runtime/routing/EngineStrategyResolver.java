@@ -15,6 +15,7 @@
  */
 package io.casehub.engine.runtime.routing;
 
+import io.casehub.api.engine.routing.CandidateMatchingStrategy;
 import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
 import io.casehub.engine.planning.adaptation.AdaptationMetaReasoner;
@@ -66,7 +67,7 @@ public class EngineStrategyResolver implements StrategyResolver {
   public EngineStrategyResolver(
       @Any Instance<io.casehub.api.spi.routing.AgentRoutingStrategy> agentStrategies,
       @Any Instance<ImplementationRoutingStrategy> implStrategies,
-      @Any Instance<io.casehub.api.spi.routing.CandidateMatchingStrategy> matchStrategies,
+      @Any Instance<CandidateMatchingStrategy> matchStrategies,
       @Any Instance<io.casehub.api.spi.routing.CandidateSetStrategy> candidateSetStrategies,
       @Any
           Instance<io.casehub.engine.common.spi.scheduler.WorkerExecutionRoutingStrategy>

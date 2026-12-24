@@ -32,9 +32,7 @@ class PlanItemRestorer {
           default -> null;
         };
     ExecutorRef executor =
-        r.executorName() != null
-            ? ExecutorRef.of(r.executorName(), r.executorDescription())
-            : null;
+        r.executorName() != null ? ExecutorRef.of(r.executorName(), r.executorDescription()) : null;
     return PlanItem.restore(
         r.planItemId(),
         r.bindingName(),

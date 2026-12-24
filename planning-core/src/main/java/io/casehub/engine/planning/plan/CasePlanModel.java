@@ -155,8 +155,7 @@ public interface CasePlanModel {
     return java.util.List.of();
   }
 
-  default java.util.List<PlanItemDefinition.Compound> getCompoundsByStatus(
-      TaskStatus status) {
+  default java.util.List<PlanItemDefinition.Compound> getCompoundsByStatus(TaskStatus status) {
     return java.util.List.of();
   }
 

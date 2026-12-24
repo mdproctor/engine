@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.casehub.api.engine.routing.ExperiencePlanStep;
+import io.casehub.api.spi.routing.ExperiencePlanStep;
 import io.casehub.api.spi.routing.RoutingOutcome;
 import io.casehub.yaml.plugin.api.Definition;
 import io.casehub.yaml.plugin.api.PluginRegistry;

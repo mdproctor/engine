@@ -16,6 +16,7 @@
 package io.casehub.engine.planning.decomposition;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.engine.plan.DecompositionContext;
 import io.casehub.engine.plan.PlanningConstraints;
 import io.casehub.worker.api.Capability;
@@ -28,7 +29,7 @@ public record GoalDecompositionContext(
     List<Capability> availableCapabilities,
     PlanningConstraints planningConstraints,
     io.casehub.api.model.CaseDefinition definition,
-    List<io.casehub.api.spi.routing.RetrievedExperience> experiences,
+    List<RetrievedExperience> experiences,
     String failureReason,
     String failureMissingContext)
     implements DecompositionContext<JsonNode> {
@@ -69,7 +70,7 @@ public record GoalDecompositionContext(
       List<Capability> availableCapabilities,
       PlanningConstraints planningConstraints,
       io.casehub.api.model.CaseDefinition definition,
-      List<io.casehub.api.spi.routing.RetrievedExperience> experiences) {
+      List<RetrievedExperience> experiences) {
     this(
         state,
         depth,

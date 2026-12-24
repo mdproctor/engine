@@ -19,10 +19,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.casehub.api.model.coordination.RetrievedMemory;
 import java.time.Instant;
 import java.util.Map;
-
-import io.casehub.api.model.coordination.RetrievedMemory;
 import org.junit.jupiter.api.Test;
 
 class RetrievedMemoryTest {

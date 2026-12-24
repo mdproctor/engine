@@ -18,10 +18,9 @@ package io.casehub.api.spi.routing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import io.casehub.api.engine.routing.ImplementationSelection;
 import java.util.ArrayList;
 import java.util.List;
-
-import io.casehub.api.engine.routing.ImplementationSelection;
 import org.junit.jupiter.api.Test;
 
 class ImplementationSelectionTest {

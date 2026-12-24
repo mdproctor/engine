@@ -15,7 +15,6 @@
  */
 package io.casehub.api.model.coordination;
 
-import io.casehub.api.model.SimpleExecutorRef;
 import jakarta.annotation.Nullable;
 
 /**

@@ -24,8 +24,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.casehub.api.model.BindingRequires;
-import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.OnThresholdReached;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.engine.common.spi.CrossTenantCaseInstanceRepository;

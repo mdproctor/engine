@@ -16,7 +16,6 @@
 package io.casehub.api.engine.routing;
 
 import io.casehub.api.spi.routing.RoutingResult;
-
 import java.util.Map;
 import java.util.Set;
 

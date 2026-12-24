@@ -28,7 +28,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.ai.AgentException;
-import io.casehub.api.engine.routing.ExperiencePlanStep;
+import io.casehub.api.spi.routing.ExperiencePlanStep;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
 import io.casehub.worker.api.Capability;

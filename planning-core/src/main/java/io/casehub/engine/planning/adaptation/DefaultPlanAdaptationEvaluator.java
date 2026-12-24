@@ -20,11 +20,12 @@ import io.casehub.api.context.ContextLayer;
 import io.casehub.api.model.AdaptationConfig;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.SubCaseTarget;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.engine.common.internal.event.CompoundCompletedEvent;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.model.CaseInstance;
@@ -274,8 +275,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
 
     AdaptationCause cause = buildCause(completedBindingName, completedStatus);
 
-    List<io.casehub.api.spi.routing.RetrievedExperience> experiences =
-        retrieveExperiences(definition, instance);
+    List<RetrievedExperience> experiences = retrieveExperiences(definition, instance);
 
     var revisionContext =
         new RevisionContext(
@@ -612,7 +612,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
     eventLogRepository.append(eventLog, tenancyId);
   }
 
-  private List<io.casehub.api.spi.routing.RetrievedExperience> retrieveExperiences(
+  private List<RetrievedExperience> retrieveExperiences(
       CaseDefinition definition, CaseInstance instance) {
     if (!cbrRetrievalService.isPresent()) {
       return List.of();

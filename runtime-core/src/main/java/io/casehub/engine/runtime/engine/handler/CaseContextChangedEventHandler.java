@@ -25,6 +25,10 @@ import io.casehub.api.context.PropagationContext;
 import io.casehub.api.engine.ExpressionEngineRegistry;
 import io.casehub.api.engine.LoopControl;
 import io.casehub.api.engine.PlanExecutionContext;
+import io.casehub.api.engine.routing.HumanTaskCandidates;
+import io.casehub.api.engine.routing.HumanTaskRoutingContext;
+import io.casehub.api.engine.routing.HumanTaskRoutingResult;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
@@ -48,10 +52,7 @@ import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.CandidateSetContext;
 import io.casehub.api.spi.routing.CandidateSetSpec;
 import io.casehub.api.spi.routing.CandidateSetStrategy;
-import io.casehub.api.engine.routing.HumanTaskCandidates;
-import io.casehub.api.engine.routing.HumanTaskRoutingContext;
-import io.casehub.api.engine.routing.HumanTaskRoutingResult;
-import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.api.spi.routing.RoutingResult;
 import io.casehub.api.spi.routing.RoutingSelection;
@@ -417,8 +418,7 @@ public class CaseContextChangedEventHandler {
       }
     }
 
-    io.casehub.api.spi.routing.CbrRetrievalResult cbrResult =
-        cbrRetrievalService.retrieve(definition, caseInstance);
+    CbrRetrievalResult cbrResult = cbrRetrievalService.retrieve(definition, caseInstance);
     List<RetrievedExperience> experiences = cbrResult.experiences();
     if (cbrResult.ensemble() != null
         && caseInstance.getCaseContext()

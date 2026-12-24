@@ -16,7 +16,7 @@
 package io.casehub.engine.runtime.routing;
 
 import io.casehub.api.engine.routing.CandidateMatchingContext;
-import io.casehub.api.spi.routing.CandidateMatchingStrategy;
+import io.casehub.api.engine.routing.CandidateMatchingStrategy;
 import io.casehub.api.spi.routing.MatchedWorker;
 import java.util.List;
 

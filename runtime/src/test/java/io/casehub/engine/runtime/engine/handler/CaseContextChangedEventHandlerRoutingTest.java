@@ -28,6 +28,7 @@ import io.casehub.api.context.ContextLayer;
 import io.casehub.api.context.ReadableLayer;
 import io.casehub.api.engine.ExpressionEngineRegistry;
 import io.casehub.api.engine.LoopControl;
+import io.casehub.api.engine.routing.CandidateMatchingStrategy;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
@@ -35,7 +36,7 @@ import io.casehub.api.model.CaseStatus;
 import io.casehub.api.model.ContextChangeTrigger;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
-import io.casehub.api.spi.routing.CandidateMatchingStrategy;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.EscalationReason;
 import io.casehub.api.spi.routing.RoutingResult;
 import io.casehub.eidos.api.CapabilityHealth;
@@ -238,8 +239,7 @@ class CaseContextChangedEventHandlerRoutingTest {
 
     when(loopControl.select(any(), any())).thenReturn(List.of(binding));
     when(traceIdProvider.currentTraceId()).thenReturn(java.util.Optional.empty());
-    when(cbrRetrievalService.retrieve(any(), any()))
-        .thenReturn(io.casehub.api.spi.routing.CbrRetrievalResult.empty());
+    when(cbrRetrievalService.retrieve(any(), any())).thenReturn(CbrRetrievalResult.empty());
     when(dispatchBudget.availableCapacity(any())).thenReturn(Integer.MAX_VALUE);
   }
 

@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.yamlcbr;
 
-import io.casehub.api.engine.routing.ExperiencePlanStep;
+import io.casehub.api.spi.routing.ExperiencePlanStep;
 import io.casehub.yaml.plugin.api.PluginRegistry;
 import io.casehub.yaml.step.catalog.ResolvedStep;
 import java.util.Comparator;

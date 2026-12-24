@@ -249,9 +249,7 @@ public final class HumanTaskTarget implements BindingTarget {
      * #candidateGroups(CandidateSetStrategy)} overload for non-JQ expressions.
      */
     public Builder candidateGroupsExpression(String jqExpression) {
-      this.candidateGroups =
-          new CandidateSetSpec.Inline(
-              new JqCandidateSetStrategy(jqExpression));
+      this.candidateGroups = new CandidateSetSpec.Inline(new JqCandidateSetStrategy(jqExpression));
       return this;
     }
 
@@ -286,9 +284,7 @@ public final class HumanTaskTarget implements BindingTarget {
      * #candidateUsers(CandidateSetStrategy)} overload for non-JQ expressions.
      */
     public Builder candidateUsersExpression(String jqExpression) {
-      this.candidateUsers =
-          new CandidateSetSpec.Inline(
-              new JqCandidateSetStrategy(jqExpression));
+      this.candidateUsers = new CandidateSetSpec.Inline(new JqCandidateSetStrategy(jqExpression));
       return this;
     }
 

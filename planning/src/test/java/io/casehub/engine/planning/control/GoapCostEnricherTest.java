@@ -18,7 +18,7 @@ package io.casehub.engine.planning.control;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-import io.casehub.api.engine.routing.ExperiencePlanStep;
+import io.casehub.api.spi.routing.ExperiencePlanStep;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.api.spi.routing.RoutingOutcome;
 import io.casehub.desiredstate.goal.resolver.goap.CostFunction;
