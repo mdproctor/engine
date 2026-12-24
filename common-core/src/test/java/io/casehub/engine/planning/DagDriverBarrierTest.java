@@ -18,6 +18,9 @@ package io.casehub.engine.planning;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import io.casehub.engine.plan.DagNode;
+import io.casehub.engine.plan.DagPlan;
+import io.casehub.engine.plan.JoinType;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -26,10 +29,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executors;
-
-import io.casehub.engine.plan.DagNode;
-import io.casehub.engine.plan.DagPlan;
-import io.casehub.engine.plan.JoinType;
 import org.junit.jupiter.api.Test;
 
 class DagDriverBarrierTest {
@@ -37,7 +36,7 @@ class DagDriverBarrierTest {
   @Test
   void singleNode_completesSuccessfully() {
     var plan = DagPlan.<String>singleton("a", "task-a");
-    var               driver = new DagDriver<String, String>(plan, DispatchMode.BARRIER);
+    var driver = new DagDriver<String, String>(plan, DispatchMode.BARRIER);
     DagResult<String> result = driver.execute(task -> "done:" + task);
 
     assertThat(result.allSucceeded()).isTrue();

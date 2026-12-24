@@ -17,6 +17,9 @@ package io.casehub.engine.planning;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.casehub.engine.plan.DagNode;
+import io.casehub.engine.plan.DagPlan;
+import io.casehub.engine.plan.JoinType;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -25,10 +28,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
-
-import io.casehub.engine.plan.DagNode;
-import io.casehub.engine.plan.DagPlan;
-import io.casehub.engine.plan.JoinType;
 import org.junit.jupiter.api.Test;
 
 class DagDriverStreamingTest {
@@ -48,9 +47,9 @@ class DagDriverStreamingTest {
 
     var driver =
         new DagDriver<String, String>(
-                plan,
-                DispatchMode.STREAMING,
-                java.util.List.of(
+            plan,
+            DispatchMode.STREAMING,
+            java.util.List.of(
                 new DagEventListener<String, String>() {
                   @Override
                   public void onNodeDispatched(String nodeId, String task) {

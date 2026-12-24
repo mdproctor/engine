@@ -168,7 +168,7 @@ public record ExecutionStateSnapshot(
           .map(
               item -> {
                 NodeStateSnapshot nodeState = findNodeState(item.planItemId(), dagPlan, dagResult);
-                String            error     = nodeState != null ? nodeState.reason() : null;
+                String error = nodeState != null ? nodeState.reason() : null;
                 Long duration = findNodeDuration(item.planItemId(), dagPlan, dagResult);
                 return new AgentResultSnapshot(
                     new AgentRefSnapshot(

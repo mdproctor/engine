@@ -71,8 +71,7 @@ public class DefaultEnginePlanApi implements EnginePlanApi {
   }
 
   @Override
-  public PlanOverviewView getPlanOverview(
-      UUID caseId, String tenancyId) {
+  public PlanOverviewView getPlanOverview(UUID caseId, String tenancyId) {
     var model = planService.getPlanModel(caseId, tenancyId);
     var execution = planService.getExecutionState(caseId, tenancyId);
     return new PlanOverviewView(model, execution);

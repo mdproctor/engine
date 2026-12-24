@@ -16,7 +16,7 @@
 package io.casehub.api.spi.improvement;
 
 import io.casehub.api.model.stigmergy.SummaryScope;
-import io.casehub.api.view.EvolutionSummary;
+import io.casehub.api.view.improvement.EvolutionSummary;
 import java.util.UUID;
 
 public interface SummarizationProvider {

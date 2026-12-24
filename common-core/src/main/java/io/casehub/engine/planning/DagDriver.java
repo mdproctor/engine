@@ -17,7 +17,6 @@ package io.casehub.engine.planning;
 
 import io.casehub.engine.plan.DagNode;
 import io.casehub.engine.plan.DagPlan;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -41,11 +40,11 @@ public class DagDriver<T, R> {
   private static final System.Logger LOG = System.getLogger(DagDriver.class.getName());
   private static final int DEFAULT_MAX_CONTINGENCY_DEPTH = 3;
 
-  private final DagPlan<T>                              plan;
-  private final DispatchMode                            mode;
-  private final List<DagEventListener<T, R>>            listeners;
-  private final ConcurrentHashMap<String, NodeState<R>> states   = new ConcurrentHashMap<>();
-  private final AtomicBoolean                           executed = new AtomicBoolean(false);
+  private final DagPlan<T> plan;
+  private final DispatchMode mode;
+  private final List<DagEventListener<T, R>> listeners;
+  private final ConcurrentHashMap<String, NodeState<R>> states = new ConcurrentHashMap<>();
+  private final AtomicBoolean executed = new AtomicBoolean(false);
   private final AtomicBoolean cancelSignal;
   // Set before execute() on nested drivers — safe because construction and execute() are sequential
   private int contingencyDepth;

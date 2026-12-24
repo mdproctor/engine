@@ -22,7 +22,6 @@ import io.casehub.engine.planning.NodeState;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
-
 import org.junit.jupiter.api.Test;
 
 class DagResultSnapshotTest {

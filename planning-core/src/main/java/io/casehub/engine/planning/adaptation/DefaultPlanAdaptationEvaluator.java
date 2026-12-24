@@ -253,11 +253,8 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
             adaptationContext, currentGeneration, completed, pending, total, latestCategory);
 
     AdaptationMetaReasoner metaReasoner =
-        strategyResolver.resolve(
-            AdaptationMetaReasoner.class,
-            config.effectiveMetaReasoner());
-    AdaptationDecision decision =
-        metaReasoner.evaluate(metaContext);
+        strategyResolver.resolve(AdaptationMetaReasoner.class, config.effectiveMetaReasoner());
+    AdaptationDecision decision = metaReasoner.evaluate(metaContext);
 
     switch (decision) {
       case AdaptationDecision.Persist p -> {
@@ -288,18 +285,13 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
             List.of(),
             experiences);
 
-    AdaptationDecision.Refine refineDecision =
-        (AdaptationDecision.Refine) decision;
+    AdaptationDecision.Refine refineDecision = (AdaptationDecision.Refine) decision;
     PlanRevisionStrategy revision =
         switch (refineDecision.scope()) {
           case LOCAL ->
-              strategyResolver.resolve(
-                  RepairStrategy.class,
-                  config.effectiveRepair(definition));
+              strategyResolver.resolve(RepairStrategy.class, config.effectiveRepair(definition));
           case COMPOUND ->
-              strategyResolver.resolve(
-                  OptimizationStrategy.class,
-                  config.optimization());
+              strategyResolver.resolve(OptimizationStrategy.class, config.optimization());
         };
 
     RevisedPlan revisedPlan;

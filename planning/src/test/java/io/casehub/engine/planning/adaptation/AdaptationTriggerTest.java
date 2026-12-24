@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.TaskStatus;
-
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

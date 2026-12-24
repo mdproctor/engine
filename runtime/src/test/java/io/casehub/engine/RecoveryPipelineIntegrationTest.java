@@ -94,8 +94,7 @@ class RecoveryPipelineIntegrationTest {
                   .isNotEmpty();
               assertThat(history.get(0).version()).isEqualTo(1);
               assertThat(history.get(0).trigger())
-                  .isInstanceOf(
-                      PlanVersionTrigger.CaseReplan.class);
+                  .isInstanceOf(PlanVersionTrigger.CaseReplan.class);
             });
   }
 

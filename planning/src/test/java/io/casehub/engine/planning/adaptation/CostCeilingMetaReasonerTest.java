@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.FailureCategory;
 import io.casehub.api.model.TaskStatus;
-
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

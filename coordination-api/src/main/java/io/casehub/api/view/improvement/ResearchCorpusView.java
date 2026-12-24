@@ -13,12 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.view;
+package io.casehub.api.view.improvement;
 
-import java.time.Instant;
+import io.casehub.api.model.stigmergy.HilQueueEntry;
+import io.casehub.api.model.stigmergy.ResearchFinding;
 import java.util.List;
 
-public record DenyPatternView(List<String> staticPatterns, List<DynamicDenyEntry> dynamicPatterns) {
-
-  public record DynamicDenyEntry(String pattern, String addedBy, Instant addedAt) {}
-}
+public record ResearchCorpusView(
+    List<ResearchFinding> findings, List<HilQueueEntry> pendingHilEntries) {}

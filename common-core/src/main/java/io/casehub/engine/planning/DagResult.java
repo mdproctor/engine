@@ -16,7 +16,6 @@
 package io.casehub.engine.planning;
 
 import io.casehub.api.model.TaskStatus;
-
 import java.time.Duration;
 import java.util.Map;
 import java.util.stream.Collectors;

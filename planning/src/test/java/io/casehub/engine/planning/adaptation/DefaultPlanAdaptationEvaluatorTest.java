@@ -161,8 +161,7 @@ class DefaultPlanAdaptationEvaluatorTest {
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.COMPLETED);
 
     verify(trigger).evaluate(any());
-    verify(strategyResolver, never())
-        .resolve(eq(OptimizationStrategy.class), anyString());
+    verify(strategyResolver, never()).resolve(eq(OptimizationStrategy.class), anyString());
   }
 
   @Test
@@ -185,8 +184,7 @@ class DefaultPlanAdaptationEvaluatorTest {
             "context changed");
     when(revision.revise(any())).thenReturn(revisedPlan);
     when(revision.id()).thenReturn("forward-replan");
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.COMPLETED);
@@ -265,8 +263,7 @@ class DefaultPlanAdaptationEvaluatorTest {
                   List.of(new PlanStepDescriptor("new-1", "step", "cap-d")), "reason");
             });
     when(revision.id()).thenReturn("forward-replan");
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     // First adaptation succeeds, increments generation
@@ -290,8 +287,7 @@ class DefaultPlanAdaptationEvaluatorTest {
 
     var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any())).thenThrow(new RuntimeException("LLM timeout"));
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     // Should not throw — graceful degradation
@@ -312,8 +308,7 @@ class DefaultPlanAdaptationEvaluatorTest {
 
     var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any())).thenThrow(new RuntimeException("Unexpected error"));
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     // Should not propagate — existing plan unchanged
@@ -336,8 +331,7 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(revision.revise(revisionCaptor.capture()))
         .thenReturn(new RevisedPlan(List.of(new PlanStepDescriptor("n1", "s", "cap-d")), null));
     when(revision.id()).thenReturn("forward-replan");
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.COMPLETED);
@@ -362,8 +356,7 @@ class DefaultPlanAdaptationEvaluatorTest {
     when(revision.revise(revisionCaptor.capture()))
         .thenReturn(new RevisedPlan(List.of(new PlanStepDescriptor("n1", "s", "cap-d")), null));
     when(revision.id()).thenReturn("forward-replan");
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
 
     evaluator.evaluateAdaptation(caseId, TENANT, "cap-a", TaskStatus.FAULTED);
@@ -477,15 +470,13 @@ class DefaultPlanAdaptationEvaluatorTest {
     var revision = mock(OptimizationStrategy.class);
     when(revision.revise(any())).thenReturn(new RevisedPlan(newSteps, "revised"));
     when(revision.id()).thenReturn("forward-replan");
-    when(strategyResolver.resolve(
-            OptimizationStrategy.class, "forward-replan"))
+    when(strategyResolver.resolve(OptimizationStrategy.class, "forward-replan"))
         .thenReturn(revision);
   }
 
   private void setupDefaultMetaReasoner() {
     var metaReasoner = new CostCeilingMetaReasoner();
-    when(strategyResolver.resolve(
-            AdaptationMetaReasoner.class, "cost-ceiling"))
+    when(strategyResolver.resolve(AdaptationMetaReasoner.class, "cost-ceiling"))
         .thenReturn(metaReasoner);
   }
 }

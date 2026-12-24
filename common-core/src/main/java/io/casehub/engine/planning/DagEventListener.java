@@ -16,15 +16,15 @@
 package io.casehub.engine.planning;
 
 public interface DagEventListener<T, R> {
-  default void onNodeDispatched(String nodeId, T task)                                       {}
+  default void onNodeDispatched(String nodeId, T task) {}
 
-  default void onNodeCompleted(String nodeId, T task, R result)                              {}
+  default void onNodeCompleted(String nodeId, T task, R result) {}
 
-  default void onNodeFailed(String nodeId, T task, String reason, Throwable cause)           {}
+  default void onNodeFailed(String nodeId, T task, String reason, Throwable cause) {}
 
-  default void onNodeSkipped(String nodeId, T task, String reason)                           {}
+  default void onNodeSkipped(String nodeId, T task, String reason) {}
 
-  default void onNodeCancelled(String nodeId, T task)                                        {}
+  default void onNodeCancelled(String nodeId, T task) {}
 
   default void onContingencyActivated(String nodeId, T task, DagResult<R> contingencyResult) {}
 

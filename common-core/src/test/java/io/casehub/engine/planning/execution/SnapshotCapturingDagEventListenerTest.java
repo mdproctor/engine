@@ -24,7 +24,6 @@ import io.casehub.engine.planning.NodeState;
 import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
-
 import org.junit.jupiter.api.Test;
 
 class SnapshotCapturingDagEventListenerTest {

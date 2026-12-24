@@ -17,14 +17,13 @@ package io.casehub.engine.planning;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.casehub.engine.plan.DagNode;
+import io.casehub.engine.plan.DagPlan;
+import io.casehub.engine.plan.JoinType;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
-
-import io.casehub.engine.plan.DagNode;
-import io.casehub.engine.plan.DagPlan;
-import io.casehub.engine.plan.JoinType;
 import org.junit.jupiter.api.Test;
 
 class DagDriverContingencyTest {

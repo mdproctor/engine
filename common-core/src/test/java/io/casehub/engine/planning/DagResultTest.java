@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.casehub.api.model.TaskStatus;
 import java.time.Duration;
 import java.util.Map;
-
 import org.junit.jupiter.api.Test;
 
 class DagResultTest {

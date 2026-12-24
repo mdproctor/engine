@@ -83,9 +83,7 @@ class ForwardReplanRevisionTest {
             io.casehub.api.model.TaskStatus.COMPLETED,
             "binding-1",
             0);
-    var cause =
-        new AdaptationCause.StepCompleted(
-            "step-1", "analysis", java.util.Map.of());
+    var cause = new AdaptationCause.StepCompleted("step-1", "analysis", java.util.Map.of());
     var context =
         new RevisionContext(
             adaptCtx,
@@ -158,8 +156,7 @@ class ForwardReplanRevisionTest {
             "binding-1",
             0);
 
-    var cause =
-        new AdaptationCause.StepFailed("binding-1", "FAULTED");
+    var cause = new AdaptationCause.StepFailed("binding-1", "FAULTED");
 
     var context =
         new RevisionContext(
@@ -225,9 +222,7 @@ class ForwardReplanRevisionTest {
             "binding-1",
             0);
 
-    var cause =
-        new AdaptationCause.StepCompleted(
-            "step-1", "analysis", java.util.Map.of());
+    var cause = new AdaptationCause.StepCompleted("step-1", "analysis", java.util.Map.of());
 
     var context =
         new RevisionContext(

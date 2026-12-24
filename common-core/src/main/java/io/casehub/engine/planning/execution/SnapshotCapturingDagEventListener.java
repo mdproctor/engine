@@ -16,8 +16,8 @@
 package io.casehub.engine.planning.execution;
 
 import io.casehub.engine.common.spi.recovery.ExecutionSnapshotStore;
-import io.casehub.engine.planning.DagEventListener;
 import io.casehub.engine.plan.DagPlan;
+import io.casehub.engine.planning.DagEventListener;
 import io.casehub.engine.planning.DagResult;
 import io.casehub.engine.planning.snapshot.DagPlanSnapshot;
 import java.time.Duration;
@@ -32,7 +32,7 @@ public class SnapshotCapturingDagEventListener<T, R> implements DagEventListener
   private final String tenancyId;
   private final ExecutionSnapshotStore store;
   private final Map<String, Instant> dispatchTimes = new ConcurrentHashMap<>();
-  private final Map<String, Long>                        nodeDurations      = new ConcurrentHashMap<>();
+  private final Map<String, Long> nodeDurations = new ConcurrentHashMap<>();
   private final java.util.Map<String, DagResultSnapshot> contingencyResults =
       new java.util.concurrent.ConcurrentHashMap<>();
 
