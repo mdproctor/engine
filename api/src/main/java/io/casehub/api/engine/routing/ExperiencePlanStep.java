@@ -13,7 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.spi.routing;
+package io.casehub.api.engine.routing;
+
+import io.casehub.api.spi.routing.RoutingOutcome;
 
 import java.util.Map;
 import java.util.Objects;

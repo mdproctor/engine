@@ -48,7 +48,7 @@ import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.CandidateSetContext;
 import io.casehub.api.spi.routing.CandidateSetSpec;
 import io.casehub.api.spi.routing.CandidateSetStrategy;
-import io.casehub.api.spi.routing.HumanTaskCandidates;
+import io.casehub.api.engine.routing.HumanTaskCandidates;
 import io.casehub.api.engine.routing.HumanTaskRoutingContext;
 import io.casehub.api.engine.routing.HumanTaskRoutingResult;
 import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;

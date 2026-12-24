@@ -13,20 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.spi.routing;
+package io.casehub.api.engine.routing;
 
-import io.casehub.platform.api.routing.NamedStrategy;
-import java.util.List;
+public record WorkloadSnapshot(int activeTaskCount) {
 
-/**
- * Selects which implementation(s) handle a capability when multiple bindings target the same
- * capability. Symmetric to {@link AgentRoutingStrategy} which selects which worker instance handles
- * a task.
- *
- * <p>Refs casehubio/engine#476.
- */
-public interface ImplementationRoutingStrategy extends NamedStrategy {
-
-  ImplementationSelection select(
-      ImplementationRoutingContext context, List<ImplementationCandidate> candidates);
+  public WorkloadSnapshot {
+    if (activeTaskCount < 0) {
+      throw new IllegalArgumentException(
+          "activeTaskCount must be non-negative, got: " + activeTaskCount);
+    }
+  }
 }

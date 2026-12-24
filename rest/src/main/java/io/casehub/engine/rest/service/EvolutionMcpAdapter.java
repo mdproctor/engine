@@ -23,7 +23,7 @@ import io.casehub.api.model.improvement.ReadinessReport;
 import io.casehub.api.model.stigmergy.CategoryDescriptor;
 import io.casehub.api.model.stigmergy.ConductorInboxEntry;
 import io.casehub.api.model.stigmergy.StageDescriptor;
-import io.casehub.api.spi.improvement.EngineEvolutionApi;
+import io.casehub.api.spi.improvement.EvolutionApi;
 import io.casehub.api.view.improvement.DenyPatternView;
 import io.casehub.api.view.improvement.EvolutionStateSnapshot;
 import io.casehub.api.view.improvement.EvolutionSummary;
@@ -46,8 +46,9 @@ import java.util.UUID;
 @McpDomain("engine/evolution")
 public class EvolutionMcpAdapter {
 
-  @Inject EngineEvolutionApi delegate;
-  @Inject CaseService caseService;
+  @Inject
+         EvolutionApi delegate;
+  @InjectCaseService  caseService;
 
   @AclCheck(
       resourceType = EngineResourceTypes.CASE,

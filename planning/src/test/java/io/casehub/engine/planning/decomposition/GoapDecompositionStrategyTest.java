@@ -23,6 +23,7 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import io.casehub.api.engine.routing.ExperiencePlanStep;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
 import io.casehub.engine.plan.ReplanContext;
@@ -187,42 +188,42 @@ class GoapDecompositionStrategyTest {
     // 5 failures + 1 success = 83% failure rate, well above 0.15 threshold; 6 >= 5 minSamples
     var steps =
         List.of(
-            new io.casehub.api.spi.routing.ExperiencePlanStep(
+            new ExperiencePlanStep(
                 "b",
                 "primary-cap",
                 "a1",
                 io.casehub.api.spi.routing.RoutingOutcome.FAILURE,
                 0,
                 Map.of()),
-            new io.casehub.api.spi.routing.ExperiencePlanStep(
+            new ExperiencePlanStep(
                 "b",
                 "primary-cap",
                 "a2",
                 io.casehub.api.spi.routing.RoutingOutcome.FAILURE,
                 0,
                 Map.of()),
-            new io.casehub.api.spi.routing.ExperiencePlanStep(
+            new ExperiencePlanStep(
                 "b",
                 "primary-cap",
                 "a3",
                 io.casehub.api.spi.routing.RoutingOutcome.FAILURE,
                 0,
                 Map.of()),
-            new io.casehub.api.spi.routing.ExperiencePlanStep(
+            new ExperiencePlanStep(
                 "b",
                 "primary-cap",
                 "a4",
                 io.casehub.api.spi.routing.RoutingOutcome.FAILURE,
                 0,
                 Map.of()),
-            new io.casehub.api.spi.routing.ExperiencePlanStep(
+            new ExperiencePlanStep(
                 "b",
                 "primary-cap",
                 "a5",
                 io.casehub.api.spi.routing.RoutingOutcome.FAILURE,
                 0,
                 Map.of()),
-            new io.casehub.api.spi.routing.ExperiencePlanStep(
+            new ExperiencePlanStep(
                 "b",
                 "primary-cap",
                 "a6",
@@ -263,7 +264,7 @@ class GoapDecompositionStrategyTest {
     when(definition.getCbrConfig()).thenReturn(null);
 
     var successStep =
-        new io.casehub.api.spi.routing.ExperiencePlanStep(
+        new ExperiencePlanStep(
             "binding-primary",
             "primary-cap",
             "agent-a",
@@ -271,7 +272,7 @@ class GoapDecompositionStrategyTest {
             0,
             Map.of());
     var successStep2 =
-        new io.casehub.api.spi.routing.ExperiencePlanStep(
+        new ExperiencePlanStep(
             "binding-primary",
             "primary-cap",
             "agent-b",
@@ -313,7 +314,7 @@ class GoapDecompositionStrategyTest {
     when(definition.getCbrConfig()).thenReturn(null);
 
     var failureStep =
-        new io.casehub.api.spi.routing.ExperiencePlanStep(
+        new ExperiencePlanStep(
             "binding-primary",
             "primary-cap",
             "agent-a",

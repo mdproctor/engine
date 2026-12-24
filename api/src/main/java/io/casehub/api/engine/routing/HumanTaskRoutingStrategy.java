@@ -16,7 +16,6 @@
 package io.casehub.api.engine.routing;
 
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
-import io.casehub.api.spi.routing.HumanTaskCandidates;
 import io.casehub.api.engine.routing.HumanTaskRoutingResult.Unchanged;
 import io.casehub.platform.api.routing.NamedStrategy;
 

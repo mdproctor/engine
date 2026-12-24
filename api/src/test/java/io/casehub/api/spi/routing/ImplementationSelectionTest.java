@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import io.casehub.api.engine.routing.ImplementationSelection;
 import org.junit.jupiter.api.Test;
 
 class ImplementationSelectionTest {

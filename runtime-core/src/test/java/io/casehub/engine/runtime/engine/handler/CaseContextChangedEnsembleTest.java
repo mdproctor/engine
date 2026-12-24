@@ -34,7 +34,7 @@ import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.CandidateMatchingStrategy;
 import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.ConsensusScope;
-import io.casehub.api.spi.routing.EnsembleConsensus;
+import io.casehub.api.engine.routing.EnsembleConsensus;
 import io.casehub.api.spi.routing.RoutingResult;
 import io.casehub.eidos.api.CapabilityHealth;
 import io.casehub.engine.common.internal.event.CaseContextChangedEvent;

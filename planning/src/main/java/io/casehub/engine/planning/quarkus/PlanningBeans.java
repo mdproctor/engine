@@ -18,7 +18,7 @@ package io.casehub.engine.planning.quarkus;
 import io.casehub.api.engine.CaseHubRuntime;
 import io.casehub.api.engine.ExpressionEngineRegistry;
 import io.casehub.api.spi.event.EventDispatcher;
-import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
+import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
 import io.casehub.engine.common.internal.context.BridgeResolver;
 import io.casehub.engine.common.internal.jq.JQEvaluator;
 import io.casehub.engine.common.spi.CaseDefinitionRegistry;

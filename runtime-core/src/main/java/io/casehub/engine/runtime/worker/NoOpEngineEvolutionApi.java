@@ -25,7 +25,7 @@ import io.casehub.api.model.stigmergy.GatePolicy;
 import io.casehub.api.model.stigmergy.StageDescriptor;
 import io.casehub.api.model.stigmergy.TickTrace;
 import io.casehub.api.model.stigmergy.WatchPattern;
-import io.casehub.api.spi.improvement.EngineEvolutionApi;
+import io.casehub.api.spi.improvement.EvolutionApi;
 import io.casehub.api.view.improvement.DenyPatternView;
 import io.casehub.api.view.improvement.EvolutionStateSnapshot;
 import io.casehub.api.view.improvement.EvolutionSummary;
@@ -33,7 +33,7 @@ import io.casehub.api.view.improvement.ResearchCorpusView;
 import java.util.List;
 import java.util.UUID;
 
-public class NoOpEngineEvolutionApi implements EngineEvolutionApi {
+public class NoOpEngineEvolutionApi implements EvolutionApi {
 
   private static UnsupportedOperationException unavailable() {
     return new UnsupportedOperationException("Evolution subsystem not available");

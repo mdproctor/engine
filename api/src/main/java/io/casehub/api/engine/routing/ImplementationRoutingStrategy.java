@@ -13,15 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.spi.routing;
+package io.casehub.api.engine.routing;
+
+import io.casehub.api.spi.routing.AgentRoutingStrategy;
+import io.casehub.platform.api.routing.NamedStrategy;
+import java.util.List;
 
 /**
- * One competing implementation for a capability, passed to {@link
- * ImplementationRoutingStrategy#select}.
+ * Selects which implementation(s) handle a capability when multiple bindings target the same
+ * capability. Symmetric to {@link AgentRoutingStrategy} which selects which worker instance handles
+ * a task.
  *
- * @param bindingName the binding that targets this capability
- * @param workerName the resolved worker name for this binding
- * @param capabilityName the capability being targeted
+ * <p>Refs casehubio/engine#476.
  */
-public record ImplementationCandidate(
-    String bindingName, String workerName, String capabilityName) {}
+public interface ImplementationRoutingStrategy extends NamedStrategy {
+
+  ImplementationSelection select(
+      ImplementationRoutingContext context, List<ImplementationCandidate> candidates);
+}

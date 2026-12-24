@@ -33,7 +33,7 @@ import jakarta.annotation.Nullable;
 import java.util.List;
 import java.util.UUID;
 
-public interface EngineEvolutionApi {
+public interface EvolutionApi {
 
   List<TickTrace> getTickHistory(UUID caseId, @Nullable Integer limit);
 

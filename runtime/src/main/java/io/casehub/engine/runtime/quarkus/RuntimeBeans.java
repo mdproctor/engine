@@ -16,6 +16,7 @@
 package io.casehub.engine.runtime.quarkus;
 
 import io.casehub.api.engine.ExpressionEngineRegistry;
+import io.casehub.api.engine.routing.WorkloadDataProvider;
 import io.casehub.api.spi.CaseChannelProvider;
 import io.casehub.api.spi.CaseOutcomeObserver;
 import io.casehub.api.spi.ContextDiffStrategy;
@@ -1153,7 +1154,7 @@ public class RuntimeBeans {
   io.casehub.engine.runtime.routing.ConstraintHumanTaskRoutingStrategy
       constraintHumanTaskRoutingStrategy(
           io.casehub.api.engine.ExpressionEngineRegistry expressionRegistry,
-          io.casehub.api.spi.routing.WorkloadDataProvider workloadProvider) {
+          WorkloadDataProvider workloadProvider) {
     return new io.casehub.engine.runtime.routing.ConstraintHumanTaskRoutingStrategy(
         expressionRegistry, workloadProvider);
   }

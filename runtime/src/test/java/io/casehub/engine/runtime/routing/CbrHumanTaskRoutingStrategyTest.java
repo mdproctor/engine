@@ -18,8 +18,8 @@ package io.casehub.engine.runtime.routing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-import io.casehub.api.spi.routing.ExperiencePlanStep;
-import io.casehub.api.spi.routing.HumanTaskCandidates;
+import io.casehub.api.engine.routing.ExperiencePlanStep;
+import io.casehub.api.engine.routing.HumanTaskCandidates;
 import io.casehub.api.engine.routing.HumanTaskRoutingContext;
 import io.casehub.api.engine.routing.HumanTaskRoutingResult;
 import io.casehub.api.spi.routing.RetrievedExperience;

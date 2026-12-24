@@ -32,7 +32,7 @@ import io.casehub.api.model.ExecutionMode;
 import io.casehub.api.model.LifecycleScope;
 import io.casehub.api.model.Participation;
 import io.casehub.api.model.ScopeActivatedTrigger;
-import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
+import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
 import io.casehub.engine.planning.plan.DefaultCasePlanModel;
 import io.casehub.engine.planning.plan.PlanItemDefinition;
 import io.casehub.engine.planning.registry.BlackboardRegistry;

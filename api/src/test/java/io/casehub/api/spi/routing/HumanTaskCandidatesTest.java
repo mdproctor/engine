@@ -20,6 +20,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+
+import io.casehub.api.engine.routing.HumanTaskCandidates;
 import org.junit.jupiter.api.Test;
 
 class HumanTaskCandidatesTest {

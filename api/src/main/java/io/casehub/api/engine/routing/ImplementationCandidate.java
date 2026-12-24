@@ -13,14 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.spi.routing;
+package io.casehub.api.engine.routing;
 
-public record WorkloadSnapshot(int activeTaskCount) {
-
-  public WorkloadSnapshot {
-    if (activeTaskCount < 0) {
-      throw new IllegalArgumentException(
-          "activeTaskCount must be non-negative, got: " + activeTaskCount);
-    }
-  }
-}
+/**
+ * One competing implementation for a capability, passed to {@link
+ * ImplementationRoutingStrategy#select}.
+ *
+ * @param bindingName the binding that targets this capability
+ * @param workerName the resolved worker name for this binding
+ * @param capabilityName the capability being targeted
+ */
+public record ImplementationCandidate(
+    String bindingName, String workerName, String capabilityName) {}

@@ -15,8 +15,8 @@
  */
 package io.casehub.engine.runtime.routing;
 
-import io.casehub.api.spi.routing.WorkloadDataProvider;
-import io.casehub.api.spi.routing.WorkloadSnapshot;
+import io.casehub.api.engine.routing.WorkloadDataProvider;
+import io.casehub.api.engine.routing.WorkloadSnapshot;
 import java.util.Map;
 import java.util.Set;
 
