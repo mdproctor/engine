@@ -13,8 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.spi.routing;
+package io.casehub.api.engine.routing;
 
+import io.casehub.api.spi.routing.AgentRoutingStrategy;
+import io.casehub.api.spi.routing.HumanTaskCandidates;
+import io.casehub.api.engine.routing.HumanTaskRoutingResult.Unchanged;
 import io.casehub.platform.api.routing.NamedStrategy;
 
 /**
@@ -24,7 +27,7 @@ import io.casehub.platform.api.routing.NamedStrategy;
  *
  * <p>The strategy receives pre-resolved candidate groups/users and retrieved CBR experiences, and
  * returns an enriched or unchanged result. The default implementation ({@code
- * NoOpHumanTaskRoutingStrategy}) returns {@link HumanTaskRoutingResult.Unchanged}.
+ * NoOpHumanTaskRoutingStrategy}) returns {@link Unchanged}.
  *
  * <p>Resolved via {@code StrategyResolver} from {@code CaseDefinition.getHumanTaskRouting()}.
  */

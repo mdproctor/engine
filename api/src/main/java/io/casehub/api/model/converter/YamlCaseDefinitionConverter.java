@@ -96,7 +96,7 @@ import io.casehub.api.spi.DiscoveredWorker;
 import io.casehub.api.spi.QuorumConfig;
 import io.casehub.api.spi.WorkerFunctionProviderRegistry;
 import io.casehub.api.spi.routing.CandidateSetSpec;
-import io.casehub.api.spi.routing.JqCandidateSetStrategy;
+import io.casehub.api.engine.routing.JqCandidateSetStrategy;
 import io.casehub.api.spi.routing.StaticSetStrategy;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
 import io.casehub.eidos.api.AgentCapability;

@@ -13,10 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.casehub.api.spi.routing;
+package io.casehub.api.engine.routing;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
+
+import io.casehub.api.spi.routing.CandidateSetContext;
+import io.casehub.api.spi.routing.CandidateSetStrategy;
 import net.thisptr.jackson.jq.JsonQuery;
 import net.thisptr.jackson.jq.Scope;
 import net.thisptr.jackson.jq.Versions;

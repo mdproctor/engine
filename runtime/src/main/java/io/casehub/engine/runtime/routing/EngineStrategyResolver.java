@@ -15,6 +15,7 @@
  */
 package io.casehub.engine.runtime.routing;
 
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.engine.planning.adaptation.AdaptationMetaReasoner;
 import io.casehub.engine.planning.adaptation.AdaptationTrigger;
 import io.casehub.engine.planning.adaptation.OptimizationStrategy;
@@ -71,7 +72,7 @@ public class EngineStrategyResolver implements StrategyResolver {
               execStrategies,
       @Any Instance<io.casehub.api.spi.routing.TrustRoutingPolicyProvider> trustStrategies,
       @Any Instance<io.casehub.api.context.CaseContextStoreFactory> contextStoreFactories,
-      @Any Instance<io.casehub.api.spi.routing.HumanTaskRoutingStrategy> humanTaskStrategies,
+      @Any Instance<HumanTaskRoutingStrategy> humanTaskStrategies,
       @Any Instance<io.casehub.api.spi.CaseCorrelationResolver> correlationResolvers,
       @Any Instance<io.casehub.engine.plan.DecompositionStrategy<?>> decompositionStrategies,
       @Any Instance<io.casehub.api.spi.routing.GoalFormationStrategy> goalFormationStrategies,

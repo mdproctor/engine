@@ -15,6 +15,7 @@
  */
 package io.casehub.api.model;
 
+import io.casehub.api.engine.routing.JqCandidateSetStrategy;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.spi.routing.CandidateSetSpec;
 import io.casehub.api.spi.routing.CandidateSetStrategy;
@@ -250,7 +251,7 @@ public final class HumanTaskTarget implements BindingTarget {
     public Builder candidateGroupsExpression(String jqExpression) {
       this.candidateGroups =
           new CandidateSetSpec.Inline(
-              new io.casehub.api.spi.routing.JqCandidateSetStrategy(jqExpression));
+              new JqCandidateSetStrategy(jqExpression));
       return this;
     }
 
@@ -287,7 +288,7 @@ public final class HumanTaskTarget implements BindingTarget {
     public Builder candidateUsersExpression(String jqExpression) {
       this.candidateUsers =
           new CandidateSetSpec.Inline(
-              new io.casehub.api.spi.routing.JqCandidateSetStrategy(jqExpression));
+              new JqCandidateSetStrategy(jqExpression));
       return this;
     }
 

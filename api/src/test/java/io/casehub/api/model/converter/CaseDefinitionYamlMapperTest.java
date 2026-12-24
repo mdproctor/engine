@@ -38,7 +38,7 @@ import io.casehub.api.model.StandardGoalKind;
 import io.casehub.api.model.SubCaseMapping;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.spi.routing.CandidateSetSpec;
-import io.casehub.api.spi.routing.JqCandidateSetStrategy;
+import io.casehub.api.engine.routing.JqCandidateSetStrategy;
 import io.casehub.api.spi.routing.StaticSetStrategy;
 import io.casehub.platform.api.acl.AclAction;
 import io.casehub.platform.api.expression.ExpressionEvaluator;

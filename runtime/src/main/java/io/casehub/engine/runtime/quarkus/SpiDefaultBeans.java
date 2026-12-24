@@ -33,7 +33,7 @@ import io.casehub.api.spi.judgment.JudgmentEscalator;
 import io.casehub.api.spi.recovery.ErrorClassifier;
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.ComposableAgentRoutingStrategy;
-import io.casehub.api.spi.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
 import io.casehub.api.spi.routing.RoutingSignalAssembler;
 import io.casehub.api.spi.routing.RoutingSignalProvider;

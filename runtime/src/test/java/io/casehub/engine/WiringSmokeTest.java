@@ -25,7 +25,7 @@ import io.casehub.api.spi.judgment.JudgmentVerifier;
 import io.casehub.api.spi.recovery.ErrorClassifier;
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.CandidateMatchingStrategy;
-import io.casehub.api.spi.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
 import io.casehub.engine.common.spi.scheduler.WorkerExecutionRoutingStrategy;
 import io.casehub.engine.runtime.bootstrap.CaseHubClassRegistrar;

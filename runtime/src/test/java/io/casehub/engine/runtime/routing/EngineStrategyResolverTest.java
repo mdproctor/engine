@@ -18,6 +18,7 @@ package io.casehub.engine.runtime.routing;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.platform.api.routing.NamedStrategy;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -100,7 +101,7 @@ class EngineStrategyResolverTest {
   void resolvesHumanTaskRoutingStrategy() {
     var noop = new NoOpHumanTaskRoutingStrategy();
     var resolver = buildResolver(List.of(handle(noop, true)));
-    var result = resolver.resolve(io.casehub.api.spi.routing.HumanTaskRoutingStrategy.class, null);
+    var result = resolver.resolve(HumanTaskRoutingStrategy.class, null);
     assertEquals("default", result.id());
   }
 

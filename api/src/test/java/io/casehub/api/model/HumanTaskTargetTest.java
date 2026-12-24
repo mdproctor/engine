@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.spi.routing.CandidateSetSpec;
-import io.casehub.api.spi.routing.JqCandidateSetStrategy;
+import io.casehub.api.engine.routing.JqCandidateSetStrategy;
 import io.casehub.api.spi.routing.StaticSetStrategy;
 import io.casehub.platform.api.expression.ExpressionEvaluator;
 import java.time.Duration;
