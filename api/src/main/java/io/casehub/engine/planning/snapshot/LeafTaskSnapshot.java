@@ -16,4 +16,4 @@
 package io.casehub.engine.planning.snapshot;
 
 public record LeafTaskSnapshot(String id, String description, String executorName)
-        implements TaskNodeSnapshot {}
+    implements TaskNodeSnapshot {}

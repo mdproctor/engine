@@ -16,7 +16,6 @@
 package io.casehub.engine.planning.adaptation;
 
 import io.casehub.api.model.FailureCategory;
-
 import java.util.Objects;
 
 public record MetaReasoningContext(

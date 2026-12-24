@@ -21,8 +21,6 @@ import io.casehub.engine.plan.DecompositionMethod;
 import io.casehub.engine.plan.TaskNode;
 import java.time.Instant;
 import java.util.List;
-
-import io.casehub.engine.plan.snapshot.TestLeafTask;
 import org.junit.jupiter.api.Test;
 
 class DecompositionSnapshotTest {

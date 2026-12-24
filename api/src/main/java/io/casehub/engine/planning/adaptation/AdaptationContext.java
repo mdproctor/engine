@@ -18,7 +18,6 @@ package io.casehub.engine.planning.adaptation;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.TaskStatus;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;

@@ -19,7 +19,6 @@ import io.casehub.api.model.ExecutorRef;
 import io.casehub.api.model.TaskDescriptor;
 import io.casehub.engine.plan.DecompositionMethod;
 import io.casehub.engine.plan.TaskNode;
-
 import java.time.Instant;
 import java.util.List;
 

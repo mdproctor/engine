@@ -17,4 +17,4 @@ package io.casehub.engine.planning.snapshot;
 
 public record PrimitiveItemSnapshot(
     String id, String name, String executorName, String executorDescription, String entryCondition)
-        implements PlanItemDefinitionSnapshot {}
+    implements PlanItemDefinitionSnapshot {}

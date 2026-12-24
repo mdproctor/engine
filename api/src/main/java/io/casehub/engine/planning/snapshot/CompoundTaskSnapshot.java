@@ -19,4 +19,4 @@ import java.util.List;
 
 public record CompoundTaskSnapshot(
     String id, String name, List<DecompositionMethodSnapshot> methods)
-        implements TaskNodeSnapshot {}
+    implements TaskNodeSnapshot {}

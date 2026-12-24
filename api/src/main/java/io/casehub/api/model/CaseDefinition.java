@@ -726,8 +726,7 @@ public class CaseDefinition {
     this.outputConvergenceConfig = outputConvergenceConfig;
   }
 
-  public void setMonitoringConfig(
-      MonitoringConfig monitoringConfig) {
+  public void setMonitoringConfig(MonitoringConfig monitoringConfig) {
     this.monitoringConfig = monitoringConfig;
   }
 
@@ -880,8 +879,8 @@ public class CaseDefinition {
     private ReflectionTriggerConfig reflectionTrigger;
     private MemoryRetrievalConfig memoryRetrieval;
     private AdaptationConfig adaptationConfig;
-    private io.casehub.engine.plan.PlanningConstraints       planningConstraints;
-    private MonitoringConfig                                 monitoringConfig;
+    private io.casehub.engine.plan.PlanningConstraints planningConstraints;
+    private MonitoringConfig monitoringConfig;
     private io.casehub.api.spi.observation.ObservationConfig observationConfig;
     private io.casehub.api.model.signal.SignalConfig signalConfig;
     private io.casehub.api.spi.observation.RuleConfig ruleConfig;

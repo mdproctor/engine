@@ -16,7 +16,6 @@
 package io.casehub.engine.planning.snapshot;
 
 import io.casehub.engine.plan.JoinType;
-
 import java.util.Set;
 
 public record DagNodeSnapshot(

@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Map;
-
 import org.junit.jupiter.api.Test;
 
 class SnapshotJacksonTest {
@@ -30,7 +29,7 @@ class SnapshotJacksonTest {
   @Test
   void leafTaskSnapshotSerializesWithKindDiscriminator() throws Exception {
     TaskNodeSnapshot leaf = new LeafTaskSnapshot("id-1", "desc", "agent-1");
-    String           json = mapper.writeValueAsString(leaf);
+    String json = mapper.writeValueAsString(leaf);
     assertThat(json).contains("\"kind\":\"leaf\"");
     assertThat(json).contains("\"id\":\"id-1\"");
 
@@ -50,8 +49,8 @@ class SnapshotJacksonTest {
 
   @Test
   void completionSemanticsSnapshotSerializesCorrectly() throws Exception {
-    CompletionSemanticsSnapshot all  = new CompletionSemanticsSnapshot.AllSnapshot();
-    String                      json = mapper.writeValueAsString(all);
+    CompletionSemanticsSnapshot all = new CompletionSemanticsSnapshot.AllSnapshot();
+    String json = mapper.writeValueAsString(all);
     assertThat(json).contains("\"kind\":\"All\"");
 
     CompletionSemanticsSnapshot mOfN = new CompletionSemanticsSnapshot.MOfNSnapshot(3);

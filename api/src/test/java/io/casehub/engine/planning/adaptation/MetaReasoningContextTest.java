@@ -23,7 +23,6 @@ import io.casehub.api.model.FailureCategory;
 import io.casehub.api.model.TaskStatus;
 import java.util.List;
 import java.util.UUID;
-
 import org.junit.jupiter.api.Test;
 
 class MetaReasoningContextTest {
