@@ -21,8 +21,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.routing.EscalationReason;
 import io.casehub.engine.common.internal.event.AgentRoutingEscalationEvent;
 import io.casehub.engine.common.spi.event.PlanItemStateChangedEvent;

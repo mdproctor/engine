@@ -33,6 +33,7 @@ import io.casehub.api.model.CaseStatus;
 import io.casehub.api.model.ContextChangeTrigger;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.RoutingResult;
 import io.casehub.eidos.api.CapabilityHealth;
 import io.casehub.engine.common.internal.event.CaseContextChangedEvent;
@@ -186,8 +187,7 @@ class CaseContextChangedEventHandlerBindingErrorTest {
         .submit(any(io.casehub.engine.common.internal.event.CaseMutation.class));
 
     when(traceIdProvider.currentTraceId()).thenReturn(java.util.Optional.empty());
-    when(cbrRetrievalService.retrieve(any(), any()))
-        .thenReturn(io.casehub.api.spi.routing.CbrRetrievalResult.empty());
+    when(cbrRetrievalService.retrieve(any(), any())).thenReturn(CbrRetrievalResult.empty());
     when(dispatchBudget.availableCapacity(any())).thenReturn(Integer.MAX_VALUE);
     when(executionManager.getActiveWorkCount(any())).thenReturn(0);
     when(capabilityHealth.probe(any(), any(), any()))

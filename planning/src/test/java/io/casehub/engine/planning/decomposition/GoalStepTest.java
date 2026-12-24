@@ -18,7 +18,7 @@ package io.casehub.engine.planning.decomposition;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

@@ -16,6 +16,7 @@
 package io.casehub.api.model;
 
 import io.casehub.api.context.PropagationContext;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import java.util.Collections;
 import java.util.LinkedHashMap;

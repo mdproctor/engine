@@ -16,7 +16,7 @@
 package io.casehub.engine.runtime.observation;
 
 import io.casehub.api.engine.NeighborSpace;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.signal.Signal;
 import io.casehub.api.model.signal.SignalConfig;
 import io.casehub.api.spi.observation.EnvironmentObserver;

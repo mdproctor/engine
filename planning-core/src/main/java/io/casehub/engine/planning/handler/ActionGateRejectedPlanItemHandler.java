@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.planning.handler;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.event.ActionGateWorkerFaultedEvent;
 import io.casehub.engine.planning.registry.BlackboardRegistry;
 import org.jboss.logging.Logger;

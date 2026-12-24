@@ -26,7 +26,7 @@ import io.casehub.engine.common.spi.EventLogRepository;
 import io.casehub.engine.common.spi.PlanModelStore;
 import io.casehub.engine.common.spi.SubCaseGroupRepository;
 import io.casehub.engine.common.spi.recovery.ExecutionSnapshotStore;
-import io.casehub.engine.plan.execution.CasePlanModelSnapshotProvider;
+import io.casehub.engine.planning.execution.CasePlanModelSnapshotProvider;
 import io.casehub.platform.api.acl.AccessControlProvider;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import jakarta.enterprise.context.ApplicationScoped;

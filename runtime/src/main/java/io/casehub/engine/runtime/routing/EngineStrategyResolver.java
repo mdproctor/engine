@@ -15,6 +15,13 @@
  */
 package io.casehub.engine.runtime.routing;
 
+import io.casehub.api.engine.routing.CandidateMatchingStrategy;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
+import io.casehub.engine.planning.adaptation.AdaptationMetaReasoner;
+import io.casehub.engine.planning.adaptation.AdaptationTrigger;
+import io.casehub.engine.planning.adaptation.OptimizationStrategy;
+import io.casehub.engine.planning.adaptation.RepairStrategy;
 import io.casehub.platform.api.routing.NamedStrategy;
 import io.casehub.platform.api.routing.StrategyResolver;
 import io.quarkus.arc.InjectableBean;
@@ -59,15 +66,15 @@ public class EngineStrategyResolver implements StrategyResolver {
   @Inject
   public EngineStrategyResolver(
       @Any Instance<io.casehub.api.spi.routing.AgentRoutingStrategy> agentStrategies,
-      @Any Instance<io.casehub.api.spi.routing.ImplementationRoutingStrategy> implStrategies,
-      @Any Instance<io.casehub.api.spi.routing.CandidateMatchingStrategy> matchStrategies,
+      @Any Instance<ImplementationRoutingStrategy> implStrategies,
+      @Any Instance<CandidateMatchingStrategy> matchStrategies,
       @Any Instance<io.casehub.api.spi.routing.CandidateSetStrategy> candidateSetStrategies,
       @Any
           Instance<io.casehub.engine.common.spi.scheduler.WorkerExecutionRoutingStrategy>
               execStrategies,
       @Any Instance<io.casehub.api.spi.routing.TrustRoutingPolicyProvider> trustStrategies,
       @Any Instance<io.casehub.api.context.CaseContextStoreFactory> contextStoreFactories,
-      @Any Instance<io.casehub.api.spi.routing.HumanTaskRoutingStrategy> humanTaskStrategies,
+      @Any Instance<HumanTaskRoutingStrategy> humanTaskStrategies,
       @Any Instance<io.casehub.api.spi.CaseCorrelationResolver> correlationResolvers,
       @Any Instance<io.casehub.engine.plan.DecompositionStrategy<?>> decompositionStrategies,
       @Any Instance<io.casehub.api.spi.routing.GoalFormationStrategy> goalFormationStrategies,
@@ -75,10 +82,10 @@ public class EngineStrategyResolver implements StrategyResolver {
       @Any Instance<io.casehub.api.spi.ExchangeProjectionStrategy> projectionStrategies,
       @Any Instance<io.casehub.api.spi.DataChannelFactory> channelFactories,
       @Any Instance<io.casehub.api.spi.recovery.ErrorClassifier> errorClassifiers,
-      @Any Instance<io.casehub.engine.plan.adaptation.AdaptationMetaReasoner> metaReasoners,
-      @Any Instance<io.casehub.engine.plan.adaptation.RepairStrategy> repairStrategies,
-      @Any Instance<io.casehub.engine.plan.adaptation.OptimizationStrategy> optimizationStrategies,
-      @Any Instance<io.casehub.engine.plan.adaptation.AdaptationTrigger> adaptationTriggers,
+      @Any Instance<AdaptationMetaReasoner> metaReasoners,
+      @Any Instance<RepairStrategy> repairStrategies,
+      @Any Instance<OptimizationStrategy> optimizationStrategies,
+      @Any Instance<AdaptationTrigger> adaptationTriggers,
       @Any Instance<io.casehub.api.spi.judgment.JudgmentVerifier> judgmentVerifiers,
       @Any Instance<io.casehub.api.spi.judgment.JudgmentEscalator> judgmentEscalators,
       @Any Instance<NamedStrategy> allStrategies) {

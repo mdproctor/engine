@@ -15,7 +15,7 @@
  */
 package io.casehub.api.view;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.List;
 import java.util.UUID;
 

@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.planning.handler;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.event.OutcomeDisposition;
 import io.casehub.engine.common.internal.event.WorkerOutcomeResolvedEvent;
 import io.casehub.engine.planning.adaptation.DeeperDecompositionHandler;

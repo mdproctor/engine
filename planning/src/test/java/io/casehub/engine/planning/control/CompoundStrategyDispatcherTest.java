@@ -21,7 +21,7 @@ import static org.mockito.Mockito.when;
 
 import io.casehub.api.engine.PlanExecutionContext;
 import io.casehub.api.model.Binding;
-import io.casehub.api.model.ExecutorRef;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.planning.plan.CasePlanModel;
 import io.casehub.engine.planning.plan.CompletionSemantics;
 import io.casehub.engine.planning.plan.DefaultCasePlanModel;

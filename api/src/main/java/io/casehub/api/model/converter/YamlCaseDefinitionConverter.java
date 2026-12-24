@@ -19,12 +19,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.api.context.JacksonPojoBridge;
 import io.casehub.api.engine.ExpressionEngineRegistry;
+import io.casehub.api.engine.routing.JqCandidateSetStrategy;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.BindingRequires;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ChannelDeclaration;
-import io.casehub.api.model.CognitiveDemand;
 import io.casehub.api.model.CompoundDeclaration;
 import io.casehub.api.model.EpisodicMemoryConfig;
 import io.casehub.api.model.ExecutionMode;
@@ -87,6 +87,9 @@ import io.casehub.api.model.converter.yaml.YamlSignalType;
 import io.casehub.api.model.converter.yaml.YamlSubCaseTarget;
 import io.casehub.api.model.converter.yaml.YamlWorker;
 import io.casehub.api.model.converter.yaml.YamlWorkloadConstraint;
+import io.casehub.api.model.coordination.CognitiveDemand;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.routing.ContextConstraint;
 import io.casehub.api.model.routing.WorkloadConstraint;
@@ -94,7 +97,6 @@ import io.casehub.api.spi.DiscoveredWorker;
 import io.casehub.api.spi.QuorumConfig;
 import io.casehub.api.spi.WorkerFunctionProviderRegistry;
 import io.casehub.api.spi.routing.CandidateSetSpec;
-import io.casehub.api.spi.routing.JqCandidateSetStrategy;
 import io.casehub.api.spi.routing.StaticSetStrategy;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
 import io.casehub.eidos.api.AgentCapability;
@@ -106,8 +108,8 @@ import io.casehub.eidos.api.ConstraintSeverity;
 import io.casehub.eidos.api.GoalPriority;
 import io.casehub.eidos.api.Visibility;
 import io.casehub.engine.plan.PlanningConstraints;
-import io.casehub.engine.plan.PortfolioConfig;
-import io.casehub.engine.plan.monitoring.MonitoringConfig;
+import io.casehub.engine.planning.PortfolioConfig;
+import io.casehub.engine.planning.monitoring.MonitoringConfig;
 import io.casehub.platform.api.acl.AclAction;
 import io.casehub.platform.api.expression.ExpressionEvaluator;
 import io.casehub.platform.api.governance.BackoffStrategy;
@@ -148,13 +150,13 @@ public final class YamlCaseDefinitionConverter {
   record HtnLeafTask(String id, String description, String capabilityName)
       implements io.casehub.engine.plan.TaskNode.LeafTask<com.fasterxml.jackson.databind.JsonNode> {
     @Override
-    public io.casehub.api.model.ExecutorRef executor() {
+    public ExecutorRef executor() {
       return null;
     }
 
     @Override
-    public io.casehub.api.model.TaskStatus status() {
-      return io.casehub.api.model.TaskStatus.PENDING;
+    public TaskStatus status() {
+      return TaskStatus.PENDING;
     }
 
     @Override

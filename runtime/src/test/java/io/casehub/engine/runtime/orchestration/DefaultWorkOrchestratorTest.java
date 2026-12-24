@@ -25,13 +25,14 @@ import static org.mockito.Mockito.when;
 import io.casehub.api.context.CaseContext;
 import io.casehub.api.context.ContextLayer;
 import io.casehub.api.context.ReadableLayer;
+import io.casehub.api.engine.routing.CandidateMatchingStrategy;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.CaseStatus;
 import io.casehub.api.model.WorkRequest;
 import io.casehub.api.model.WorkResult;
 import io.casehub.api.spi.routing.AgentCandidate;
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
-import io.casehub.api.spi.routing.CandidateMatchingStrategy;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.EscalationReason;
 import io.casehub.api.spi.routing.RoutingResult;
 import io.casehub.eidos.api.AgentDescriptor;
@@ -131,8 +132,7 @@ class DefaultWorkOrchestratorTest {
     jqEvaluator = mock(JQEvaluator.class);
     cbrRetrievalService = mock(CbrRetrievalService.class);
 
-    when(cbrRetrievalService.retrieve(any(), any()))
-        .thenReturn(io.casehub.api.spi.routing.CbrRetrievalResult.empty());
+    when(cbrRetrievalService.retrieve(any(), any())).thenReturn(CbrRetrievalResult.empty());
     when(capabilityHealth.probe(any(), any(), any()))
         .thenReturn(new CapabilityHealth.CapabilityStatus.Ready());
     when(executionManager.getActiveWorkCount(any())).thenReturn(0);

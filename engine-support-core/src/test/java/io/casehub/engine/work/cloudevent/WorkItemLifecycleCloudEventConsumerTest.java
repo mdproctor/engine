@@ -24,7 +24,7 @@ import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.planning.completion.GateCompletionApplier;
 import io.casehub.engine.planning.completion.PlanItemCompletionApplier;
 import io.casehub.work.api.WorkCloudEventTypes;

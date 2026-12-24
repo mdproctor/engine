@@ -23,6 +23,7 @@ import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.CaseStatus;
 import io.casehub.api.model.cbr.CbrConfig;
 import io.casehub.api.model.cbr.CbrConfig.CbrRetrievalTiming;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.engine.common.internal.event.CaseStatusChanged;
 import io.casehub.engine.common.internal.jq.JQEvaluator;
 import io.casehub.engine.common.internal.model.CaseInstance;
@@ -77,8 +78,8 @@ class CbrRetrievalCachingTest {
     CaseInstance instance = buildInstance();
     cbrStore.setResult(List.of(scoredCase("problem1", "solution1")));
 
-    io.casehub.api.spi.routing.CbrRetrievalResult first = service.retrieve(def, instance);
-    io.casehub.api.spi.routing.CbrRetrievalResult second = service.retrieve(def, instance);
+    CbrRetrievalResult first = service.retrieve(def, instance);
+    CbrRetrievalResult second = service.retrieve(def, instance);
 
     assertEquals(1, cbrStore.callCount(), "store should be called only once");
     assertSame(first, second, "second call should return the cached instance");
@@ -201,7 +202,7 @@ class CbrRetrievalCachingTest {
     CaseInstance instance = buildInstance();
     cbrStore.setResult(List.of(scoredCase("problem1", "solution1")));
 
-    io.casehub.api.spi.routing.CbrRetrievalResult result = service.retrieve(def, instance);
+    CbrRetrievalResult result = service.retrieve(def, instance);
 
     assertThrows(
         UnsupportedOperationException.class,
@@ -234,7 +235,7 @@ class CbrRetrievalCachingTest {
 
     cbrStore.setResult(List.of(scoredCase("problem1", "solution1")));
 
-    io.casehub.api.spi.routing.CbrRetrievalResult first = service.retrieve(def, partialInstance);
+    CbrRetrievalResult first = service.retrieve(def, partialInstance);
     assertEquals(1, first.experiences().size());
     assertEquals(1, cbrStore.callCount(), "first retrieval should hit the store");
 
@@ -244,7 +245,7 @@ class CbrRetrievalCachingTest {
     completeInstance.setCaseContext(
         new CaseContextImpl(Map.of("enemy", Map.of("posture", "aggressive", "army_size", 50))));
 
-    io.casehub.api.spi.routing.CbrRetrievalResult second = service.retrieve(def, completeInstance);
+    CbrRetrievalResult second = service.retrieve(def, completeInstance);
     assertEquals(
         2,
         cbrStore.callCount(),

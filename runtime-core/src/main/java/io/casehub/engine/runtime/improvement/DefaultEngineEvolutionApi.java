@@ -27,14 +27,14 @@ import io.casehub.api.model.stigmergy.StageDescriptor;
 import io.casehub.api.model.stigmergy.SummaryScope;
 import io.casehub.api.model.stigmergy.TickTrace;
 import io.casehub.api.model.stigmergy.WatchPattern;
-import io.casehub.api.spi.improvement.EngineEvolutionApi;
+import io.casehub.api.spi.improvement.EvolutionApi;
 import io.casehub.api.spi.improvement.ResearchCorpus;
 import io.casehub.api.spi.improvement.SummarizationProvider;
-import io.casehub.api.view.DenyPatternView;
-import io.casehub.api.view.EvolutionStateSnapshot;
-import io.casehub.api.view.EvolutionStateSnapshot.CategoryStateView;
-import io.casehub.api.view.EvolutionSummary;
-import io.casehub.api.view.ResearchCorpusView;
+import io.casehub.api.view.improvement.DenyPatternView;
+import io.casehub.api.view.improvement.EvolutionStateSnapshot;
+import io.casehub.api.view.improvement.EvolutionStateSnapshot.CategoryStateView;
+import io.casehub.api.view.improvement.EvolutionSummary;
+import io.casehub.api.view.improvement.ResearchCorpusView;
 import io.casehub.engine.common.spi.ArtifactManifestStore;
 import io.casehub.engine.common.spi.DenyPatternStore;
 import io.casehub.engine.common.spi.GatePolicyStore;
@@ -46,7 +46,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class DefaultEngineEvolutionApi implements EngineEvolutionApi {
+public class DefaultEngineEvolutionApi implements EvolutionApi {
 
   private final TickTraceBuffer tickTraceBuffer;
   private final ImprovementBudgetEnforcer budgetEnforcer;

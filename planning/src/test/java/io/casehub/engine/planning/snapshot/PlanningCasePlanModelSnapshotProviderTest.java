@@ -17,9 +17,7 @@ package io.casehub.engine.planning.snapshot;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.engine.plan.snapshot.CompoundItemSnapshot;
-import io.casehub.engine.plan.snapshot.PrimitiveItemSnapshot;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.planning.plan.CasePlanModel;
 import io.casehub.engine.planning.plan.PlanItem;
 import io.casehub.engine.planning.plan.PlanItemDefinition;

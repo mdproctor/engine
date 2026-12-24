@@ -18,7 +18,7 @@ package io.casehub.engine.planning.plan;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import org.junit.jupiter.api.Test;
 
 class PlanItemExecutionStateTest {

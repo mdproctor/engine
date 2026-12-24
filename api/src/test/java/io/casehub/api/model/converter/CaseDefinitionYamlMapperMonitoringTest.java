@@ -18,7 +18,7 @@ package io.casehub.api.model.converter;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.engine.plan.monitoring.MonitoringConfig;
+import io.casehub.engine.planning.monitoring.MonitoringConfig;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;

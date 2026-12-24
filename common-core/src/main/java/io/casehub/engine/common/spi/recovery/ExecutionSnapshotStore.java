@@ -15,9 +15,9 @@
  */
 package io.casehub.engine.common.spi.recovery;
 
-import io.casehub.engine.plan.execution.DagResultSnapshot;
-import io.casehub.engine.plan.snapshot.DagPlanSnapshot;
-import io.casehub.engine.plan.snapshot.DecompositionSnapshot;
+import io.casehub.engine.planning.execution.DagResultSnapshot;
+import io.casehub.engine.planning.snapshot.DagPlanSnapshot;
+import io.casehub.engine.planning.snapshot.DecompositionSnapshot;
 import java.util.Optional;
 import java.util.UUID;
 

@@ -20,11 +20,12 @@ import io.casehub.api.context.ContextLayer;
 import io.casehub.api.model.AdaptationConfig;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.ExecutorRef;
 import io.casehub.api.model.SubCaseTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.engine.common.internal.event.CompoundCompletedEvent;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.model.CaseInstance;
@@ -37,15 +38,6 @@ import io.casehub.engine.common.spi.CaseInstanceRepository;
 import io.casehub.engine.common.spi.EventLogRepository;
 import io.casehub.engine.common.spi.PlanAdaptationEvaluator;
 import io.casehub.engine.common.spi.PlanModelStore;
-import io.casehub.engine.plan.adaptation.AdaptationCause;
-import io.casehub.engine.plan.adaptation.AdaptationContext;
-import io.casehub.engine.plan.adaptation.AdaptationSignal;
-import io.casehub.engine.plan.adaptation.AdaptationTrigger;
-import io.casehub.engine.plan.adaptation.CompletedStep;
-import io.casehub.engine.plan.adaptation.PlanRevisionStrategy;
-import io.casehub.engine.plan.adaptation.PlanStepDescriptor;
-import io.casehub.engine.plan.adaptation.RevisedPlan;
-import io.casehub.engine.plan.adaptation.RevisionContext;
 import io.casehub.engine.planning.plan.CasePlanModel;
 import io.casehub.engine.planning.plan.CompletionSemantics;
 import io.casehub.engine.planning.plan.DispatchMode;
@@ -258,27 +250,24 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
     int total = completed + pending + runningSteps.size();
 
     var metaContext =
-        new io.casehub.engine.plan.adaptation.MetaReasoningContext(
+        new MetaReasoningContext(
             adaptationContext, currentGeneration, completed, pending, total, latestCategory);
 
-    io.casehub.engine.plan.adaptation.AdaptationMetaReasoner metaReasoner =
-        strategyResolver.resolve(
-            io.casehub.engine.plan.adaptation.AdaptationMetaReasoner.class,
-            config.effectiveMetaReasoner());
-    io.casehub.engine.plan.adaptation.AdaptationDecision decision =
-        metaReasoner.evaluate(metaContext);
+    AdaptationMetaReasoner metaReasoner =
+        strategyResolver.resolve(AdaptationMetaReasoner.class, config.effectiveMetaReasoner());
+    AdaptationDecision decision = metaReasoner.evaluate(metaContext);
 
     switch (decision) {
-      case io.casehub.engine.plan.adaptation.AdaptationDecision.Persist p -> {
+      case AdaptationDecision.Persist p -> {
         LOG.debugf("Meta-reasoner: Persist for compound %s — %s", compoundId, p.reason());
         return;
       }
-      case io.casehub.engine.plan.adaptation.AdaptationDecision.Concede c -> {
+      case AdaptationDecision.Concede c -> {
         LOG.infof("Meta-reasoner: Concede for compound %s — %s", compoundId, c.reason());
         applyConcession(caseId, tenancyId, compoundId, plan, c, config);
         return;
       }
-      case io.casehub.engine.plan.adaptation.AdaptationDecision.Refine r -> {
+      case AdaptationDecision.Refine r -> {
         LOG.infof(
             "Meta-reasoner: Refine(%s) for compound %s — %s", r.scope(), compoundId, r.reason());
       }
@@ -286,8 +275,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
 
     AdaptationCause cause = buildCause(completedBindingName, completedStatus);
 
-    List<io.casehub.api.spi.routing.RetrievedExperience> experiences =
-        retrieveExperiences(definition, instance);
+    List<RetrievedExperience> experiences = retrieveExperiences(definition, instance);
 
     var revisionContext =
         new RevisionContext(
@@ -297,18 +285,13 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
             List.of(),
             experiences);
 
-    io.casehub.engine.plan.adaptation.AdaptationDecision.Refine refineDecision =
-        (io.casehub.engine.plan.adaptation.AdaptationDecision.Refine) decision;
+    AdaptationDecision.Refine refineDecision = (AdaptationDecision.Refine) decision;
     PlanRevisionStrategy revision =
         switch (refineDecision.scope()) {
           case LOCAL ->
-              strategyResolver.resolve(
-                  io.casehub.engine.plan.adaptation.RepairStrategy.class,
-                  config.effectiveRepair(definition));
+              strategyResolver.resolve(RepairStrategy.class, config.effectiveRepair(definition));
           case COMPOUND ->
-              strategyResolver.resolve(
-                  io.casehub.engine.plan.adaptation.OptimizationStrategy.class,
-                  config.optimization());
+              strategyResolver.resolve(OptimizationStrategy.class, config.optimization());
         };
 
     RevisedPlan revisedPlan;
@@ -358,7 +341,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
       List<PlanStepDescriptor> pendingSteps,
       List<PlanStepDescriptor> runningSteps,
       List<CompletedStep> completedSteps,
-      io.casehub.engine.plan.adaptation.RefineScope revisionScope,
+      RefineScope revisionScope,
       String resolvedStrategyId) {
 
     var obsoletedPlanItemIds = new ArrayList<String>();
@@ -504,7 +487,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
       String tenancyId,
       String compoundId,
       CasePlanModel plan,
-      io.casehub.engine.plan.adaptation.AdaptationDecision.Concede decision,
+      AdaptationDecision.Concede decision,
       AdaptationConfig config) {
     var eventLog = new EventLog();
     eventLog.setCaseId(caseId);
@@ -601,7 +584,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
       List<String> obsoletedPlanItemIds,
       List<String> materializedIds,
       int newGeneration,
-      io.casehub.engine.plan.adaptation.RefineScope revisionScope,
+      RefineScope revisionScope,
       String resolvedStrategyId) {
     var eventLog = new EventLog();
     eventLog.setCaseId(caseId);
@@ -629,7 +612,7 @@ public class DefaultPlanAdaptationEvaluator implements PlanAdaptationEvaluator {
     eventLogRepository.append(eventLog, tenancyId);
   }
 
-  private List<io.casehub.api.spi.routing.RetrievedExperience> retrieveExperiences(
+  private List<RetrievedExperience> retrieveExperiences(
       CaseDefinition definition, CaseInstance instance) {
     if (!cbrRetrievalService.isPresent()) {
       return List.of();

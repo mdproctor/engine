@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.common.internal.model;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.UUID;
 
 public record CompoundDefinitionRecord(

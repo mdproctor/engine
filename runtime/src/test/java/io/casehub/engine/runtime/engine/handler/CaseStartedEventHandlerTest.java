@@ -33,6 +33,7 @@ import io.casehub.api.model.CaseStatus;
 import io.casehub.api.model.cbr.CbrConfig;
 import io.casehub.api.spi.CaseChannelProvider;
 import io.casehub.api.spi.event.EventDispatcher;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.engine.common.internal.event.CaseMutation;
 import io.casehub.engine.common.internal.event.CaseStartedEvent;
@@ -212,7 +213,7 @@ class CaseStartedEventHandlerTest {
             List.of(),
             Map.of());
     when(cbrRetrievalService.retrieve(eq(definition), eq(instance)))
-        .thenReturn(new io.casehub.api.spi.routing.CbrRetrievalResult(List.of(experience), null));
+        .thenReturn(new CbrRetrievalResult(List.of(experience), null));
 
     handler.onCaseStarted(new CaseStartedEvent(instance));
 
@@ -273,8 +274,7 @@ class CaseStartedEventHandlerTest {
     setupSubmitterToExecuteConsumer(instance);
 
     when(caseDefinitionRegistry.getCaseDefinition(metaModel)).thenReturn(definition);
-    when(cbrRetrievalService.retrieve(definition, instance))
-        .thenReturn(io.casehub.api.spi.routing.CbrRetrievalResult.empty());
+    when(cbrRetrievalService.retrieve(definition, instance)).thenReturn(CbrRetrievalResult.empty());
 
     handler.onCaseStarted(new CaseStartedEvent(instance));
 
@@ -314,8 +314,7 @@ class CaseStartedEventHandlerTest {
         new RetrievedExperience(
             "problem3", "solution3", "FAULTED", 0.7, 0.65, Map.of(), List.of(), Map.of());
     when(cbrRetrievalService.retrieve(eq(definition), eq(instance)))
-        .thenReturn(
-            new io.casehub.api.spi.routing.CbrRetrievalResult(List.of(exp1, exp2, exp3), null));
+        .thenReturn(new CbrRetrievalResult(List.of(exp1, exp2, exp3), null));
 
     handler.onCaseStarted(new CaseStartedEvent(instance));
 
@@ -346,8 +345,7 @@ class CaseStartedEventHandlerTest {
     CaseInstance instance = createCaseInstance(metaModel);
     setupSubmitterToExecuteConsumer(instance);
     when(caseDefinitionRegistry.getCaseDefinition(metaModel)).thenReturn(definition);
-    when(cbrRetrievalService.retrieve(definition, instance))
-        .thenReturn(io.casehub.api.spi.routing.CbrRetrievalResult.empty());
+    when(cbrRetrievalService.retrieve(definition, instance)).thenReturn(CbrRetrievalResult.empty());
 
     handler.onCaseStarted(new CaseStartedEvent(instance));
 
@@ -385,7 +383,7 @@ class CaseStartedEventHandlerTest {
         new RetrievedExperience(
             "problem2", "solution2", null, null, 0.80, Map.of(), List.of(), Map.of());
     when(cbrRetrievalService.retrieve(eq(definition), eq(instance)))
-        .thenReturn(new io.casehub.api.spi.routing.CbrRetrievalResult(List.of(exp1, exp2), null));
+        .thenReturn(new CbrRetrievalResult(List.of(exp1, exp2), null));
 
     handler.onCaseStarted(new CaseStartedEvent(instance));
 

@@ -15,13 +15,13 @@
  */
 package io.casehub.engine.rest.service;
 
-import io.casehub.engine.plan.execution.CasePlanModelSnapshot;
-import io.casehub.engine.plan.execution.DagResultSnapshot;
-import io.casehub.engine.plan.execution.ExecutionStateSnapshot;
-import io.casehub.engine.plan.execution.NodeStateSnapshot;
-import io.casehub.engine.plan.snapshot.DagResultView;
-import io.casehub.engine.plan.snapshot.ExecutionStateView;
-import io.casehub.engine.plan.snapshot.PlanModelView;
+import io.casehub.engine.planning.execution.CasePlanModelSnapshot;
+import io.casehub.engine.planning.execution.DagResultSnapshot;
+import io.casehub.engine.planning.execution.ExecutionStateSnapshot;
+import io.casehub.engine.planning.execution.NodeStateSnapshot;
+import io.casehub.engine.planning.snapshot.DagResultView;
+import io.casehub.engine.planning.snapshot.ExecutionStateView;
+import io.casehub.engine.planning.snapshot.PlanModelView;
 import java.util.Map;
 import java.util.stream.Collectors;
 

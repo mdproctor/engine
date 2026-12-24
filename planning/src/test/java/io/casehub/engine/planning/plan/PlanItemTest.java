@@ -20,9 +20,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.casehub.api.model.BindingTarget;
 import io.casehub.api.model.CapabilityTarget;
-import io.casehub.api.model.ExecutorRef;
 import io.casehub.api.model.JudgmentTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.worker.api.Capability;
 import java.time.Instant;
 import java.util.ArrayList;

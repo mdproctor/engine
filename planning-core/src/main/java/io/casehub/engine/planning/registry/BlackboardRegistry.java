@@ -15,6 +15,7 @@
  */
 package io.casehub.engine.planning.registry;
 
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.common.spi.CrossTenantPlanModelStore;
 import io.casehub.engine.common.spi.PlanModelStore;
@@ -311,11 +312,11 @@ public class BlackboardRegistry implements io.casehub.engine.common.spi.Resettab
     LOG.info("BlackboardRegistry reset — all case plan models cleared");
   }
 
-  private static boolean isIndexable(io.casehub.api.model.TaskStatus status) {
-    return status == io.casehub.api.model.TaskStatus.COMPLETED
-        || status == io.casehub.api.model.TaskStatus.RUNNING
-        || status == io.casehub.api.model.TaskStatus.DELEGATED
-        || status == io.casehub.api.model.TaskStatus.DISPATCHING;
+  private static boolean isIndexable(TaskStatus status) {
+    return status == TaskStatus.COMPLETED
+        || status == TaskStatus.RUNNING
+        || status == TaskStatus.DELEGATED
+        || status == TaskStatus.DISPATCHING;
   }
 
   private static io.casehub.engine.planning.plan.CompletionSemantics parseCompletionSemantics(

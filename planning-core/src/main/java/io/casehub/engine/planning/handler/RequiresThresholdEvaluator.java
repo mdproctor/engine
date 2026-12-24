@@ -16,9 +16,9 @@
 package io.casehub.engine.planning.handler;
 
 import io.casehub.api.model.BindingRequires;
-import io.casehub.api.model.ExecutorRef;
 import io.casehub.api.model.OnThresholdReached;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.spi.event.PlanItemStateChangedEvent;
 import io.casehub.engine.planning.plan.CasePlanModel;
 import io.casehub.engine.planning.plan.PlanItem;

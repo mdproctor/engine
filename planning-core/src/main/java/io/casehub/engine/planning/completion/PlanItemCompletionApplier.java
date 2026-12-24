@@ -22,7 +22,7 @@ import io.casehub.api.context.ContextBridge;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ConflictResolver;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.engine.common.internal.context.BridgeResolver;

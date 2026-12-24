@@ -17,9 +17,9 @@ package io.casehub.engine.planning.plan;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.casehub.api.model.ExecutorRef;
 import io.casehub.api.model.Participation;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.planning.plan.PlanItemDefinition.Primitive;
 import java.time.Instant;
 import java.util.List;

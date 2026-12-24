@@ -16,9 +16,9 @@
 package io.casehub.engine.common.internal.store;
 
 import io.casehub.engine.common.spi.recovery.ExecutionSnapshotStore;
-import io.casehub.engine.plan.execution.DagResultSnapshot;
-import io.casehub.engine.plan.snapshot.DagPlanSnapshot;
-import io.casehub.engine.plan.snapshot.DecompositionSnapshot;
+import io.casehub.engine.planning.execution.DagResultSnapshot;
+import io.casehub.engine.planning.snapshot.DagPlanSnapshot;
+import io.casehub.engine.planning.snapshot.DecompositionSnapshot;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;

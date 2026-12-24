@@ -22,9 +22,10 @@ import io.casehub.api.context.MutableCaseContext;
 import io.casehub.api.model.BindingTarget;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.SubCaseTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
+import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.eidos.api.AgentGoal;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.model.CaseInstance;
@@ -147,8 +148,7 @@ public class DefaultGoalDecomposer implements io.casehub.engine.common.spi.GoalD
 
     var contextSnapshot = context.layer(ContextLayer.WORKING).asJsonNode();
 
-    java.util.List<io.casehub.api.spi.routing.RetrievedExperience> experiences =
-        java.util.List.of();
+    java.util.List<RetrievedExperience> experiences = java.util.List.of();
     if (cbrRetrievalServiceInstance.isPresent() && definition.getCbrConfig() != null) {
       try {
         experiences =

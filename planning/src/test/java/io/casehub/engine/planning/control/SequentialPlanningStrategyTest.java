@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.ContextChangeTrigger;
-import io.casehub.api.model.ExecutorRef;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.planning.plan.CasePlanModel;
 import io.casehub.engine.planning.plan.DefaultCasePlanModel;
 import io.casehub.engine.planning.plan.PlanItem;

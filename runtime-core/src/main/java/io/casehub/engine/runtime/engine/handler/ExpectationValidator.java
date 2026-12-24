@@ -23,9 +23,9 @@ import io.casehub.desiredstate.goal.resolver.goap.GoapWorldState;
 import io.casehub.engine.common.goap.GoapWorldStateFactory;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.internal.monitoring.ExpectedEffectResolver;
-import io.casehub.engine.plan.monitoring.ExpectedEffects;
-import io.casehub.engine.plan.monitoring.MonitoringConfig;
-import io.casehub.engine.plan.monitoring.ViolationRecord;
+import io.casehub.engine.planning.monitoring.ExpectedEffects;
+import io.casehub.engine.planning.monitoring.MonitoringConfig;
+import io.casehub.engine.planning.monitoring.ViolationRecord;
 import java.util.ArrayList;
 import java.util.List;
 

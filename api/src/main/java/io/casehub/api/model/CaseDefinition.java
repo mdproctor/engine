@@ -16,9 +16,12 @@
 package io.casehub.api.model;
 
 import io.casehub.api.model.cbr.CbrConfig;
+import io.casehub.api.model.coordination.CognitiveDemand;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.stigmergy.StigmergyConfig;
 import io.casehub.eidos.api.AgentDescriptor;
+import io.casehub.engine.planning.PortfolioConfig;
+import io.casehub.engine.planning.monitoring.MonitoringConfig;
 import io.casehub.platform.api.acl.AclAction;
 import io.casehub.platform.api.label.LabelRule;
 import io.casehub.platform.api.path.Path;
@@ -187,7 +190,7 @@ public class CaseDefinition {
 
   @com.fasterxml.jackson.annotation.JsonPropertyDescription(
       "Per-case expectation tracking configuration.")
-  private io.casehub.engine.plan.monitoring.MonitoringConfig monitoringConfig;
+  private MonitoringConfig monitoringConfig;
 
   @com.fasterxml.jackson.annotation.JsonPropertyDescription(
       "Per-case environment observation configuration.")
@@ -215,7 +218,7 @@ public class CaseDefinition {
 
   @com.fasterxml.jackson.annotation.JsonPropertyDescription(
       "Cascading decomposition strategy configuration.")
-  private io.casehub.engine.plan.PortfolioConfig portfolioConfig;
+  private PortfolioConfig portfolioConfig;
 
   @com.fasterxml.jackson.annotation.JsonPropertyDescription(
       "Typed streaming channels for worker-to-worker data flow.")
@@ -664,7 +667,7 @@ public class CaseDefinition {
     this.planningConstraints = planningConstraints;
   }
 
-  public io.casehub.engine.plan.monitoring.MonitoringConfig getMonitoringConfig() {
+  public MonitoringConfig getMonitoringConfig() {
     return monitoringConfig;
   }
 
@@ -724,16 +727,15 @@ public class CaseDefinition {
     this.outputConvergenceConfig = outputConvergenceConfig;
   }
 
-  public void setMonitoringConfig(
-      io.casehub.engine.plan.monitoring.MonitoringConfig monitoringConfig) {
+  public void setMonitoringConfig(MonitoringConfig monitoringConfig) {
     this.monitoringConfig = monitoringConfig;
   }
 
-  public io.casehub.engine.plan.PortfolioConfig getPortfolioConfig() {
+  public PortfolioConfig getPortfolioConfig() {
     return portfolioConfig;
   }
 
-  public void setPortfolioConfig(io.casehub.engine.plan.PortfolioConfig portfolioConfig) {
+  public void setPortfolioConfig(PortfolioConfig portfolioConfig) {
     this.portfolioConfig = portfolioConfig;
   }
 
@@ -879,7 +881,7 @@ public class CaseDefinition {
     private MemoryRetrievalConfig memoryRetrieval;
     private AdaptationConfig adaptationConfig;
     private io.casehub.engine.plan.PlanningConstraints planningConstraints;
-    private io.casehub.engine.plan.monitoring.MonitoringConfig monitoringConfig;
+    private MonitoringConfig monitoringConfig;
     private io.casehub.api.spi.observation.ObservationConfig observationConfig;
     private io.casehub.api.model.signal.SignalConfig signalConfig;
     private io.casehub.api.spi.observation.RuleConfig ruleConfig;
@@ -887,7 +889,7 @@ public class CaseDefinition {
     private io.casehub.api.model.convergence.ConvergenceThresholdConfig convergenceThresholdConfig;
     private io.casehub.api.model.convergence.OutputConvergenceConfig outputConvergenceConfig;
 
-    private io.casehub.engine.plan.PortfolioConfig portfolioConfig;
+    private PortfolioConfig portfolioConfig;
 
     private List<ChannelDeclaration> channels = new java.util.ArrayList<>();
     private List<io.casehub.desiredstate.goal.resolver.goap.GoapAction> goapActions;
@@ -1269,7 +1271,7 @@ public class CaseDefinition {
       return this;
     }
 
-    public Builder monitoring(io.casehub.engine.plan.monitoring.MonitoringConfig monitoringConfig) {
+    public Builder monitoring(MonitoringConfig monitoringConfig) {
       this.monitoringConfig = monitoringConfig;
       return this;
     }
@@ -1307,7 +1309,7 @@ public class CaseDefinition {
       return this;
     }
 
-    public Builder portfolioConfig(io.casehub.engine.plan.PortfolioConfig portfolioConfig) {
+    public Builder portfolioConfig(PortfolioConfig portfolioConfig) {
       this.portfolioConfig = portfolioConfig;
       return this;
     }

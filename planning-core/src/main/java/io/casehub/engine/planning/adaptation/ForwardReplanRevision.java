@@ -19,11 +19,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.api.model.ai.AgentException;
 import io.casehub.engine.common.internal.utils.EngineMappers;
-import io.casehub.engine.plan.adaptation.CompletedStep;
-import io.casehub.engine.plan.adaptation.OptimizationStrategy;
-import io.casehub.engine.plan.adaptation.PlanStepDescriptor;
-import io.casehub.engine.plan.adaptation.RevisedPlan;
-import io.casehub.engine.plan.adaptation.RevisionContext;
 import io.casehub.platform.agent.AgentProvider;
 import io.casehub.platform.agent.AgentSessionConfig;
 import java.time.Duration;
@@ -90,8 +85,7 @@ public class ForwardReplanRevision implements OptimizationStrategy {
         }
       }
 
-      if (context.cause()
-          instanceof io.casehub.engine.plan.adaptation.AdaptationCause.StepFailed failed) {
+      if (context.cause() instanceof AdaptationCause.StepFailed failed) {
         String critique = extractCritique(adaptCtx.currentContext(), failed.stepId());
         if (critique != null) {
           userPrompt =

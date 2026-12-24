@@ -16,8 +16,8 @@
 package io.casehub.engine.runtime.bridge;
 
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.TaskStatus;
 import io.casehub.api.model.WatchdogResponseAction;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.event.EventBusAddresses;
 import io.casehub.engine.common.internal.event.WorkflowExecutionCompleted;
 import io.casehub.engine.common.internal.model.CaseInstance;

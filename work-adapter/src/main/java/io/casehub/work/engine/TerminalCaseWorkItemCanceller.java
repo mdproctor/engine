@@ -16,7 +16,7 @@
 package io.casehub.work.engine;
 
 import io.casehub.api.model.CaseStatus;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.common.spi.CrossTenantPlanModelStore;
 import io.casehub.engine.common.spi.PlanModelStore;

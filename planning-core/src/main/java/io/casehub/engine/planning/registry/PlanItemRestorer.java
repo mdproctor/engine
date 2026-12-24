@@ -17,6 +17,7 @@ package io.casehub.engine.planning.registry;
 
 import io.casehub.api.model.BindingTarget;
 import io.casehub.api.model.HumanTaskTarget;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.planning.plan.PlanItem;
 
@@ -30,10 +31,8 @@ class PlanItemRestorer {
           case JUDGMENT -> buildJudgmentTarget(r.outputMappingExpression());
           default -> null;
         };
-    io.casehub.api.model.ExecutorRef executor =
-        r.executorName() != null
-            ? io.casehub.api.model.ExecutorRef.of(r.executorName(), r.executorDescription())
-            : null;
+    ExecutorRef executor =
+        r.executorName() != null ? ExecutorRef.of(r.executorName(), r.executorDescription()) : null;
     return PlanItem.restore(
         r.planItemId(),
         r.bindingName(),

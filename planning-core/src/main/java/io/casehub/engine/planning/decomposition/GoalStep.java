@@ -16,8 +16,8 @@
 package io.casehub.engine.planning.decomposition;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import io.casehub.api.model.ExecutorRef;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.plan.TaskNode;
 import java.time.Instant;
 import java.util.Objects;

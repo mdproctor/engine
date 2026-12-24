@@ -20,7 +20,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.JudgmentTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.internal.model.CaseMetaModel;
 import io.casehub.engine.common.spi.CaseDefinitionRegistry;
@@ -56,7 +57,7 @@ class PlanItemCompletionApplierTest {
     planItem =
         PlanItem.create(
             "escalation-binding",
-            io.casehub.api.model.ExecutorRef.of("ht-worker"),
+            ExecutorRef.of("ht-worker"),
             10,
             io.casehub.api.model.JudgmentTarget.builder().prompt("Review").title("Review").build());
     planItem.tryMarkDispatching();
@@ -176,8 +177,7 @@ class PlanItemCompletionApplierTest {
 
     UUID outputCaseId = UUID.randomUUID();
     PlanItem outputItem =
-        PlanItem.create(
-            "judgment-binding", io.casehub.api.model.ExecutorRef.of("judgment-worker"), 10, target);
+        PlanItem.create("judgment-binding", ExecutorRef.of("judgment-worker"), 10, target);
     outputItem.tryMarkDispatching();
     outputItem.markDelegated();
     String outputPlanItemId = outputItem.getPlanItemId();

@@ -22,11 +22,11 @@ import static org.mockito.Mockito.when;
 
 import io.casehub.api.context.CaseContext;
 import io.casehub.api.engine.PlanExecutionContext;
+import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
+import io.casehub.api.engine.routing.ImplementationSelection;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
-import io.casehub.api.spi.routing.ImplementationSelection;
 import io.casehub.engine.planning.plan.DefaultCasePlanModel;
 import io.casehub.engine.planning.registry.BlackboardRegistry;
 import io.casehub.engine.planning.store.NoOpPlanModelStore;

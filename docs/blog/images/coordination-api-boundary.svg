@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#64748b" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="480" fill="#fafafa" rx="4"/>
+
+  <!-- coordination-api box -->
+  <rect x="30" y="40" width="340" height="390" rx="6" fill="#e8f5e9" stroke="#66bb6a" stroke-width="2"/>
+  <text x="200" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">coordination-api</text>
+  <text x="200" y="86" text-anchor="middle" font-size="11" fill="#558b2f">226 types</text>
+
+  <!-- coordination-api contents -->
+  <rect x="50" y="100" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="119" text-anchor="middle" font-size="11" fill="#1b5e20">Foundation — ExecutorRef, TaskStatus, TaskSnapshot</text>
+
+  <rect x="50" y="136" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="155" text-anchor="middle" font-size="11" fill="#1b5e20">Model — coordination, stigmergy, improvement</text>
+
+  <rect x="50" y="172" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="191" text-anchor="middle" font-size="11" fill="#1b5e20">Model — enforcement, evaluation, signal, event</text>
+
+  <rect x="50" y="208" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="227" text-anchor="middle" font-size="11" fill="#1b5e20">SPI — coordination, stigmergy, event (complete)</text>
+
+  <rect x="50" y="244" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="263" text-anchor="middle" font-size="11" fill="#1b5e20">SPI — enforcement, evaluation, observation (complete)</text>
+
+  <rect x="50" y="280" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="299" text-anchor="middle" font-size="11" fill="#1b5e20">SPI — improvement (complete)</text>
+
+  <rect x="50" y="316" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="335" text-anchor="middle" font-size="11" fill="#1b5e20">SPI — routing (54 of 65 types)</text>
+
+  <rect x="50" y="352" width="300" height="28" rx="3" fill="#c8e6c9" stroke="#a5d6a7"/>
+  <text x="200" y="371" text-anchor="middle" font-size="11" fill="#1b5e20">View — 4 evolution/research views</text>
+
+  <!-- api box -->
+  <rect x="430" y="40" width="340" height="260" rx="6" fill="#fff3e0" stroke="#ffa726" stroke-width="2"/>
+  <text x="600" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#e65100">api (engine-specific)</text>
+  <text x="600" y="86" text-anchor="middle" font-size="11" fill="#bf360c">Remaining types</text>
+
+  <rect x="450" y="100" width="300" height="28" rx="3" fill="#ffe0b2" stroke="#ffcc80"/>
+  <text x="600" y="119" text-anchor="middle" font-size="11" fill="#e65100">CaseDefinition + case management model</text>
+
+  <rect x="450" y="136" width="300" height="28" rx="3" fill="#ffe0b2" stroke="#ffcc80"/>
+  <text x="600" y="155" text-anchor="middle" font-size="11" fill="#e65100">SPI — judgment, mesh, recovery</text>
+
+  <rect x="450" y="172" width="300" height="28" rx="3" fill="#ffe0b2" stroke="#ffcc80"/>
+  <text x="600" y="191" text-anchor="middle" font-size="11" fill="#e65100">SPI — routing (11 CaseDefinition-coupled)</text>
+
+  <rect x="450" y="208" width="300" height="28" rx="3" fill="#ffe0b2" stroke="#ffcc80"/>
+  <text x="600" y="227" text-anchor="middle" font-size="11" fill="#e65100">Views — 68 case-specific DTOs</text>
+
+  <rect x="450" y="244" width="300" height="28" rx="3" fill="#ffe0b2" stroke="#ffcc80"/>
+  <text x="600" y="263" text-anchor="middle" font-size="11" fill="#e65100">46 top-level SPIs (oversight, gates, workers)</text>
+
+  <!-- Boundary line -->
+  <line x1="400" y1="30" x2="400" y2="440" stroke="#78909c" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="400" y="460" text-anchor="middle" font-size="12" font-weight="bold" fill="#546e7a">CaseDefinition horizon</text>
+
+  <!-- Dependency arrow -->
+  <line x1="430" y1="320" x2="370" y2="320" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="400" y="338" text-anchor="middle" font-size="10" fill="#64748b">depends on</text>
+</svg>

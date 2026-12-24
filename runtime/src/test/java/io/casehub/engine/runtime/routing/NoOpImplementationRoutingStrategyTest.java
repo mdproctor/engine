@@ -17,9 +17,9 @@ package io.casehub.engine.runtime.routing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.casehub.api.spi.routing.ImplementationCandidate;
-import io.casehub.api.spi.routing.ImplementationRoutingContext;
-import io.casehub.api.spi.routing.ImplementationSelection;
+import io.casehub.api.engine.routing.ImplementationCandidate;
+import io.casehub.api.engine.routing.ImplementationRoutingContext;
+import io.casehub.api.engine.routing.ImplementationSelection;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

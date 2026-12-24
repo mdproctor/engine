@@ -16,7 +16,7 @@
 package io.casehub.work.engine;
 
 import io.casehub.api.context.ContextLayer;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.engine.common.internal.event.CaseContextChangedEvent;
 import io.casehub.engine.common.internal.model.CaseInstance;

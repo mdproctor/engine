@@ -53,6 +53,7 @@ import io.casehub.engine.common.spi.CaseMutationSubmitter;
 import io.casehub.engine.common.spi.EventLogRepository;
 import io.casehub.engine.common.spi.event.CaseLifecycleEvent;
 import io.casehub.engine.common.spi.event.WorkerDecisionEvent;
+import io.casehub.engine.planning.monitoring.ViolationRecord;
 import io.casehub.engine.runtime.acl.WorkerGrantOrchestrator;
 import io.casehub.engine.runtime.context.EpisodicLayerUpdater;
 import io.casehub.engine.runtime.engine.QuiescenceTracker;
@@ -1043,7 +1044,7 @@ public class WorkflowExecutionCompletedHandler {
       validation.put("adaptationGeneration", 0);
       com.fasterxml.jackson.databind.node.ArrayNode violationsArray =
           OBJECT_MAPPER.createArrayNode();
-      for (io.casehub.engine.plan.monitoring.ViolationRecord v : result.violations()) {
+      for (ViolationRecord v : result.violations()) {
         com.fasterxml.jackson.databind.node.ObjectNode vNode = OBJECT_MAPPER.createObjectNode();
         vNode.put("key", v.effectKey());
         vNode.put("expected", v.expectedValue());

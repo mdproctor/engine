@@ -16,7 +16,7 @@
 package io.casehub.engine.runtime.routing;
 
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.RetrievedMemory;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.spi.routing.GoalFormationContext;
 import io.casehub.api.spi.routing.GoalFormationProposal;

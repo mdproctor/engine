@@ -17,14 +17,15 @@ package io.casehub.engine.planning.control;
 
 import io.casehub.api.engine.LoopControl;
 import io.casehub.api.engine.PlanExecutionContext;
+import io.casehub.api.engine.routing.ImplementationCandidate;
+import io.casehub.api.engine.routing.ImplementationRoutingContext;
+import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
+import io.casehub.api.engine.routing.ImplementationSelection;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseStatus;
-import io.casehub.api.model.TaskStatus;
-import io.casehub.api.spi.routing.ImplementationCandidate;
-import io.casehub.api.spi.routing.ImplementationRoutingContext;
-import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
-import io.casehub.api.spi.routing.ImplementationSelection;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.planning.plan.CasePlanModel;
 import io.casehub.engine.planning.plan.PlanItem;
 import io.casehub.engine.planning.registry.BlackboardRegistry;
@@ -116,7 +117,7 @@ public class PlanningStrategyLoopControl implements LoopControl {
 
     routed.forEach(
         binding -> {
-          io.casehub.api.model.ExecutorRef executor = resolveExecutor(binding, ctx);
+          ExecutorRef executor = resolveExecutor(binding, ctx);
           PlanItem item = PlanItem.create(binding.getName(), executor, 0, binding.target());
           plan.addPlanItemIfAbsent(item);
         });
@@ -255,7 +256,7 @@ public class PlanningStrategyLoopControl implements LoopControl {
                     var s = pi.getStatus();
                     return s == TaskStatus.RUNNING
                         || s == TaskStatus.DISPATCHING
-                        || s == io.casehub.api.model.TaskStatus.DELEGATED;
+                        || s == TaskStatus.DELEGATED;
                   })
               .count();
       budget = maxDispatches - (int) active;
@@ -300,8 +301,7 @@ public class PlanningStrategyLoopControl implements LoopControl {
     return dispatched;
   }
 
-  private io.casehub.api.model.ExecutorRef resolveExecutor(
-      Binding binding, PlanExecutionContext ctx) {
+  private ExecutorRef resolveExecutor(Binding binding, PlanExecutionContext ctx) {
     var resolved =
         io.casehub.engine.common.internal.routing.BindingExecutorResolver.resolve(
             binding, ctx.definition());
@@ -335,7 +335,7 @@ public class PlanningStrategyLoopControl implements LoopControl {
             .map(plan::findPlanItemByBindingName)
             .filter(java.util.Optional::isPresent)
             .map(java.util.Optional::get)
-            .filter(pi -> pi.getStatus() == io.casehub.api.model.TaskStatus.COMPLETED)
+            .filter(pi -> pi.getStatus() == TaskStatus.COMPLETED)
             .count();
     return completed >= req.atLeast();
   }

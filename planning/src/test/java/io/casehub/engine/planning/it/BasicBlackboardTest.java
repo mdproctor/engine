@@ -27,7 +27,7 @@ import io.casehub.api.model.Goal;
 import io.casehub.api.model.GoalExpression;
 import io.casehub.api.model.GoalKind;
 import io.casehub.api.model.Milestone;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.spi.cache.CaseInstanceCache;
 import io.casehub.engine.planning.registry.BlackboardRegistry;
 import io.casehub.worker.api.Capability;

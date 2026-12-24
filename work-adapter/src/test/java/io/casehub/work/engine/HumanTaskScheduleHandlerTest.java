@@ -18,7 +18,8 @@ package io.casehub.work.engine;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.casehub.api.model.HumanTaskTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.engine.common.spi.HumanTaskScheduleRequest;
 import io.casehub.engine.common.spi.PlanModelStore;
@@ -77,8 +78,7 @@ class HumanTaskScheduleHandlerTest {
       mem.clear();
     }
     caseId = UUID.randomUUID();
-    planItem =
-        PlanItem.create("irb-binding", io.casehub.api.model.ExecutorRef.of("unused-worker"), 5);
+    planItem = PlanItem.create("irb-binding", ExecutorRef.of("unused-worker"), 5);
     assertThat(planItem.tryMarkDispatching()).isTrue();
     registry.getOrCreate(caseId, TENANCY_ID).addPlanItem(planItem);
   }

@@ -17,6 +17,8 @@ package io.casehub.api.spi.routing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.casehub.api.engine.routing.CandidateMatchingContext;
+import io.casehub.api.engine.routing.CandidateMatchingStrategy;
 import io.casehub.platform.api.routing.NamedStrategy;
 import io.casehub.worker.api.Worker;
 import java.util.List;

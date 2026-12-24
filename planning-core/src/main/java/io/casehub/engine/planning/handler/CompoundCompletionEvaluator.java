@@ -15,6 +15,7 @@
  */
 package io.casehub.engine.planning.handler;
 
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.engine.common.internal.event.CompoundCompletedEvent;
 import io.casehub.engine.planning.plan.CasePlanModel;
@@ -45,11 +46,11 @@ public class CompoundCompletionEvaluator {
         return;
       }
 
-      io.casehub.api.model.TaskStatus targetStatus;
+      TaskStatus targetStatus;
       if (plan.evaluateCompletion(parentId)) {
-        targetStatus = io.casehub.api.model.TaskStatus.COMPLETED;
+        targetStatus = TaskStatus.COMPLETED;
       } else if (plan.evaluateUnreachability(parentId)) {
-        targetStatus = io.casehub.api.model.TaskStatus.FAULTED;
+        targetStatus = TaskStatus.FAULTED;
       } else {
         return;
       }
@@ -68,9 +69,7 @@ public class CompoundCompletionEvaluator {
 
       LOG.debugf(
           "Compound '%s' %s for case %s",
-          parentId,
-          targetStatus == io.casehub.api.model.TaskStatus.FAULTED ? "faulted" : "completed",
-          caseId);
+          parentId, targetStatus == TaskStatus.FAULTED ? "faulted" : "completed", caseId);
       parentOpt = plan.getParentOf(parentId);
     }
   }
@@ -80,7 +79,7 @@ public class CompoundCompletionEvaluator {
       String tenancyId,
       CasePlanModel plan,
       String compoundId,
-      io.casehub.api.model.TaskStatus targetStatus) {
+      TaskStatus targetStatus) {
     plan.tryDefinitionTransition(compoundId, plan.getDefinitionStatus(compoundId), targetStatus);
 
     io.casehub.engine.planning.plan.PlanItemDefinition def = plan.getDefinition(compoundId);
@@ -98,7 +97,7 @@ public class CompoundCompletionEvaluator {
                         caseId,
                         tenancyId,
                         item,
-                        io.casehub.api.model.TaskStatus.CANCELLED,
+                        TaskStatus.CANCELLED,
                         TransitionContext.withinCascade(compoundId));
                   }
                 });
@@ -108,8 +107,7 @@ public class CompoundCompletionEvaluator {
         io.casehub.engine.planning.plan.PlanItemDefinition childDef = plan.getDefinition(childId);
         if (childDef instanceof io.casehub.engine.planning.plan.PlanItemDefinition.Compound
             && !plan.getDefinitionStatus(childId).isTerminal()) {
-          terminateCompound(
-              caseId, tenancyId, plan, childId, io.casehub.api.model.TaskStatus.CANCELLED);
+          terminateCompound(caseId, tenancyId, plan, childId, TaskStatus.CANCELLED);
         }
       }
     }

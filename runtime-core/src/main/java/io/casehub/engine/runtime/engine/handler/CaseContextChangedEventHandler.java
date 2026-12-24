@@ -25,6 +25,10 @@ import io.casehub.api.context.PropagationContext;
 import io.casehub.api.engine.ExpressionEngineRegistry;
 import io.casehub.api.engine.LoopControl;
 import io.casehub.api.engine.PlanExecutionContext;
+import io.casehub.api.engine.routing.HumanTaskCandidates;
+import io.casehub.api.engine.routing.HumanTaskRoutingContext;
+import io.casehub.api.engine.routing.HumanTaskRoutingResult;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
@@ -35,6 +39,7 @@ import io.casehub.api.model.Goal;
 import io.casehub.api.model.ProvisionContext;
 import io.casehub.api.model.SubCaseTarget;
 import io.casehub.api.model.WorkRequest;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.api.model.event.ExecutionOrigin;
 import io.casehub.api.spi.ProvisioningException;
@@ -47,10 +52,7 @@ import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.CandidateSetContext;
 import io.casehub.api.spi.routing.CandidateSetSpec;
 import io.casehub.api.spi.routing.CandidateSetStrategy;
-import io.casehub.api.spi.routing.HumanTaskCandidates;
-import io.casehub.api.spi.routing.HumanTaskRoutingContext;
-import io.casehub.api.spi.routing.HumanTaskRoutingResult;
-import io.casehub.api.spi.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.spi.routing.CbrRetrievalResult;
 import io.casehub.api.spi.routing.RetrievedExperience;
 import io.casehub.api.spi.routing.RoutingResult;
 import io.casehub.api.spi.routing.RoutingSelection;
@@ -416,8 +418,7 @@ public class CaseContextChangedEventHandler {
       }
     }
 
-    io.casehub.api.spi.routing.CbrRetrievalResult cbrResult =
-        cbrRetrievalService.retrieve(definition, caseInstance);
+    CbrRetrievalResult cbrResult = cbrRetrievalService.retrieve(definition, caseInstance);
     List<RetrievedExperience> experiences = cbrResult.experiences();
     if (cbrResult.ensemble() != null
         && caseInstance.getCaseContext()
@@ -510,9 +511,9 @@ public class CaseContextChangedEventHandler {
               .filter(
                   pi -> {
                     var s = pi.status();
-                    return s == io.casehub.api.model.TaskStatus.RUNNING
-                        || s == io.casehub.api.model.TaskStatus.DISPATCHING
-                        || s == io.casehub.api.model.TaskStatus.DELEGATED;
+                    return s == TaskStatus.RUNNING
+                        || s == TaskStatus.DISPATCHING
+                        || s == TaskStatus.DELEGATED;
                   })
               .count();
       caseBudget = definition.getMaxConcurrentDispatches() - (int) active;

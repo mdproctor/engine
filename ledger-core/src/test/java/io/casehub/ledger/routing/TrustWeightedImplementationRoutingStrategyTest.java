@@ -21,9 +21,9 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.node.NullNode;
-import io.casehub.api.spi.routing.ImplementationCandidate;
-import io.casehub.api.spi.routing.ImplementationRoutingContext;
-import io.casehub.api.spi.routing.ImplementationSelection;
+import io.casehub.api.engine.routing.ImplementationCandidate;
+import io.casehub.api.engine.routing.ImplementationRoutingContext;
+import io.casehub.api.engine.routing.ImplementationSelection;
 import io.casehub.api.spi.routing.TrustRoutingPolicy;
 import io.casehub.api.spi.routing.TrustRoutingPolicyProvider;
 import io.casehub.ledger.api.spi.TrustScoreSource;

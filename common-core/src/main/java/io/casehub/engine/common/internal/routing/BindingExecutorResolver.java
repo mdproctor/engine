@@ -19,11 +19,11 @@ import io.casehub.api.model.AgentTaskTarget;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CapabilityTarget;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.ExecutorRef;
 import io.casehub.api.model.ExtensionTarget;
 import io.casehub.api.model.JudgmentTarget;
 import io.casehub.api.model.SignalTarget;
 import io.casehub.api.model.SubCaseTarget;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.worker.api.Worker;
 import java.util.List;
 

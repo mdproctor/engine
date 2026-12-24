@@ -26,6 +26,7 @@ import io.casehub.api.model.ExecutionMode;
 import io.casehub.api.model.LifecycleScope;
 import io.casehub.api.model.RetryState;
 import io.casehub.api.model.WorkRequest;
+import io.casehub.api.model.coordination.RetrievedMemory;
 import io.casehub.api.model.event.CaseHubEventType;
 import io.casehub.api.model.event.EventStreamType;
 import io.casehub.api.model.event.ExecutionOrigin;
@@ -163,7 +164,7 @@ public class WorkerScheduleEventHandler {
       workerContextProvider.buildContext(
           worker.name(), instance.getUuid(), WorkRequest.of(capability.name(), inputDataForHash));
 
-      java.util.List<io.casehub.api.model.RetrievedMemory> memories =
+      java.util.List<RetrievedMemory> memories =
           agentMemoryRetriever.retrieve(
               worker.name(), instance.tenancyId, instance.getUuid(), capability.name(), definition);
 
@@ -256,7 +257,7 @@ public class WorkerScheduleEventHandler {
       LifecycleScope lifecycleScope,
       ExecutionMode executionMode,
       JsonNode activationContext,
-      java.util.List<io.casehub.api.model.RetrievedMemory> memories) {
+      java.util.List<RetrievedMemory> memories) {
     Map<String, String> metadataBuilder = new HashMap<>();
     metadataBuilder.put("workerName", worker.name());
     metadataBuilder.put("capabilityName", capability.name());

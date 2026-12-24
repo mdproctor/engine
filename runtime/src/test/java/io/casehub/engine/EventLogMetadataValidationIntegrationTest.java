@@ -31,7 +31,7 @@ import io.casehub.engine.common.internal.event.EventBusAddresses;
 import io.casehub.engine.common.internal.event.ExpectationViolationEvent;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.spi.EventLogRepository;
-import io.casehub.engine.plan.monitoring.MonitoringConfig;
+import io.casehub.engine.planning.monitoring.MonitoringConfig;
 import io.casehub.engine.runtime.MemoryTestProfile;
 import io.casehub.platform.api.governance.ExecutionPolicy;
 import io.casehub.platform.api.governance.RetryPolicy;

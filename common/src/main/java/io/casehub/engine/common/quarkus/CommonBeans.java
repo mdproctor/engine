@@ -46,7 +46,7 @@ import io.casehub.engine.common.internal.worker.scope.ScopedWorkerRegistry;
 import io.casehub.engine.common.spi.JudgmentScheduler;
 import io.casehub.engine.common.spi.event.PheromoneStateChangedEvent;
 import io.casehub.engine.common.spi.recovery.CompoundLockRegistry;
-import io.casehub.engine.plan.execution.NoOpCasePlanModelSnapshotProvider;
+import io.casehub.engine.planning.execution.NoOpCasePlanModelSnapshotProvider;
 import io.quarkus.arc.DefaultBean;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Event;

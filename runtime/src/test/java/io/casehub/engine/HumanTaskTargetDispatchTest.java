@@ -19,13 +19,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import io.casehub.api.engine.CaseHub;
+import io.casehub.api.engine.routing.JqCandidateSetStrategy;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ContextChangeTrigger;
 import io.casehub.api.model.HumanRoutingConfig;
 import io.casehub.api.model.JudgmentTarget;
 import io.casehub.api.spi.routing.CandidateSetSpec;
-import io.casehub.api.spi.routing.JqCandidateSetStrategy;
 import io.casehub.engine.common.spi.JudgmentScheduleRequest;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.enterprise.context.ApplicationScoped;

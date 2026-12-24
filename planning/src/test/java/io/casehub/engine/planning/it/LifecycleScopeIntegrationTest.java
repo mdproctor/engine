@@ -30,7 +30,7 @@ import io.casehub.api.model.GoalExpression;
 import io.casehub.api.model.LifecycleScope;
 import io.casehub.api.model.Participation;
 import io.casehub.api.model.StandardGoalKind;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.evaluator.JQExpressionEvaluator;
 import io.casehub.engine.common.internal.worker.scope.ScopedWorkerRegistry;
 import io.casehub.engine.common.internal.worker.scope.ScopedWorkerSession;

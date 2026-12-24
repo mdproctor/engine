@@ -17,7 +17,7 @@ package io.casehub.engine.work.cloudevent;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.spi.CallerRefParser;
 import io.casehub.engine.planning.completion.GateCompletionApplier;
 import io.casehub.engine.planning.completion.PlanItemCompletionApplier;

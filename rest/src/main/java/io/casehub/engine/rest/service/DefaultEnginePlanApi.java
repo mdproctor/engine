@@ -17,12 +17,13 @@ package io.casehub.engine.rest.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.api.engine.rest.EnginePlanApi;
-import io.casehub.engine.plan.snapshot.DagPlanSnapshot;
-import io.casehub.engine.plan.snapshot.DagResultView;
-import io.casehub.engine.plan.snapshot.DecompositionSnapshot;
-import io.casehub.engine.plan.snapshot.ExecutionStateView;
-import io.casehub.engine.plan.snapshot.PlanItemDefinitionSnapshot;
-import io.casehub.engine.plan.snapshot.PlanModelView;
+import io.casehub.engine.planning.snapshot.DagPlanSnapshot;
+import io.casehub.engine.planning.snapshot.DagResultView;
+import io.casehub.engine.planning.snapshot.DecompositionSnapshot;
+import io.casehub.engine.planning.snapshot.ExecutionStateView;
+import io.casehub.engine.planning.snapshot.PlanItemDefinitionSnapshot;
+import io.casehub.engine.planning.snapshot.PlanModelView;
+import io.casehub.engine.planning.snapshot.PlanOverviewView;
 import io.casehub.engine.rest.ExecutionStateBroadcaster;
 import io.casehub.platform.api.acl.AclAction;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -70,11 +71,10 @@ public class DefaultEnginePlanApi implements EnginePlanApi {
   }
 
   @Override
-  public io.casehub.engine.plan.snapshot.PlanOverviewView getPlanOverview(
-      UUID caseId, String tenancyId) {
+  public PlanOverviewView getPlanOverview(UUID caseId, String tenancyId) {
     var model = planService.getPlanModel(caseId, tenancyId);
     var execution = planService.getExecutionState(caseId, tenancyId);
-    return new io.casehub.engine.plan.snapshot.PlanOverviewView(model, execution);
+    return new PlanOverviewView(model, execution);
   }
 
   @Override

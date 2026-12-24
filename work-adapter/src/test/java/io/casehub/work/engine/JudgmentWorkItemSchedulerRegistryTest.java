@@ -18,7 +18,8 @@ package io.casehub.work.engine;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.casehub.api.model.JudgmentTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.model.PlanItemRecord;
 import io.casehub.engine.common.internal.model.PlanItemSaveRequest;
 import io.casehub.engine.common.internal.model.TargetType;
@@ -79,7 +80,7 @@ class JudgmentWorkItemSchedulerRegistryTest {
     PlanItem planItem =
         PlanItem.create(
             "human-approval",
-            io.casehub.api.model.ExecutorRef.of("unused"),
+            ExecutorRef.of("unused"),
             0,
             JudgmentTarget.builder().title("Approve PR").prompt("review").build());
     assertThat(planItem.tryMarkDispatching()).isTrue();
@@ -149,7 +150,7 @@ class JudgmentWorkItemSchedulerRegistryTest {
     PlanItem planItem =
         PlanItem.create(
             "human-approval",
-            io.casehub.api.model.ExecutorRef.of("unused"),
+            ExecutorRef.of("unused"),
             0,
             JudgmentTarget.builder().title("Approve PR").prompt("review").build());
     assertThat(planItem.tryMarkDispatching()).isTrue();

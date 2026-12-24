@@ -17,6 +17,9 @@ package io.casehub.engine.runtime.quarkus;
 
 import io.casehub.api.context.CaseContextStoreFactory;
 import io.casehub.api.engine.LoopControl;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
+import io.casehub.api.engine.routing.WorkloadDataProvider;
 import io.casehub.api.spi.ActionRiskClassifier;
 import io.casehub.api.spi.AgentCapabilityGuard;
 import io.casehub.api.spi.CaseChannelProvider;
@@ -29,15 +32,13 @@ import io.casehub.api.spi.WorkerProvisioner;
 import io.casehub.api.spi.WorkerStatusListener;
 import io.casehub.api.spi.coordination.CoordinationDriver;
 import io.casehub.api.spi.coordination.TopologyProvider;
+import io.casehub.api.spi.improvement.EvolutionApi;
 import io.casehub.api.spi.judgment.JudgmentEscalator;
 import io.casehub.api.spi.recovery.ErrorClassifier;
 import io.casehub.api.spi.routing.AgentRoutingStrategy;
 import io.casehub.api.spi.routing.ComposableAgentRoutingStrategy;
-import io.casehub.api.spi.routing.HumanTaskRoutingStrategy;
-import io.casehub.api.spi.routing.ImplementationRoutingStrategy;
 import io.casehub.api.spi.routing.RoutingSignalAssembler;
 import io.casehub.api.spi.routing.RoutingSignalProvider;
-import io.casehub.api.spi.routing.WorkloadDataProvider;
 import io.casehub.api.spi.stigmergy.AgentObservationProvider;
 import io.casehub.api.spi.stigmergy.AgentWorkStateNotifier;
 import io.casehub.api.spi.stigmergy.AgentWriteBack;
@@ -291,7 +292,7 @@ public class SpiDefaultBeans {
   @Produces
   @DefaultBean
   @ApplicationScoped
-  io.casehub.api.spi.improvement.EngineEvolutionApi noOpEngineEvolutionApi() {
+  EvolutionApi noOpEngineEvolutionApi() {
     return new io.casehub.engine.runtime.worker.NoOpEngineEvolutionApi();
   }
 

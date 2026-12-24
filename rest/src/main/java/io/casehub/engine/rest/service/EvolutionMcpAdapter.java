@@ -23,10 +23,10 @@ import io.casehub.api.model.improvement.ReadinessReport;
 import io.casehub.api.model.stigmergy.CategoryDescriptor;
 import io.casehub.api.model.stigmergy.ConductorInboxEntry;
 import io.casehub.api.model.stigmergy.StageDescriptor;
-import io.casehub.api.spi.improvement.EngineEvolutionApi;
-import io.casehub.api.view.DenyPatternView;
-import io.casehub.api.view.EvolutionStateSnapshot;
-import io.casehub.api.view.EvolutionSummary;
+import io.casehub.api.spi.improvement.EvolutionApi;
+import io.casehub.api.view.improvement.DenyPatternView;
+import io.casehub.api.view.improvement.EvolutionStateSnapshot;
+import io.casehub.api.view.improvement.EvolutionSummary;
 import io.casehub.neocortex.corpus.ChangeSet;
 import io.casehub.platform.api.acl.AclAction;
 import io.casehub.platform.api.mcp.ContextParam;
@@ -46,7 +46,7 @@ import java.util.UUID;
 @McpDomain("engine/evolution")
 public class EvolutionMcpAdapter {
 
-  @Inject EngineEvolutionApi delegate;
+  @Inject EvolutionApi delegate;
   @Inject CaseService caseService;
 
   @AclCheck(

@@ -17,6 +17,7 @@ package io.casehub.api.spi.routing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.casehub.api.engine.routing.HumanTaskRoutingResult;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;

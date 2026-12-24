@@ -23,7 +23,7 @@ import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.ContextChangeTrigger;
 import io.casehub.desiredstate.goal.resolver.goap.GoapAction;
-import io.casehub.engine.plan.monitoring.ExpectedEffects;
+import io.casehub.engine.planning.monitoring.ExpectedEffects;
 import io.casehub.worker.api.Capability;
 import java.util.List;
 import java.util.Map;

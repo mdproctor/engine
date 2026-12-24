@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="720" height="480" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">Module Dependency Layers — Before and After</text>
+
+  <!-- BEFORE column -->
+  <text x="180" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">Before</text>
+
+  <!-- agency-core (before) -->
+  <rect x="60" y="80" width="240" height="44" rx="6" fill="#e8d5e8" stroke="#9b59b6" stroke-width="1.5"/>
+  <text x="180" y="107" text-anchor="middle" font-weight="600" fill="#6c3483">agency-core</text>
+
+  <!-- Arrow down -->
+  <line x1="180" y1="124" x2="180" y2="148" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- engine-api (before - monolith) -->
+  <rect x="60" y="148" width="240" height="120" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="180" y="172" text-anchor="middle" font-weight="600" fill="#a04000">engine-api (587 types)</text>
+  <text x="180" y="195" text-anchor="middle" font-size="11" fill="#666">case management (335)</text>
+  <text x="180" y="212" text-anchor="middle" font-size="11" fill="#666">coordination primitives (97)</text>
+  <text x="180" y="229" text-anchor="middle" font-size="11" fill="#666">planning (45)</text>
+  <text x="180" y="246" text-anchor="middle" font-size="11" fill="#666">routing/judgment SPIs (110+)</text>
+
+  <!-- Arrow down -->
+  <line x1="180" y1="268" x2="180" y2="292" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- platform-api (before) -->
+  <rect x="100" y="292" width="160" height="40" rx="6" fill="#d5e8d4" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="180" y="317" text-anchor="middle" font-weight="600" fill="#1e8449">platform-api</text>
+
+  <!-- AFTER column -->
+  <text x="540" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">After</text>
+
+  <!-- agency-core (after) - points to coordination-api -->
+  <rect x="420" y="80" width="240" height="44" rx="6" fill="#e8d5e8" stroke="#9b59b6" stroke-width="1.5"/>
+  <text x="540" y="107" text-anchor="middle" font-weight="600" fill="#6c3483">agency-core</text>
+
+  <!-- Arrow from agency-core to coordination-api -->
+  <line x1="540" y1="124" x2="540" y2="188" stroke="#2980b9" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- engine-api (after - slimmed) -->
+  <rect x="420" y="260" width="240" height="60" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="540" y="284" text-anchor="middle" font-weight="600" fill="#a04000">engine-api (slimmed)</text>
+  <text x="540" y="302" text-anchor="middle" font-size="11" fill="#666">case management only</text>
+
+  <!-- Arrow from engine-api to coordination-api -->
+  <line x1="540" y1="260" x2="540" y2="236" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- coordination-api (NEW) -->
+  <rect x="420" y="188" width="240" height="48" rx="6" fill="#d4e6f1" stroke="#2980b9" stroke-width="2.5"/>
+  <text x="540" y="209" text-anchor="middle" font-weight="700" fill="#1a5276">coordination-api</text>
+  <text x="540" y="226" text-anchor="middle" font-size="11" fill="#2471a3">actors · tasks · routing · governance</text>
+
+  <!-- Arrow from coordination-api to platform-api -->
+  <line x1="540" y1="236" x2="540" y2="348" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- platform-api (after) -->
+  <rect x="460" y="348" width="160" height="40" rx="6" fill="#d5e8d4" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="540" y="373" text-anchor="middle" font-weight="600" fill="#1e8449">platform-api</text>
+
+  <!-- NoosProto callout -->
+  <rect x="420" y="410" width="240" height="50" rx="6" fill="#fff3cd" stroke="#f0ad4e" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="540" y="430" text-anchor="middle" font-size="12" font-weight="600" fill="#856404">NoosProto depends on:</text>
+  <text x="540" y="448" text-anchor="middle" font-size="11" fill="#856404">agency-core + coordination-api</text>
+
+  <!-- "NEW" badge -->
+  <rect x="666" y="192" width="40" height="20" rx="10" fill="#2980b9"/>
+  <text x="686" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="white">NEW</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#888"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9"/>
+    </marker>
+  </defs>
+</svg>

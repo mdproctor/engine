@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .title { font-size: 14px; font-weight: 600; fill: #1a1a2e; }
+    .label { font-size: 11px; fill: #333; }
+    .count { font-size: 11px; fill: #666; font-style: italic; }
+    .pkg { font-size: 10px; fill: #555; font-family: 'SF Mono', 'Fira Code', monospace; }
+    .coord-box { fill: #e8f4f8; stroke: #2980b9; stroke-width: 1.5; rx: 4; }
+    .engine-box { fill: #fdf2e9; stroke: #e67e22; stroke-width: 1.5; rx: 4; }
+    .split-line { stroke: #e74c3c; stroke-width: 2; stroke-dasharray: 6,3; }
+    .arrow { fill: none; stroke: #666; stroke-width: 1.2; marker-end: url(#arrowhead); }
+    .danger { font-size: 10px; fill: #e74c3c; font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <text x="360" y="28" text-anchor="middle" class="title">Split Packages: Same Java Package, Two Maven Modules</text>
+
+  <!-- coordination-api column -->
+  <text x="180" y="58" text-anchor="middle" class="title" fill="#2980b9">coordination-api</text>
+  <rect x="40" y="70" width="280" height="60" class="coord-box"/>
+  <text x="50" y="90" class="pkg">api.spi.routing</text>
+  <text x="50" y="106" class="count">52 types (agent routing, trust, goals)</text>
+
+  <rect x="40" y="145" width="280" height="60" class="coord-box"/>
+  <text x="50" y="165" class="pkg">api.model</text>
+  <text x="50" y="181" class="count">7 types (ExecutorRef, TaskStatus, ...)</text>
+
+  <rect x="40" y="220" width="280" height="60" class="coord-box"/>
+  <text x="50" y="240" class="pkg">api.view</text>
+  <text x="50" y="256" class="count">4 types (improvement views)</text>
+
+  <rect x="40" y="295" width="280" height="60" class="coord-box"/>
+  <text x="50" y="315" class="pkg">engine.plan</text>
+  <text x="50" y="331" class="count">9 types (DagPlan, TaskNode, ...)</text>
+
+  <!-- engine-api column -->
+  <text x="540" y="58" text-anchor="middle" class="title" fill="#e67e22">engine-api</text>
+  <rect x="400" y="70" width="280" height="60" class="engine-box"/>
+  <text x="410" y="90" class="pkg">api.spi.routing</text>
+  <text x="410" y="106" class="count">13 types (human task, matching, JQ)</text>
+
+  <rect x="400" y="145" width="280" height="60" class="engine-box"/>
+  <text x="410" y="165" class="pkg">api.model</text>
+  <text x="410" y="181" class="count">85 types (CaseDefinition, Binding, ...)</text>
+
+  <rect x="400" y="220" width="280" height="60" class="engine-box"/>
+  <text x="410" y="240" class="pkg">api.view</text>
+  <text x="410" y="256" class="count">68 types (CaseInstanceView, ...)</text>
+
+  <rect x="400" y="295" width="280" height="60" class="engine-box"/>
+  <text x="410" y="315" class="pkg">engine.plan</text>
+  <text x="410" y="331" class="count">1 type (PortfolioConfig)</text>
+
+  <!-- Split lines -->
+  <line x1="335" y1="80" x2="385" y2="80" class="split-line"/>
+  <line x1="335" y1="120" x2="385" y2="120" class="split-line"/>
+  <text x="360" y="103" text-anchor="middle" class="danger">SPLIT</text>
+
+  <line x1="335" y1="155" x2="385" y2="155" class="split-line"/>
+  <line x1="335" y1="195" x2="385" y2="195" class="split-line"/>
+  <text x="360" y="178" text-anchor="middle" class="danger">SPLIT</text>
+
+  <line x1="335" y1="230" x2="385" y2="230" class="split-line"/>
+  <line x1="335" y1="270" x2="385" y2="270" class="split-line"/>
+  <text x="360" y="253" text-anchor="middle" class="danger">SPLIT</text>
+
+  <line x1="335" y1="305" x2="385" y2="305" class="split-line"/>
+  <line x1="335" y1="345" x2="385" y2="345" class="split-line"/>
+  <text x="360" y="328" text-anchor="middle" class="danger">SPLIT</text>
+
+  <!-- Summary -->
+  <rect x="40" y="380" width="640" height="60" fill="#fafafa" stroke="#ccc" stroke-width="1" rx="4"/>
+  <text x="360" y="400" text-anchor="middle" class="label" font-weight="600">JPMS, OSGi, and classloader isolation all break on split packages.</text>
+  <text x="360" y="420" text-anchor="middle" class="label">Two modules cannot export the same Java package.</text>
+</svg>

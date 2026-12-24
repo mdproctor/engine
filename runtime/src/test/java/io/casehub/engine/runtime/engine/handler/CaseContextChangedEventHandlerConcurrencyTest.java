@@ -23,7 +23,7 @@ import static org.mockito.Mockito.when;
 
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.DispatchBudget;
 import io.casehub.api.spi.DispatchBudgetQuery;
 import io.casehub.engine.common.internal.model.CaseInstance;

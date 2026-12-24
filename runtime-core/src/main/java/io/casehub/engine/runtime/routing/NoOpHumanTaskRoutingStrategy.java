@@ -15,10 +15,10 @@
  */
 package io.casehub.engine.runtime.routing;
 
-import io.casehub.api.spi.routing.HumanTaskCandidates;
-import io.casehub.api.spi.routing.HumanTaskRoutingContext;
-import io.casehub.api.spi.routing.HumanTaskRoutingResult;
-import io.casehub.api.spi.routing.HumanTaskRoutingStrategy;
+import io.casehub.api.engine.routing.HumanTaskCandidates;
+import io.casehub.api.engine.routing.HumanTaskRoutingContext;
+import io.casehub.api.engine.routing.HumanTaskRoutingResult;
+import io.casehub.api.engine.routing.HumanTaskRoutingStrategy;
 
 /**
  * Default no-op humanTask routing — candidates pass through unchanged. Zero behaviour change

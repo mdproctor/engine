@@ -18,7 +18,7 @@ package io.casehub.engine.planning.handler;
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
 import io.casehub.api.model.JudgmentTarget;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.event.JudgmentFaultEvent;
 import io.casehub.engine.common.internal.event.JudgmentReDispatchEvent;
 import io.casehub.engine.common.spi.CaseDefinitionRegistry;

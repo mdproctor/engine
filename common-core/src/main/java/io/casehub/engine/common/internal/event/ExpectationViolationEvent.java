@@ -15,7 +15,7 @@
  */
 package io.casehub.engine.common.internal.event;
 
-import io.casehub.engine.plan.monitoring.ViolationRecord;
+import io.casehub.engine.planning.monitoring.ViolationRecord;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;

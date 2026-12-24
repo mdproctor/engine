@@ -17,7 +17,7 @@ package io.casehub.engine.runtime.routing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.casehub.api.spi.routing.CandidateMatchingContext;
+import io.casehub.api.engine.routing.CandidateMatchingContext;
 import io.casehub.api.spi.routing.MatchedWorker;
 import io.casehub.eidos.api.MatchDegree;
 import io.casehub.worker.api.Worker;

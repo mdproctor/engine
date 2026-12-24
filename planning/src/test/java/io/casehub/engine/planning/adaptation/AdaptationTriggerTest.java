@@ -19,9 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.TaskStatus;
-import io.casehub.engine.plan.adaptation.AdaptationContext;
-import io.casehub.engine.plan.adaptation.AdaptationSignal;
+import io.casehub.api.model.coordination.TaskStatus;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
