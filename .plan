@@ -1,57 +1,51 @@
-# Work Plan —
+# Work Plan
 
-## State
-status: active
-tasks: - [x] Batch 1: Spine
-- [x] Task 1: TransitionContext and PlanItemTransitionService
-- [x] Task 2: Migrate handlers to transition service
-- [x] Batch 2: Compounds
-- [x] Task 3: evaluateCompletion and evaluateUnreachability
-- [x] Task 4: terminateCompound cascading
-- [x] Batch 3: Replanning
-- [x] Task 5: ReadWriteLock and replaceCompound atomicity
-- [x] Task 6: promoteToCompound and binding resolution and dispatch budget
-- [x] Batch 4: Compensation
-- [x] Task 7: Source from PlanItemStore and fix lifecycle
-- [ ] Batch 4: Compensation
-- [ ] Task 7: Source from PlanItemStore and fix lifecycle
-- [ ] Batch 3: Replanning
-- [ ] Task 5: ReadWriteLock and replaceCompound atomicity
-- [ ] Task 6: promoteToCompound and binding resolution and dispatch budget
-covers: casehubio/engine#1454
-branch: issue-1454-compound-cold-start-hydration
 
 ## Queue
-- [x] casehubio/engine#1411 — Case evaluation 19s CI latency
-- [x] casehubio/engine#1428 — PatternWorkerFunctionHandler does not implement WorkerFunctionHandler.execute()
-- [x] casehubio/engine#1403 — Quick security fixes: JQ sandbox actor-state auth Spring mapper
-- [x] casehubio/engine#1396 — Work-adapter reliability
-- [x] casehubio/engine#1430 — Add PatternView API projection for front-end consumption (M/Med)
-- [x] casehubio/engine#1431 — Add remaining PatternProjectionTest coverage (XS/Low)
-- [x] casehubio/engine#1429 — Update_AgentCapability_constructor
-- [x] casehubio/engine#1410 — Small_fixes_LLM_parsing_signal_SQLite
-- [x] casehubio/engine#1405 — REST_endpoint_correctness
-- [x] casehubio/engine#1412 — Audit_CDI_event_adapters
-- [x] casehubio/engine#1434 — Pagination hasMore inaccurate after ACL filtering
-- [x] casehubio/engine#1435 — Replace string-matching IllegalStateExceptionMapper with typed exceptions
-- [x] casehubio/engine#1436 — Move-PatternProjection-behind-SPI
-- [x] casehubio/engine#1373 — EngineRestartHarness-JPA-restart-simulation
-- [x] casehubio/engine#1374 — Failure-injection-helpers
-- [x] casehubio/engine#1375 — Wiring-smoke-test
-- [x] casehubio/engine#1386 — Core-serialisation-architecture
-- [x] casehubio/engine#1387 — Completion-and-settlement-semantics
-- [x] casehubio/engine#1388 — db-scheduler-retry-and-contract-tests
-- [x] casehubio/engine#1389 — Flow-wiring-and-validation
-- [x] casehubio/engine#1390 — Planning-robustness
-- [x] casehubio/engine#1391 — Sub-case-lifecycle
-- [x] casehubio/engine#1392 — Signal-and-goal-loop-semantics
-- [x] casehubio/engine#1449 — Verify PLAN-09 binding resolution and PLAN-10 dispatch budget timing
-- [x] casehubio/engine#1393 — Case-rehydration
-- [x] casehubio/engine#1394 — Startup-recovery
-- [x] casehubio/engine#1395 — Plan-model-durability
-- [x] casehubio/engine#1398 — Durable-scheduler-DataStore-repo
-- [x] casehubio/engine#1397 — Eviction-and-queue-labels
-- [ ] casehubio/engine#1454 — Non-adapted-compound-cold-start-hydration ← active
+- [x] casehubio/engine#1305 — Issue #1305
+- [x] casehubio/engine#1306 — TopologyProvider must be agent-scoped
+- [x] casehubio/engine#1308 — Add onTopologyChanged to AgentWorkLifecycleListener
+- [x] casehubio/engine#1309 — TeamDetector suppress promoted agents
+- [x] casehubio/engine#1310 — Add GROUP_CHANNEL to CommunicationMode
+- [x] casehubio/engine#1294 — resolve Conductor SUPERVISOR overlap
+- [x] casehubio/engine#1295 — DetectedRole AgentRole bridging SPI
+- [x] casehubio/engine#1290 — TransitionPolicy graduated topology transition
+- [x] casehubio/engine#1297 — CoordinationDriver SPI COORDINATOR contract
+- [x] casehubio/engine#1298 — EvaluationProtocol SPI JUDGE contract
+- [x] casehubio/engine#1299 — ProtocolEnforcement SPI MODERATOR contract
+- [x] casehubio/engine#1325 — REINVOKED test coverage
+- [x] casehubio/engine#1326 — integration test timeout enrichment
+- [x] casehubio/engine#1327 — drop redundant outputProjection
+- [x] casehubio/engine#1328 — agent handler Guard and OTel
+- [x] casehubio/engine#1331 — Case engine auto-discovery scan classpath YAML and register CaseHub beans
+- [x] casehubio/engine#1332 — JSON collection SPI adapter for case persistence
+- [x] casehubio/engine#1333 — call agent worker function provider for eidos dispatch
+- [x] casehubio/engine#1336 — Integration test auto-discovered YAML wires do block workers
+- [x] casehubio/engine#1338 — YAML parser for agent-task binding target
+- [x] casehubio/engine#1339 — agent-task runtime dispatch handler
+  - [ ] Batch 1: Foundation
+    - [ ] Task 1: Create DeferredAgentConfig sealed hierarchy
+    - [ ] Task 2: Refactor AgentWorkerFunction and update callers
+  - [ ] Batch 2: Dispatch
+    - [ ] Task 3: Add model field to AgentTaskTarget
+    - [ ] Task 4: Implement executeByCapability in handler
+    - [ ] Task 5: BindingExecutorResolver + synthetic Worker + collision protection
+- [x] casehubio/engine#1340 — Integration test slot-based agent worker CDI wiring
+- [x] casehubio/engine#1341 — Integration test timeout enrichment
+- [x] casehubio/engine#1342 — Drop redundant outputProjection
+- [x] casehubio/engine#1343 — Agent handler Guard and OTel
+
+## State
+branch: 
+issue-repo: casehubio/engine
+status: drained
+project-sha: 
+date: 
+design-repo: 
+design-section-hashes: 
+flyway-next-v: 
 
 ## Deferred
-- [ ] Handler registry migrate to generic Handler (XS / Low) []
+- [ ] integration test timeout enrichment (S / Low) []
+- [ ] drop redundant outputProjection (S / Low) []
+- [ ] agent handler Guard and OTel (S / Low) []
