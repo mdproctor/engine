@@ -58,7 +58,7 @@ public record CaseLifecycleEvent(
     JsonNode contextSnapshot,
     String satisfiedGoalName,
     String satisfiedGoalKind)
-    implements io.casehub.qhorus.api.subscription.SubscribableEvent {
+    implements io.casehub.platform.api.subscription.SubscribableEvent {
 
   public static final String EVENT_TYPE_PREFIX = "case.lifecycle.";
 
