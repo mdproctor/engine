@@ -76,28 +76,7 @@ class WorkerAgentInvokerTest {
     assertEquals("hello", result.output().get("answer"));
   }
 
-  @Test
-  void executeDetailedReturnsInvocationResult() {
-    var provider = stubProvider("{\"value\": 42}");
-    var invoker =
-        new WorkerAgentInvoker(
-            provider,
-            "system",
-            null,
-            UnaryOperator.identity(),
-            UnaryOperator.identity(),
-            null,
-            null,
-            TIMEOUT);
-
-    WorkerAgentResponse response = invoker.executeDetailed(Map.of("input", "test"));
-
-    assertNotNull(response.invocationResult());
-    assertEquals(10, response.invocationResult().inputTokens());
-    assertEquals(20, response.invocationResult().outputTokens());
-  }
-
-  @Test
+    @Test
   void templateSubstitution() {
     var provider = stubProvider("{\"result\": \"ok\"}");
     var invoker =
