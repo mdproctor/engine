@@ -17,17 +17,17 @@ package io.casehub.work.engine;
 
 import static io.casehub.platform.api.identity.TenancyConstants.PLATFORM_TENANT_ID;
 
-import io.casehub.platform.api.notification.NotificationSeverity;
-import io.casehub.platform.api.subscription.EventFieldDescriptor;
-import io.casehub.platform.api.subscription.EventTypeDescriptor;
-import io.casehub.platform.api.subscription.EventTypeRegistry;
-import io.casehub.platform.api.subscription.NotificationTarget;
-import io.casehub.platform.api.subscription.NotificationTemplate;
-import io.casehub.platform.api.subscription.Subscription;
-import io.casehub.platform.api.subscription.SubscriptionInput;
-import io.casehub.platform.api.subscription.SubscriptionScope;
-import io.casehub.platform.api.subscription.SubscriptionStore;
-import io.casehub.platform.api.subscription.TargetType;
+import io.casehub.qhorus.api.notification.NotificationSeverity;
+import io.casehub.qhorus.api.subscription.EventFieldDescriptor;
+import io.casehub.qhorus.api.subscription.EventTypeDescriptor;
+import io.casehub.qhorus.api.subscription.EventTypeRegistry;
+import io.casehub.qhorus.api.subscription.NotificationTarget;
+import io.casehub.qhorus.api.subscription.NotificationTemplate;
+import io.casehub.qhorus.api.subscription.Subscription;
+import io.casehub.qhorus.api.subscription.SubscriptionInput;
+import io.casehub.qhorus.api.subscription.SubscriptionScope;
+import io.casehub.qhorus.api.subscription.SubscriptionStore;
+import io.casehub.qhorus.api.subscription.TargetType;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;

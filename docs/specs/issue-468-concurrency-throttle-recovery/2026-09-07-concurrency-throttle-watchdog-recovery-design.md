@@ -274,7 +274,7 @@ The two features compose naturally through the existing loop:
 - `WatchdogEvaluationService` (qhorus runtime) — fires CDI events, containment actions
 - `QhorusMessageSignalBridge.handleWorkerOutcome()` (runtime) — established pattern: resolve via EventLog → publish WorkflowExecutionCompleted
 - `PathologyCondition` / `handlePathologyAlert()` — existing pathology→context signal (not reused — different concern)
-- Platform notification service (`io.casehub.platform.api.notification`) — human inbox model, separate initiative
+- Platform notification service (`io.casehub.qhorus.api.notification`) — human inbox model, separate initiative
 - `JobScheduler.cancel(JobIdentifier)` — available but not used (thread interruption unreliable)
 - `PlanItem.executorName()` — worker identity on PlanItems
 - `WorkerExecutionManager.getActiveCaseIds()` / `getActiveWorkCount()` — per-worker tracking

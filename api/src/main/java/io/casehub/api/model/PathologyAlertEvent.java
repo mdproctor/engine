@@ -15,7 +15,7 @@
  */
 package io.casehub.api.model;
 
-import io.casehub.platform.api.subscription.SubscribableEvent;
+import io.casehub.qhorus.api.subscription.SubscribableEvent;
 import java.time.Instant;
 import java.util.UUID;
 

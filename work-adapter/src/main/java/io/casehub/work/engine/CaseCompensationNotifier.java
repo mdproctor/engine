@@ -16,7 +16,7 @@
 package io.casehub.work.engine;
 
 import static io.casehub.platform.api.identity.TenancyConstants.PLATFORM_TENANT_ID;
-import static io.casehub.platform.api.subscription.SubscriptionConstants.NOTIFICATION_DATASOURCE_PATH;
+import static io.casehub.qhorus.api.subscription.SubscriptionConstants.NOTIFICATION_DATASOURCE_PATH;
 
 import io.casehub.engine.common.spi.event.CaseLifecycleEvent;
 import io.casehub.platform.api.datasource.DataSource;

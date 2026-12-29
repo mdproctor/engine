@@ -49,7 +49,7 @@ Composability: stall resolution and worker completion both free budget implicitl
 **Sources:**
 - `WatchdogEvaluationService` (qhorus runtime) — already fires `alertEvents.fireAsync(WatchdogAlertEvent)`, has containment actions (PAUSE_CHANNEL, DEREGISTER_AGENT, QUARANTINE)
 - `WatchdogAlertEvent.context().affectedAgentIds()` — identifies hung agents
-- Platform notification service (`io.casehub.platform.api.notification`) — human inbox model (Notification, NotificationStore, subscriptions, preferences, delivery channels), wrong tier for operational signals
+- Platform notification service (`io.casehub.qhorus.api.notification`) — human inbox model (Notification, NotificationStore, subscriptions, preferences, delivery channels), wrong tier for operational signals
 - `QhorusMessageSignalBridge.handlePathologyAlert()` — existing PathologyCondition→context signal pattern; NOT reused because context signaling for case-level alerts reinvents notification
 
 **Exploration:** deep-analysis
