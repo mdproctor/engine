@@ -76,7 +76,7 @@ class WorkerAgentInvokerTest {
     assertEquals("hello", result.output().get("answer"));
   }
 
-    @Test
+  @Test
   void templateSubstitution() {
     var provider = stubProvider("{\"result\": \"ok\"}");
     var invoker =

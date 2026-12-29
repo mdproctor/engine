@@ -20,8 +20,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.Participation;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.engine.common.internal.event.CompoundCompletedEvent;

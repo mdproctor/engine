@@ -15,10 +15,11 @@
  */
 package io.casehub.engine.planning.spring;
 
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.api.engine.CaseHubRuntime;
 import io.casehub.api.engine.ExpressionEngineRegistry;
-import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.api.engine.routing.ImplementationRoutingStrategy;
+import io.casehub.api.spi.event.EventDispatcher;
 import io.casehub.engine.common.internal.context.BridgeResolver;
 import io.casehub.engine.common.internal.jq.JQEvaluator;
 import io.casehub.engine.common.spi.CaseDefinitionRegistry;
@@ -58,7 +59,6 @@ import io.casehub.engine.runtime.engine.QuiescenceTracker;
 import io.casehub.engine.runtime.routing.CbrRetrievalService;
 import io.casehub.engine.runtime.routing.GoalAbandonmentEvaluator;
 import io.casehub.engine.runtime.work.CaseResumptionService;
-import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.platform.api.routing.StrategyResolver;
 import java.util.List;
 import java.util.Optional;

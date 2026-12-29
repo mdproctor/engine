@@ -27,8 +27,8 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.api.model.AdaptationConfig;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.model.coordination.ExecutorRef;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.history.EventLog;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.internal.model.CaseMetaModel;
@@ -425,11 +425,7 @@ class DefaultPlanAdaptationEvaluatorTest {
   private PlanItem addCompletedPlanItem(String bindingName) {
     var item =
         PlanItem.create(
-                bindingName,
-                ExecutorRef.of("worker", null),
-                0,
-                null,
-            "Step " + bindingName);
+            bindingName, ExecutorRef.of("worker", null), 0, null, "Step " + bindingName);
     item.tryMarkRunning();
     item.markCompleted();
     casePlanModel.addPlanItem(item);
@@ -439,11 +435,7 @@ class DefaultPlanAdaptationEvaluatorTest {
   private PlanItem addPendingPlanItem(String bindingName) {
     var item =
         PlanItem.create(
-                bindingName,
-                ExecutorRef.of("worker", null),
-                0,
-                null,
-            "Step " + bindingName);
+            bindingName, ExecutorRef.of("worker", null), 0, null, "Step " + bindingName);
     casePlanModel.addPlanItem(item);
     return item;
   }
@@ -451,11 +443,7 @@ class DefaultPlanAdaptationEvaluatorTest {
   private PlanItem addRunningPlanItem(String bindingName) {
     var item =
         PlanItem.create(
-                bindingName,
-                ExecutorRef.of("worker", null),
-                0,
-                null,
-            "Step " + bindingName);
+            bindingName, ExecutorRef.of("worker", null), 0, null, "Step " + bindingName);
     item.tryMarkRunning();
     casePlanModel.addPlanItem(item);
     return item;

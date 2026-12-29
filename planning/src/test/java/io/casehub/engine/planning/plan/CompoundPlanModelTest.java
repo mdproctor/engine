@@ -543,8 +543,7 @@ class CompoundPlanModelTest {
     var model = model();
     model.registerDefinition(compound);
 
-    var piRequired =
-        PlanItem.create("required-binding", ExecutorRef.of("w"), 0);
+    var piRequired = PlanItem.create("required-binding", ExecutorRef.of("w"), 0);
     model.addPlanItem(piRequired);
     piRequired.markRunning();
     piRequired.markCompleted();

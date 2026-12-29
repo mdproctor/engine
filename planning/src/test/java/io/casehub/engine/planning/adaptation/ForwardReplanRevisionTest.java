@@ -17,9 +17,8 @@ package io.casehub.engine.planning.adaptation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.Optional;
-
 import io.casehub.api.model.coordination.TaskStatus;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class ForwardReplanRevisionTest {
@@ -73,18 +72,18 @@ class ForwardReplanRevisionTest {
 
     var adaptCtx =
         new AdaptationContext(
-                java.util.UUID.randomUUID(),
-                "tenant-1",
-                "compound-1",
-                "analyse",
-                java.util.List.of(),
-                java.util.List.of(),
-                java.util.List.of(),
-                new com.fasterxml.jackson.databind.ObjectMapper().createObjectNode(),
-                definition,
-                TaskStatus.COMPLETED,
-                "binding-1",
-                0);
+            java.util.UUID.randomUUID(),
+            "tenant-1",
+            "compound-1",
+            "analyse",
+            java.util.List.of(),
+            java.util.List.of(),
+            java.util.List.of(),
+            new com.fasterxml.jackson.databind.ObjectMapper().createObjectNode(),
+            definition,
+            TaskStatus.COMPLETED,
+            "binding-1",
+            0);
     var cause = new AdaptationCause.StepCompleted("step-1", "analysis", java.util.Map.of());
     var context =
         new RevisionContext(
@@ -145,18 +144,18 @@ class ForwardReplanRevisionTest {
 
     var adaptCtx =
         new AdaptationContext(
-                java.util.UUID.randomUUID(),
-                "tenant-1",
-                "compound-1",
-                "analyse",
-                java.util.List.of(),
-                java.util.List.of(),
-                java.util.List.of(),
-                contextNode,
-                definition,
-                TaskStatus.FAULTED,
-                "binding-1",
-                0);
+            java.util.UUID.randomUUID(),
+            "tenant-1",
+            "compound-1",
+            "analyse",
+            java.util.List.of(),
+            java.util.List.of(),
+            java.util.List.of(),
+            contextNode,
+            definition,
+            TaskStatus.FAULTED,
+            "binding-1",
+            0);
 
     var cause = new AdaptationCause.StepFailed("binding-1", "FAULTED");
 
@@ -211,18 +210,18 @@ class ForwardReplanRevisionTest {
 
     var adaptCtx =
         new AdaptationContext(
-                java.util.UUID.randomUUID(),
-                "tenant-1",
-                "compound-1",
-                "analyse",
-                java.util.List.of(),
-                java.util.List.of(),
-                java.util.List.of(),
-                new com.fasterxml.jackson.databind.ObjectMapper().createObjectNode(),
-                definition,
-                TaskStatus.COMPLETED,
-                "binding-1",
-                0);
+            java.util.UUID.randomUUID(),
+            "tenant-1",
+            "compound-1",
+            "analyse",
+            java.util.List.of(),
+            java.util.List.of(),
+            java.util.List.of(),
+            new com.fasterxml.jackson.databind.ObjectMapper().createObjectNode(),
+            definition,
+            TaskStatus.COMPLETED,
+            "binding-1",
+            0);
 
     var cause = new AdaptationCause.StepCompleted("step-1", "analysis", java.util.Map.of());
 

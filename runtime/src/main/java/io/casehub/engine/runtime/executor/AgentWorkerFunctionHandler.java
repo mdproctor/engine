@@ -43,7 +43,6 @@ import io.micrometer.core.instrument.Timer;
 import io.quarkus.virtual.threads.VirtualThreads;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
@@ -254,56 +253,65 @@ public class AgentWorkerFunctionHandler implements WorkerFunctionHandler {
     };
   }
 
-    @SuppressWarnings("unchecked")
-    private HandlerResult executeWithInvoker(
-            WorkerAgentInvoker invoker, Worker worker, Object inputData) {
-        int timeoutMs = worker.executionPolicy().timeoutMs();
+  @SuppressWarnings("unchecked")
+  private HandlerResult executeWithInvoker(
+      WorkerAgentInvoker invoker, Worker worker, Object inputData) {
+    int timeoutMs = worker.executionPolicy().timeoutMs();
 
-        AtomicReference<ChatResponse> chatResponseRef = new AtomicReference<>();
+    AtomicReference<ChatResponse> chatResponseRef = new AtomicReference<>();
 
-        try {
-            Future<WorkerResult<?>> future =
-                    virtualThreads.submit(
-                            () -> {
-                                var response = invoker.executeDetailed((Map<String, Object>) inputData);
-                                chatResponseRef.set(response.chatResponse());
-                                return response.result();
-                            });
-            WorkerResult<?> result = future.get(timeoutMs, TimeUnit.MILLISECONDS);
+    try {
+      Future<WorkerResult<?>> future =
+          virtualThreads.submit(
+              () -> {
+                var response = invoker.executeDetailed((Map<String, Object>) inputData);
+                chatResponseRef.set(response.chatResponse());
+                return response.result();
+              });
+      WorkerResult<?> result = future.get(timeoutMs, TimeUnit.MILLISECONDS);
 
-            ChatResponse cr = chatResponseRef.get();
-            if (cr != null && cr.tokenUsage() != null) {
-                var tu = cr.tokenUsage();
-                return new HandlerResult(
-                        result,
-                        Map.of(
-                                "inputTokens", tu.inputTokenCount() != null ? tu.inputTokenCount() : 0,
-                                "outputTokens", tu.outputTokenCount() != null ? tu.outputTokenCount() : 0,
-                                "thinkingTokens", 0,
-                                "cacheReadTokens", 0,
-                                "cacheWriteTokens", 0,
-                                "totalCostUsd", 0.0,
-                                "durationMs", 0L,
-                                "backendKey", "",
-                                "instanceId", ""));
-            }
-            return new HandlerResult(result);
-        } catch (TimeoutException e) {
-            return new HandlerResult(WorkerResult.expired("Agent timed out after " + timeoutMs + "ms"));
-        } catch (ExecutionException e) {
-            Throwable cause = e.getCause();
-            java.util.logging.Logger.getLogger(AgentWorkerFunctionHandler.class.getName())
-                                    .log(
-                                            java.util.logging.Level.SEVERE,
-                                            "Agent invocation failed for worker " + worker.name(),
-                                            cause);
-            if (cause instanceof RuntimeException re) {
-                throw re;
-            }
-            throw new RuntimeException(cause);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RuntimeException("Agent execution interrupted", e);
-        }
+      ChatResponse cr = chatResponseRef.get();
+      if (cr != null && cr.tokenUsage() != null) {
+        var tu = cr.tokenUsage();
+        return new HandlerResult(
+            result,
+            Map.of(
+                "inputTokens",
+                tu.inputTokenCount() != null ? tu.inputTokenCount() : 0,
+                "outputTokens",
+                tu.outputTokenCount() != null ? tu.outputTokenCount() : 0,
+                "thinkingTokens",
+                0,
+                "cacheReadTokens",
+                0,
+                "cacheWriteTokens",
+                0,
+                "totalCostUsd",
+                0.0,
+                "durationMs",
+                0L,
+                "backendKey",
+                "",
+                "instanceId",
+                ""));
+      }
+      return new HandlerResult(result);
+    } catch (TimeoutException e) {
+      return new HandlerResult(WorkerResult.expired("Agent timed out after " + timeoutMs + "ms"));
+    } catch (ExecutionException e) {
+      Throwable cause = e.getCause();
+      java.util.logging.Logger.getLogger(AgentWorkerFunctionHandler.class.getName())
+          .log(
+              java.util.logging.Level.SEVERE,
+              "Agent invocation failed for worker " + worker.name(),
+              cause);
+      if (cause instanceof RuntimeException re) {
+        throw re;
+      }
+      throw new RuntimeException(cause);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new RuntimeException("Agent execution interrupted", e);
     }
+  }
 }

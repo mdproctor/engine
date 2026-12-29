@@ -20,8 +20,8 @@ import static org.mockito.Mockito.mock;
 
 import io.casehub.api.model.Binding;
 import io.casehub.api.model.CaseDefinition;
-import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.JudgmentTarget;
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.engine.common.internal.event.JudgmentFaultEvent;
 import io.casehub.engine.common.internal.event.JudgmentReDispatchEvent;

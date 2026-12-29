@@ -20,10 +20,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.casehub.api.model.coordination.ExecutorRef;
 import io.casehub.api.model.coordination.TaskStatus;
 import java.util.UUID;
-
-import io.casehub.api.model.coordination.ExecutorRef;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -57,8 +56,7 @@ class CasePlanModelReplaceCompoundTest {
   }
 
   private PlanItem createPlanItem(String id, String bindingName) {
-    return PlanItem.create(
-            bindingName, ExecutorRef.of("w", null), 0, null, "Step desc");
+    return PlanItem.create(bindingName, ExecutorRef.of("w", null), 0, null, "Step desc");
   }
 
   @Test
@@ -189,8 +187,7 @@ class CasePlanModelReplaceCompoundTest {
 
     // Transition both structural child and scoped binding PlanItem to terminal
     plan.tryDefinitionTransition("goal-cap-d", TaskStatus.PENDING, TaskStatus.COMPLETED);
-    var item =
-        PlanItem.create("cap-d", ExecutorRef.of("w", null), 0, null, "Step D");
+    var item = PlanItem.create("cap-d", ExecutorRef.of("w", null), 0, null, "Step D");
     item.tryMarkRunning();
     item.markCompleted();
     plan.addPlanItem(item);

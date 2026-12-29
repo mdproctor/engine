@@ -17,6 +17,7 @@ package io.casehub.engine.flow;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.api.model.ai.JqTransformer;
 import io.casehub.api.model.ai.WorkerAgentInvoker;
 import io.casehub.eidos.api.AgentDescriptor;
@@ -25,7 +26,6 @@ import io.casehub.eidos.api.AgentRegistry;
 import io.casehub.eidos.api.SystemPromptRenderer;
 import io.casehub.engine.common.internal.model.CaseInstance;
 import io.casehub.engine.common.spi.cache.CaseInstanceCache;
-import dev.langchain4j.model.chat.ChatModel;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;

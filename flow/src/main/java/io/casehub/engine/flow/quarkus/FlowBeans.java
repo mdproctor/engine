@@ -15,6 +15,7 @@
  */
 package io.casehub.engine.flow.quarkus;
 
+import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.eidos.api.AgentRegistry;
 import io.casehub.eidos.api.SystemPromptRenderer;
 import io.casehub.engine.common.internal.judgment.JudgmentNodeExecutor;
@@ -27,7 +28,6 @@ import io.casehub.engine.flow.CasehubDispatch;
 import io.casehub.engine.flow.CasehubJudgment;
 import io.casehub.engine.flow.FlowExecutionRegistry;
 import io.casehub.engine.flow.PlaybookExecutionListener;
-import dev.langchain4j.model.chat.ChatModel;
 import io.quarkus.virtual.threads.VirtualThreads;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;

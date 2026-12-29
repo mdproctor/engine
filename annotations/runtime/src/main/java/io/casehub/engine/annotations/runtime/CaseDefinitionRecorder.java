@@ -82,8 +82,7 @@ public class CaseDefinitionRecorder {
       if (wd.systemPrompt() != null) {
         try {
           var chatModelInstance =
-              io.quarkus.arc.Arc.container()
-                  .instance(dev.langchain4j.model.chat.ChatModel.class);
+              io.quarkus.arc.Arc.container().instance(dev.langchain4j.model.chat.ChatModel.class);
           if (chatModelInstance.isAvailable()) {
             var invoker =
                 new io.casehub.api.model.ai.WorkerAgentInvoker(
